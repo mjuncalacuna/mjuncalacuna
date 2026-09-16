@@ -1,6 +1,7 @@
 # Tareas
 
 Fichero maestro de tareas. Lo lee la rutina del correo diario de las 8:00.
+Vive en `main` y solo en `main`: es el único sitio del que se lee y al que se escribe.
 
 Formato: `- [ ]` pendiente, `- [x]` hecha. Las hechas se mueven al final, a "Hechas".
 Etiquetas opcionales al final de la línea: `(esperando: quién)`, `(vence: YYYY-MM-DD)`.
