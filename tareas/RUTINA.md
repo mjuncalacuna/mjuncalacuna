@@ -1,5 +1,9 @@
 # Rutina del correo diario (8:00)
 
+> El otro correo automático, el informe semanal del proyecto Corre con Julia de los
+> lunes, tiene su propio fichero: `INFORME-SEMANAL.md`. Comparte con este la forma de
+> enviar y la regla de que todo vive en `main`.
+
 Instrucciones para la sesión que dispara la Routine "Correo diario de tareas (8:00)"
 todos los días a las 06:00 UTC (8:00 en España, horario de verano).
 
