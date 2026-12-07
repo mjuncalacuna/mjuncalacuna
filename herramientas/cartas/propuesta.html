@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="__HERO__">
+<title>Propuesta de carta · __NAME__</title>
+<meta name="description" content="__OGDESC__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Una carta nueva para __NAME__">
+<meta property="og:description" content="__OGDESC__">
+<meta property="og:image" content="__OGIMG__">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="__URL__">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="__FAVICON__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="__FONTS__" rel="stylesheet">
+<style>
+:root{
+__ROOT__
+}
+*{box-sizing:border-box; min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--paper); color:var(--ink); font:16.5px/1.55 var(--sans),system-ui,sans-serif; overflow-x:clip}
+h1,h2,h3{font-family:var(--serif); font-weight:500; line-height:1.08; text-wrap:balance; margin:0}
+p{margin:0}
+.wrap{max-width:1120px; margin:0 auto; padding:0 max(5vw,18px)}
+:focus-visible{outline:3px solid var(--wine); outline-offset:3px}
+
+/* membrete: la marca del local, como en su carta */
+.bar{background:var(--card); border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:58px}
+.bar-mark{display:flex; align-items:center; gap:8px; flex:none}
+.bar-mark svg{width:17px; height:23px; color:var(--green); flex:none}
+.bar-mark span{font-family:var(--serif); font-weight:700; font-size:19px; letter-spacing:.01em; color:var(--green)}
+.bar small{font-size:13.5px; color:var(--muted); text-align:right}
+
+/* cabecera: cortinilla y botón */
+.top{background:var(--hero); color:var(--cream); padding:clamp(32px,6vw,72px) 0}
+.top .wrap{display:grid; grid-template-columns:minmax(0,310px) minmax(0,1fr); grid-template-areas:"tel txt" "tel acc";
+  column-gap:clamp(32px,7vw,96px); row-gap:30px}
+.txt{grid-area:txt; align-self:end}
+.tel{grid-area:tel}
+.acc{grid-area:acc; align-self:start; display:flex; flex-wrap:wrap; align-items:center; gap:18px 30px}
+.kick{font-size:14.5px; font-weight:500; color:var(--brass); margin-bottom:14px}
+.top h1{font-size:clamp(34px,5vw,52px); color:#fff}
+.lead{font-size:17.5px; color:rgba(var(--cream-rgb),.82); margin-top:18px; max-width:50ch}
+.btn{display:inline-flex; align-items:center; gap:10px; min-height:54px; padding:0 26px; border-radius:99px; background:var(--wine);
+  color:var(--on-wine); font-weight:600; font-size:17px; text-decoration:none; box-shadow:0 12px 26px -14px rgba(0,0,0,.7)}
+.btn:hover{background:var(--accent-hover)}
+.btn svg{width:18px; height:18px}
+.qr{display:flex; align-items:center; gap:14px; font-size:14px; line-height:1.4; color:rgba(var(--cream-rgb),.75); max-width:220px}
+.qr svg{width:108px; height:108px; background:#fff; border-radius:10px; flex:none}
+@media(max-width:820px){
+  .top .wrap{grid-template-columns:minmax(0,1fr); grid-template-areas:"txt" "tel" "acc"}
+  .tel{max-width:290px; width:100%; margin:0 auto}
+  .acc{justify-content:center}
+  .qr{display:none}
+}
+.wipe{position:relative; aspect-ratio:390/844; border:9px solid #050505; border-radius:40px; overflow:hidden; background:#000;
+  box-shadow:0 30px 60px -22px rgba(0,0,0,.8),0 0 0 1px rgba(var(--cream-rgb),.18); --x:50%}
+.wipe img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.wipe .aft{position:absolute; inset:0; clip-path:inset(0 0 0 var(--x))}
+.wipe .bar-v{position:absolute; top:0; bottom:0; left:var(--x); width:3px; margin-left:-1.5px; background:#fff; pointer-events:none; box-shadow:0 0 10px rgba(0,0,0,.5)}
+.wipe .bar-v::after{content:"‹ ›"; position:absolute; top:50%; left:50%; width:44px; height:44px; margin:-22px; border-radius:50%; background:#fff; color:#222;
+  display:grid; place-items:center; font:600 20px/1 system-ui,sans-serif; letter-spacing:2px; box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.wipe .tg{position:absolute; bottom:14px; padding:4px 11px; border-radius:99px; font-size:13px; font-weight:600; pointer-events:none}
+.wipe .tg.l{left:12px; background:rgba(0,0,0,.75); color:#fff}
+.wipe .tg.r{right:12px; background:#fff; color:#111}
+.wipe input{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize}
+.wipe:has(input:focus-visible){outline:3px solid #fff; outline-offset:5px}
+.hint{font-size:13.5px; color:rgba(var(--cream-rgb),.6); text-align:center; margin-top:12px}
+
+/* qué cambia */
+.band{padding:clamp(40px,6vw,80px) 0}
+.band h2{font-size:clamp(28px,3.6vw,38px); color:var(--green); margin-bottom:26px}
+.cmb{display:grid; gap:12px}
+.row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--card)}
+.row > div{padding:18px 22px}
+.row .hoy{color:var(--muted); background:var(--chip)}
+.row b{display:inline-block; font-size:12.5px; font-weight:600; padding:2px 10px; border-radius:99px; margin-bottom:8px}
+.hoy b{background:var(--line); color:var(--ink)}
+.nue b{background:var(--wine); color:var(--on-wine)}
+@media(max-width:700px){ .row{grid-template-columns:minmax(0,1fr)} }
+.tels{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,3vw,40px); max-width:860px; margin:44px auto 0}
+.tels figure{margin:0}
+.tels .ph{aspect-ratio:390/844; border:6px solid #111; border-radius:28px; overflow:hidden; background:#000; box-shadow:0 18px 34px -22px rgba(0,0,0,.6)}
+.tels img{display:block; width:100%; height:100%; object-fit:cover}
+.tels figcaption{text-align:center; font-size:14.5px; color:var(--muted); margin-top:10px}
+@media(max-width:700px){
+  .tels{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:16px; margin:36px calc(-1*max(5vw,18px)) 0; padding:0 max(5vw,18px) 8px}
+  .tels figure{flex:none; width:62vw; max-width:260px; scroll-snap-align:center}
+}
+
+/* para dejarla lista */
+.falta{background:var(--card); border-top:1px solid var(--line)}
+.falta .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,5vw,72px)}
+@media(max-width:820px){ .falta .wrap{grid-template-columns:minmax(0,1fr)} }
+.falta ul{margin:0; padding:0; list-style:none; display:grid; gap:12px}
+.falta li{position:relative; padding-left:30px}
+.falta li::before{content:""; position:absolute; left:2px; top:.45em; width:14px; height:14px; border:2px solid var(--wine); border-radius:4px}
+.sigue p{font-size:17.5px; margin-bottom:14px}
+.sigue .btn{margin-top:8px}
+footer{padding:28px 0 40px; font-size:13.5px; color:var(--muted)}
+footer p{max-width:70ch; margin-bottom:6px}
+@media(prefers-reduced-motion:no-preference){ .btn{transition:background .2s} }
+__CSS__
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+__SYMBOLS__
+</svg>
+
+<header class="bar"><div class="wrap">
+  <div class="bar-mark">
+__BAR_MARK__
+  </div>
+  <small>Propuesta de carta digital · __MES__</small>
+</div></header>
+
+<section class="top"><div class="wrap">
+  <div class="txt">
+    <p class="kick">Hecha con vuestros platos y precios</p>
+    <h1>Una carta nueva para __NAME__</h1>
+    <p class="lead">Desliza sobre el móvil para comparar vuestra carta de hoy con la nueva. Después, pruébala tú: es la carta completa y funciona.</p>
+  </div>
+  <div class="tel">
+    <div class="wipe" id="wipe">
+      <img src="img/antes.webp" alt="__ANTESQUE__" width="390" height="844">
+      <div class="aft"><img src="img/despues-carta.webp" alt="La carta nueva" width="390" height="844"></div>
+      <span class="bar-v"></span>
+      <span class="tg l">Hoy</span><span class="tg r">Nueva</span>
+      <input type="range" id="wr" min="0" max="100" value="50" aria-label="Mover la cortinilla entre la carta de hoy y la nueva">
+    </div>
+    <p class="hint">Arrastra para comparar</p>
+  </div>
+  <div class="acc">
+    <a class="btn" href="../">Probar la carta <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.2 5.3 20 12l-6.8 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
+    <div class="qr">__QR__<span>O escanéala para abrirla en el móvil</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Qué cambia</h2>
+  <div class="cmb">
+__CAMBIOS__
+  </div>
+  <div class="tels">
+    <figure><div class="ph"><img src="img/despues-portada.webp" alt="Portada de la carta nueva" loading="lazy" width="390" height="844"></div><figcaption>Portada con vuestra marca</figcaption></figure>
+    <figure><div class="ph"><img src="img/despues-plato.webp" alt="Ficha de un plato con foto" loading="lazy" width="390" height="844"></div><figcaption>Cada plato, con foto y alérgenos</figcaption></figure>
+    <figure><div class="ph"><img src="img/despues-filtro.webp" alt="Filtro de alérgenos" loading="lazy" width="390" height="844"></div><figcaption>El cliente quita lo que no puede comer</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band falta"><div class="wrap">
+  <div>
+    <h2>Para dejarla lista</h2>
+    <ul>
+__PENDIENTE__
+    </ul>
+  </div>
+  <div class="sigue">
+    <h2>Cómo seguiría</h2>
+    <p>Si os gusta, respondedme al correo y la ajustamos juntos: platos, precios, alérgenos y fotos.</p>
+    <p>Cuando esté lista, la enlazáis desde vuestra web, la ficha de Google e Instagram.</p>
+    <a class="btn" href="../">Probar la carta</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Propuesta sin compromiso preparada para __NAME__. Esta página no es la web oficial del local.</p>
+  <p>Las fotos de los platos son de su ficha de Google Maps. Capturas del __FECHA__.</p>
+</div></footer>
+
+<script>
+{
+  const w = document.getElementById('wipe'), r = document.getElementById('wr');
+  r.addEventListener('input', () => w.style.setProperty('--x', r.value + '%'));
+}
+</script>
+</body>
+</html>

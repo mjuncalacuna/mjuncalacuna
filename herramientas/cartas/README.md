@@ -32,3 +32,24 @@ id:{ img:"img/id.webp", n:L(es,gl,en), u:L("8 uds.",…), p:12.5, d:L(…), al:[
   varios tamaños.
 - `al`: alérgenos declarados por el local; `null` si no declara ninguno (la
   carta lo marca como «sin declarar» y el filtro nunca lo da por apto).
+
+## Propuesta para el local
+
+Con la carta ya generada, la propuesta es la página que se manda al local:
+cortinilla entre su carta de hoy y la nueva, qué cambia, qué falta por
+confirmar, botón y QR para probarla, y aviso de que no es su web oficial.
+
+```
+python3 herramientas/cartas/propuesta.py <slug> [--capturas]   # → web/<slug>/propuesta/
+```
+
+- `<slug>/propuesta.json`: dirección de su carta actual (`antes.url`, y
+  `antes.sel` o `antes.clic` si hay que bajar o pulsar para verla), correo,
+  Instagram, la frase del problema para el correo (`gancho`), una nota
+  opcional (`extra`), los cambios (`[hoy, nueva]`) y lo pendiente.
+- `capturas.js` hace las capturas de móvil con Playwright (las repite con
+  `--capturas`) y la imagen de 1200×630 `antes-despues.jpg`, que sirve para el
+  correo y para la vista previa del enlace.
+- El texto del correo queda en `<slug>/.capturas/correo.txt` y `.html` (fuera
+  del repositorio). La imagen va dentro del correo, enlazada a la propuesta.
+- Requiere Pillow y segno (`pip install pillow segno`).

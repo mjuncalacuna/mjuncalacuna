@@ -1,0 +1,31 @@
+{
+  "web": "padaldasantina.eatbu.com",
+  "antes": {
+    "url": "https://cdn.website.dish.co/media/47/5c/9925477/Menu.png",
+    "que": "Vuestra carta hoy: un PNG"
+  },
+  "correo": "padaldasantina@gmail.com",
+  "instagram": "padaldasantina",
+  "gancho": "como es una imagen, en el móvil hay que ampliar para leerla y los iconos de alérgenos no llevan nombre",
+  "extra": "Al pasarla he visto algún alérgeno que convendría revisar: por ejemplo, los chipirones y el pulpo no tienen marcado el de moluscos.",
+  "cambios": [
+    [
+      "La carta es una imagen: en el móvil hay que ampliarla y moverse por ella para leer platos y precios.",
+      "Es texto: se lee a tamaño normal, en cualquier móvil, y los buscadores pueden leerla."
+    ],
+    [
+      "Los alérgenos son iconos sin leyenda: el cliente tiene que adivinar qué significa cada uno.",
+      "Cada plato dice sus alérgenos con palabras, y el cliente marca los suyos para ver al momento qué puede pedir."
+    ],
+    [
+      "La carta está solo en español y no tiene fotos de los platos.",
+      "En español, gallego e inglés, con fotos de siete platos y vuestro pulpo como logo."
+    ]
+  ],
+  "pendiente": [
+    "Confirmar los alérgenos dudosos: el icono «E-X» lo he leído como sulfitos y el de tres bolitas de los noodles como mostaza.",
+    "Chipirones y pulpo no tienen marcado el alérgeno de moluscos.",
+    "El pan sin gluten no lleva iconos: ahora sale como «sin declarar».",
+    "Las fotos son de vuestra ficha de Google Maps. Si tenéis fotos propias de los platos, se cambian y se completan los que no tienen."
+  ]
+}
