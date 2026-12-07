@@ -3,46 +3,46 @@
 <head>
 <meta charset="utf-8">
 <title>Escena del vídeo demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* Escenario que graba grabar.js: 1280×720 con el texto a la izquierda y el móvil a la derecha,
    o 720×1280 (escena.html#v) con el texto arriba y el móvil debajo. */
-:root{--ria:#0F3550; --pim:#E2492F}
+:root{--bg:#fafaf9; --ink:#0b0b0b; --ink2:#5d5d5b; --red:#c8412e}
 *{box-sizing:border-box}
-html,body{margin:0; width:1280px; height:720px; overflow:hidden; background:var(--ria); color:#fff; font-family:"Instrument Sans",sans-serif}
+html,body{margin:0; width:1280px; height:720px; overflow:hidden; background:var(--bg); color:var(--ink); font-family:Inter,sans-serif}
 .stage{position:absolute; inset:0; display:grid; grid-template-columns:1fr 360px; gap:70px; align-items:center; padding:0 110px 0 100px}
 .txt{position:relative; height:300px}
 .cap{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; opacity:0; transform:translateY(14px); transition:opacity .45s, transform .45s}
 .cap.on{opacity:1; transform:none}
-.cap h2{font-family:"Instrument Serif",serif; font-weight:400; font-size:58px; line-height:1.04; margin:0}
-.cap h2 em{color:#FF8A70}
-.cap p{font-size:22px; color:#C9DAE7; margin:18px 0 0; max-width:30ch}
+.cap h2{font-family:"Inter Tight",Inter,sans-serif; font-weight:700; font-size:52px; line-height:1.06; letter-spacing:-.035em; margin:0}
+.cap h2 em{color:var(--red); font-style:normal}
+.cap p{font-size:22px; color:var(--ink2); margin:18px 0 0; max-width:30ch}
 .phone{position:relative; width:360px; height:658px; border:10px solid #050505; border-radius:46px; overflow:hidden; background:#000;
-  box-shadow:0 40px 70px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.16)}
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
 .scr{position:absolute; inset:0; transition:opacity .5s}
 .scr.off{opacity:0; pointer-events:none}
 #antes{background:#0e0e0e; display:flex; align-items:center; overflow:hidden}
 #antes img{width:100%; display:block; transform-origin:30% 22%; transition:transform 2.2s cubic-bezier(.4,0,.2,1)}
 #antes.zoom img{transform:scale(3.1)}
 #despues iframe{width:390px; height:844px; border:0; transform:scale(.871); transform-origin:0 0; background:#fff}
-.tap{position:absolute; width:46px; height:46px; margin:-23px; border-radius:50%; background:rgba(255,255,255,.55); border:2px solid #fff;
+.tap{position:absolute; width:46px; height:46px; margin:-23px; border-radius:50%; background:rgba(11,11,11,.28); border:2px solid #fff;
   pointer-events:none; opacity:0; transform:scale(.6); transition:opacity .2s, transform .2s; z-index:5}
 .tap.on{opacity:1; transform:scale(1)}
-.card{position:absolute; inset:0; display:grid; place-items:center; text-align:center; background:var(--ria); opacity:0; transition:opacity .6s; z-index:9}
+.card{position:absolute; inset:0; display:grid; place-items:center; text-align:center; background:var(--bg); opacity:0; transition:opacity .6s; z-index:9}
 .card.on{opacity:1}
-.card h1{font-family:"Instrument Serif",serif; font-weight:400; font-size:96px; line-height:1; margin:0}
-.card p{font-size:26px; color:#C9DAE7; margin:18px 0 0}
-.card .m{margin-top:34px; font-size:22px; color:#fff; padding:12px 26px; border:2px solid rgba(255,255,255,.4); border-radius:99px; display:inline-block}
-.card i{color:var(--pim); font-style:normal}
+.card h1{font-family:"Inter Tight",Inter,sans-serif; font-weight:700; font-size:80px; line-height:1.02; letter-spacing:-.04em; margin:0}
+.card p{font-size:26px; color:var(--ink2); margin:18px 0 0}
+.card .m{margin-top:34px; font-size:22px; font-weight:600; color:#fff; background:var(--ink); padding:14px 28px; border-radius:14px; display:inline-block}
+.card i{font-style:normal; opacity:.7}
 html.v,html.v body{width:720px; height:1280px}
 html.v .stage{grid-template-columns:1fr; grid-template-rows:300px 1fr; gap:34px; padding:64px 56px 0; justify-items:center; align-items:start}
 html.v .txt{width:100%}
 html.v .cap{align-items:center; text-align:center}
-html.v .cap h2{font-size:54px}
+html.v .cap h2{font-size:50px}
 html.v .cap p{font-size:24px}
 html.v .phone{width:440px; height:900px}
 html.v #despues iframe{transform:scale(1.077)}
-html.v .card h1{font-size:76px}
+html.v .card h1{font-size:64px}
 html.v .card p{font-size:24px; padding:0 40px}
 </style>
 </head>

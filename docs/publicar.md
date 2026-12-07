@@ -19,7 +19,8 @@ web/
 El nombre de la carpeta es la URL: en minúsculas, sin acentos y con guiones.
 
 La portada presenta el servicio con un vídeo demo (`web/video/`, se graba con
-`herramientas/video/grabar.js`) y la carta de ejemplo inventada, y no enlaza
+`herramientas/video/grabar.js`; los pósters y `web/img/og.jpg` salen de
+`herramientas/video/poster.js`) y la carta de ejemplo inventada, y no enlaza
 ninguna propuesta a propósito. Cada cliente ve su URL y nada más, y quien llegue a la raíz no se
 entera de a quién más le has presentado algo. Netlify no lista directorios, así
 que las carpetas tampoco se pueden husmear; una ruta que no exista da 404.

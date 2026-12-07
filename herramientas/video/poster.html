@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Póster del vídeo y tarjeta para compartir</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Lo fotografía poster.js en tres tamaños:
+   #h  1280×720   póster del vídeo horizontal  → web/video/poster.jpg
+   #v  720×1280   póster del vídeo vertical    → web/video/poster-vertical.jpg
+   #og 1200×630   tarjeta para compartir       → web/img/og.jpg */
+:root{--bg:#fafaf9; --ink:#0b0b0b; --ink2:#5d5d5b; --soft:#f1f1ef; --red:#c8412e; --red-soft:#fcebe8}
+*{box-sizing:border-box}
+html,body{margin:0; background:var(--bg); color:var(--ink); font-family:Inter,sans-serif; overflow:hidden}
+.st{display:flex; align-items:center; justify-content:center; gap:240px; width:1280px; height:720px}
+.col{display:flex; flex-direction:column; align-items:center; gap:18px}
+.pill{font:600 19px/1 Inter,sans-serif; padding:10px 16px; border-radius:10px; background:var(--soft); color:var(--ink2)}
+.pill.r{background:var(--red-soft); color:var(--red)}
+.ph{width:250px; aspect-ratio:390/844; border:9px solid var(--ink); border-radius:38px; overflow:hidden; background:#000;
+  box-shadow:0 34px 60px -34px rgba(0,0,0,.45)}
+.ph img{width:100%; height:100%; object-fit:cover; object-position:top; display:block}
+.txt{display:none}
+/* vertical */
+html.v .st{width:720px; height:1280px; flex-wrap:wrap; align-content:center; gap:64px 34px}
+html.v .ph{width:318px; border-radius:42px}
+.vh{display:none}
+html.v .vh{display:block; flex-basis:100%; text-align:center; font:700 58px/1.04 "Inter Tight",Inter,sans-serif; letter-spacing:-.04em; margin:0}
+html.v .pill{font-size:22px}
+/* tarjeta */
+html.og .st{width:1200px; height:630px; gap:56px; justify-content:space-between; padding:0 70px}
+html.og .txt{display:block; width:470px}
+html.og .ph{width:196px; border-width:7px; border-radius:30px}
+html.og .pill{font-size:16px; padding:8px 13px}
+html.og .phs{display:flex; gap:26px}
+.brand{display:flex; align-items:center; gap:10px; font:600 22px/1 "Inter Tight",Inter,sans-serif}
+.brand i{width:13px; height:13px; border-radius:4px; background:var(--red)}
+h1{font:700 62px/1.02 "Inter Tight",Inter,sans-serif; letter-spacing:-.04em; margin:34px 0 0}
+.txt p{font-size:23px; line-height:1.4; color:var(--ink2); margin:20px 0 0}
+</style>
+</head>
+<body>
+<div class="st">
+  <h2 class="vh">Vuestra carta,<br>antes y después</h2>
+  <div class="txt">
+    <div class="brand"><i></i>Digitaliza tu carta</div>
+    <h1>Una carta que se lee en el móvil</h1>
+    <p>Con los alérgenos de cada plato por su nombre y en varios idiomas.</p>
+  </div>
+  <div class="col"><span class="pill">Hoy</span><div class="ph"><img src="../cartas/ejemplo/.capturas/antes.png" alt=""></div></div>
+  <div class="col"><span class="pill r">Con la carta nueva</span><div class="ph"><img src="../cartas/ejemplo/.capturas/despues-carta.png" alt=""></div></div>
+</div>
+<script>
+const m = location.hash.slice(1) || 'h'; document.documentElement.className = m;
+if (m === 'og') { // en la tarjeta, los dos móviles juntos a la derecha
+  const st = document.querySelector('.st'), w = document.createElement('div'); w.className = 'phs';
+  st.querySelectorAll('.col').forEach(c => w.appendChild(c)); st.appendChild(w);
+}
+</script>
+</body>
+</html>
