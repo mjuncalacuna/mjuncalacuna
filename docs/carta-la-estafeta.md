@@ -31,14 +31,19 @@ grupos y vinos), extraído de la carta actual: 27 platos y 181 vinos.
 
 ## Fotos
 
-La carta actual no tiene fotos. La página está preparada para llevarlas:
+Sacadas de la ficha del local en Google Maps, recortadas a 4:3 y pasadas a
+WebP en `web/laestafeta/img/`: cada plato tiene `nombre.webp` (1120 px, para
+la ficha) y `nombre-m.webp` (240 px, la miniatura de la lista). La portada es
+`portada.webp`, con el verde de la casa por encima.
 
-- Plato: añadir `img:"img/pulpo.webp"` a su entrada en `D`. La fila muestra
-  la miniatura y al tocarla se abre la ficha con la foto grande.
-- Portada: poner la ruta en `HERO_IMG`; el escudo pasa a ir sobre la foto.
+Llevan foto once platos: ensalada mixta, empanada, almeja, volandeiras,
+calamares, chipirones, pulpo, raxo, abanico, croca y flan. Las de navajas,
+pimientos de Padrón y pollo que hay en Maps no se usan porque esos platos no
+están en la carta.
 
-Las imágenes pueden ir en `web/laestafeta/img/` (se sirven desde el mismo
-dominio).
+Para añadir otra: dejar las dos imágenes en `img/` y poner
+`img:"img/nombre.webp"` en la entrada del plato en `D`. La fila muestra la
+miniatura y, al tocarla, se abre la ficha con la foto grande.
 
 ## Qué corrige respecto a la carta actual
 
@@ -59,5 +64,8 @@ dominio).
     *moluscos* (los cefalópodos son moluscos según el Reglamento 1169/2011).
   - El flan de huevo solo declara *huevo*; lo normal es que lleve leche.
   - Sin declarar: ensalada simple, tarta de queso fría y las cinco carnes.
-- **Fotos** del local y de los platos.
+- **Fotos**: las de Maps las suben tanto clientes como el propio local.
+  Antes de publicar, confirmar que el restaurante puede usarlas o cambiarlas
+  por fotos suyas. Hay que confirmar también qué carne es cada foto (raxo,
+  abanico y croca): se han asignado por cómo se ven.
 - **Horario**: no figura en la carta actual.
