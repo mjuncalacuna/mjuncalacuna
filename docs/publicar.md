@@ -5,19 +5,21 @@ directorio `web/` es la raíz del sitio, así que **cada carpeta es una URL**:
 
 ```
 web/
-  index.html            → manueljuncal.netlify.app/
+  index.html            → manueljuncal.netlify.app/          (portada de Ollo á Carta)
+  ejemplo/index.html    → manueljuncal.netlify.app/ejemplo   (carta de un local inventado)
   osmaristas/index.html → manueljuncal.netlify.app/osmaristas
   laestafeta/index.html → manueljuncal.netlify.app/laestafeta
   la-pipa-tapas/…       → manueljuncal.netlify.app/la-pipa-tapas
   padal-da-santina/…    → manueljuncal.netlify.app/padal-da-santina
+                          y su propuesta en /padal-da-santina/propuesta/
   hangar-218/…          → manueljuncal.netlify.app/hangar-218
   casa-pepe/index.html  → manueljuncal.netlify.app/casa-pepe
 ```
 
 El nombre de la carpeta es la URL: en minúsculas, sin acentos y con guiones.
 
-La portada no enlaza ninguna propuesta a propósito: solo lleva tu nombre y tu
-correo. Cada cliente ve su URL y nada más, y quien llegue a la raíz no se
+La portada presenta el servicio (Ollo á Carta) con una carta de ejemplo
+inventada, y no enlaza ninguna propuesta a propósito. Cada cliente ve su URL y nada más, y quien llegue a la raíz no se
 entera de a quién más le has presentado algo. Netlify no lista directorios, así
 que las carpetas tampoco se pueden husmear; una ruta que no exista da 404.
 

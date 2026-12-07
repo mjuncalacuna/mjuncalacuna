@@ -2,7 +2,8 @@
 //   node herramientas/cartas/capturas.js <slug>            → antes y después, en herramientas/cartas/<slug>/.capturas/
 //   node herramientas/cartas/capturas.js <slug> --tarjeta  → imagen 1200×630 para correo y vista previa
 // La carta actual se lee de herramientas/cartas/<slug>/propuesta.json: antes.url y, si hace falta,
-// antes.sel (elemento al que bajar) o antes.clic (texto de un botón que abre la carta).
+// antes.sel (elemento al que bajar) o antes.clic (texto de un botón que abre la carta). En lugar de antes.url
+// vale antes.archivo, una imagen dentro de la carpeta del local.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const H = __dirname, REPO = path.resolve(H, '../..');
@@ -34,7 +35,7 @@ async function quitaCookies(p) {
   }
   // antes: la carta actual tal como se ve en el móvil
   let ctx = await b.newContext(MOVIL), p = await ctx.newPage();
-  await p.goto(P.antes.url, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(4000);
+  await p.goto(P.antes.archivo ? 'file://' + path.join(D, P.antes.archivo) : P.antes.url, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(4000);
   await quitaCookies(p);
   if (P.antes.clic) { await p.getByText(P.antes.clic, { exact: true }).first().click().catch(() => console.log('sin', P.antes.clic)); await p.waitForTimeout(1500); }
   if (P.antes.sel) {
@@ -49,9 +50,11 @@ async function quitaCookies(p) {
   await p.screenshot({ path: path.join(OUT, 'despues-portada.png') });
   await p.evaluate(() => { const s = document.querySelector('#carta .sec') || document.querySelector('#carta'); scrollTo(0, s.getBoundingClientRect().top + scrollY - 60); });
   await p.waitForTimeout(900); await p.screenshot({ path: path.join(OUT, 'despues-carta.png') });
-  await p.locator('.dish[data-id]').first().click(); await p.waitForTimeout(1100);
-  await p.screenshot({ path: path.join(OUT, 'despues-plato.png') });
-  await p.keyboard.press('Escape'); await p.waitForTimeout(500);
+  if (await p.locator('.dish[data-id]').count()) {   // la ficha solo se abre en platos con foto
+    await p.locator('.dish[data-id]').first().click(); await p.waitForTimeout(1100);
+    await p.screenshot({ path: path.join(OUT, 'despues-plato.png') });
+    await p.keyboard.press('Escape'); await p.waitForTimeout(500);
+  }
   await p.locator('#fbtn').click(); await p.waitForTimeout(700);
   for (const a of ['gluten', 'lacteos']) await p.locator(`#sheet [data-al="${a}"]`).click();
   await p.waitForTimeout(600); await p.screenshot({ path: path.join(OUT, 'despues-filtro.png') });

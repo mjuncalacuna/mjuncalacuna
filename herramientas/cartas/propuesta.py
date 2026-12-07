@@ -15,6 +15,7 @@ from PIL import Image
 import segno
 
 BASE = 'https://manueljuncal.netlify.app'
+MARCA = 'Ollo á Carta'
 MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
 H = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(H))
 slug = sys.argv[1]; D = f'{H}/{slug}'; CAP = f'{D}/.capturas'
@@ -89,7 +90,7 @@ rep = {'__HERO__': V['hero'], '__NAME__': esc(C['name']), '__OGDESC__': esc(ogde
        '__URL__': URL, '__FAVICON__': fav, '__FONTS__': C['fonts'], '__ROOT__': ROOT, '__CSS__': C.get('css', ''),
        '__SYMBOLS__': C.get('symbols', ''), '__BAR_MARK__': C['bar_mark'], '__MES__': f'{MESES[hoy.month-1]} de {hoy.year}',
        '__ANTESQUE__': esc(P['antes'].get('que', 'Vuestra carta hoy')), '__QR__': qr, '__CAMBIOS__': cambios,
-       '__PENDIENTE__': pend, '__FECHA__': f'{hoy.day} de {MESES[hoy.month-1]} de {hoy.year}'}
+       '__PENDIENTE__': pend, '__MARCA__': MARCA, '__FECHA__': f'{hoy.day} de {MESES[hoy.month-1]} de {hoy.year}'}
 for k, v in rep.items():
     assert k in t, k; t = t.replace(k, v)
 if not fav: t = t.replace('<link rel="icon" href="">\n', '')
