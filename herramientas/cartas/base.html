@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="__THEME__">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="__DESC__">
+<link rel="icon" href="__FAVICON__">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="__FONTS__">
+<style>
+:root{
+__ROOT__
+  color-scheme:light;
+}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans),-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--wine); outline-offset:3px; border-radius:8px}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer; padding:0}
+img{display:block}
+a{color:inherit; text-decoration:none}
+.wrap{max-width:860px; margin:0 auto; padding:0 20px}
+.eyebrow{font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--faint)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- portada ---------- */
+.hero{position:relative; overflow:hidden; background:var(--hero); color:var(--cream);
+  background-image:radial-gradient(120% 90% at 50% 0%, var(--hero2) 0%, var(--hero) 62%)}
+.hero-photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.hero.has-photo .hero-veil{position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(var(--hero-rgb),.72) 0%, rgba(var(--hero-rgb),.58) 45%, rgba(var(--hero-rgb),.94) 100%)}
+/* el escudo, grande y casi invisible, da fondo sin necesidad de foto */
+.hero-ghost{position:absolute; right:-70px; top:-30px; width:330px; height:auto; color:#fff; opacity:.045;
+  pointer-events:none}
+.hero.has-photo .hero-ghost{display:none}
+.hero-lang{position:absolute; top:0; left:0; right:0; padding-top:14px; z-index:2}
+.hero-lang .wrap{display:flex; justify-content:flex-end}
+.hero-body{position:relative; z-index:1; text-align:center; padding:60px 0 34px}
+@media(max-width:560px){ .hero-body{padding:54px 0 28px} .hero-ghost{opacity:.035} }
+.hero-escudo{width:clamp(58px,15vw,76px); height:auto; margin:0 auto 18px; color:var(--cream);
+  filter:drop-shadow(0 2px 12px rgba(0,0,0,.35))}
+.hero-mark{width:min(250px,54vw); height:auto; margin:0 auto; color:var(--cream)}
+.hero-rule{display:flex; align-items:center; justify-content:center; gap:12px; margin:20px auto 12px; color:var(--brass)}
+.hero-rule::before,.hero-rule::after{content:""; width:38px; height:1px; background:currentColor; opacity:.6}
+.hero-rule span{font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase}
+.hero-addr{margin:0; font-size:13.5px; color:rgba(var(--cream-rgb),.74)}
+.hero-addr a{color:var(--cream); border-bottom:1px solid rgba(var(--cream-rgb),.35); padding-bottom:1px;
+  transition:border-color .16s ease, color .16s ease}
+.hero-addr a:hover{color:var(--brass); border-color:var(--brass)}
+
+.flags{display:flex; align-items:center; gap:2px; flex:none; padding:3px;
+  border-radius:999px; background:rgba(8,12,7,.35); backdrop-filter:blur(8px);
+  border:1px solid rgba(var(--cream-rgb),.14)}
+.flags button{display:flex; align-items:center; gap:5px; padding:4px 9px;
+  border-radius:999px; line-height:1; color:rgba(var(--cream-rgb),.6);
+  font-size:11px; font-weight:600; letter-spacing:.08em;
+  transition:color .16s ease, background .16s ease}
+.flags svg{width:13px; height:13px; border-radius:50%; flex:none;
+  filter:saturate(.45) opacity(.75); transition:filter .16s ease}
+.flags button:hover{color:rgba(var(--cream-rgb),.9)}
+.flags button[aria-pressed="true"]{color:var(--hero); background:var(--cream)}
+.flags button[aria-pressed="true"] svg{filter:none}
+.flags button:focus-visible{outline:2px solid var(--brass); outline-offset:2px}
+
+/* ---------- barra fija ---------- */
+.bar{position:sticky; top:0; z-index:40; background:rgba(var(--paper-rgb),.93); backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.bar-in{display:flex; align-items:center; gap:14px; min-height:var(--bar)}
+.bar-mark{display:flex; align-items:center; gap:8px; flex:none; padding-right:14px;
+  border-right:1px solid var(--line)}
+.bar-mark svg{width:17px; height:23px; color:var(--green); flex:none}
+.bar-mark span{font-family:var(--serif); font-weight:700; font-size:19px; letter-spacing:.01em;
+  white-space:nowrap; color:var(--green)}
+.bar-mark:hover span{color:var(--wine)}
+@media(max-width:400px){ .bar-mark span{display:none} .bar-mark{padding-right:12px} }
+.navbar{display:flex; align-items:stretch; align-self:stretch; gap:24px; overflow-x:auto; scrollbar-width:none;
+  min-width:0; flex:1 1 auto; padding-right:24px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),transparent 100%)}
+.navbar::-webkit-scrollbar{display:none}
+.navbar a{position:relative; display:flex; align-items:center; white-space:nowrap;
+  font-size:11.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--faint); transition:color .16s ease}
+.navbar a:hover{color:var(--ink)}
+.navbar a[aria-current="true"]{color:var(--ink)}
+.navbar a::after{content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
+  border-radius:3px 3px 0 0; background:transparent; transition:background .16s ease}
+.navbar a[aria-current="true"]::after{background:var(--wine)}
+.fbtn{position:relative; flex:none; display:flex; align-items:center; gap:7px; height:36px; padding:0 12px;
+  border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink);
+  font-size:12.5px; font-weight:600; transition:border-color .16s ease, background .16s ease}
+.fbtn:hover{border-color:var(--faint)}
+.fbtn svg{width:16px; height:16px; fill:currentColor}
+.fbtn.on{background:var(--wine); border-color:var(--wine); color:var(--on-wine)}
+.fbtn .n{display:none; min-width:18px; height:18px; padding:0 5px; border-radius:99px; background:var(--on-wine);
+  color:var(--wine); font-size:11px; line-height:18px; text-align:center}
+.fbtn.on .n{display:inline-block}
+@media(max-width:560px){ .fbtn .lbl{display:none} .fbtn{padding:0 10px} }
+
+/* ---------- intro y filtro ---------- */
+.intro{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px;
+  padding:26px 0 4px}
+.intro p{margin:0; color:var(--muted); font-size:14.5px; max-width:46ch}
+.cta{display:inline-flex; align-items:center; gap:9px; padding:10px 16px 10px 13px; border-radius:999px;
+  background:var(--green); color:var(--cream); font-size:13.5px; font-weight:600;
+  transition:background .16s ease}
+.cta:hover{background:var(--accent-hover)}
+.cta svg{width:18px; height:18px; fill:currentColor}
+.fstate{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-top:18px; padding:13px 15px;
+  border:1px solid color-mix(in srgb, var(--wine) 40%, var(--line)); border-radius:var(--radius);
+  background:color-mix(in srgb, var(--wine) 6%, var(--card)); font-size:13.5px; color:var(--ink)}
+.fstate b{font-weight:600}
+.fstate .fx{margin-left:auto; display:flex; gap:14px}
+.fstate .fx button{font-size:13px; font-weight:600; color:var(--wine); border-bottom:1px solid currentColor}
+
+/* ---------- secciones ---------- */
+.sec{padding-top:46px; scroll-margin-top:calc(var(--bar) + 6px)}
+.sec-head{display:flex; align-items:baseline; gap:14px}
+.sec-head h2{font-family:var(--serif); font-weight:600; font-size:clamp(34px,8vw,46px); line-height:1;
+  margin:0; letter-spacing:-.005em; color:var(--green)}
+.rule{flex:1 1 auto; height:1px; background:var(--line); align-self:center}
+.count{color:var(--faint); font-size:12.5px; white-space:nowrap}
+.sec-note{margin:8px 0 0; color:var(--faint); font-size:13px; font-style:normal}
+
+/* ---------- platos ---------- */
+.dishes{display:flex; flex-direction:column; margin-top:12px}
+.dish{display:flex; gap:18px; align-items:flex-start; width:100%; text-align:left;
+  padding:18px 0; border-top:1px solid var(--line-soft); transition:opacity .2s ease}
+.dish:first-child{border-top:0}
+.dish .body{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:6px}
+.dish .top{display:flex; align-items:baseline; gap:10px}
+.dish .h3{font-family:var(--serif); font-weight:600; font-size:23px; line-height:1.15; margin:0;
+  letter-spacing:-.003em; flex:0 1 auto; text-wrap:balance}
+.dish .u{font-family:var(--sans),system-ui,sans-serif; font-size:12.5px; font-weight:500; color:var(--faint);
+  letter-spacing:0; margin-left:6px; white-space:nowrap}
+.dots{flex:1 1 auto; min-width:16px; border-bottom:1px dotted var(--dots); transform:translateY(-5px)}
+.price{font-family:var(--num); font-weight:600; font-size:15.5px; color:var(--wine); white-space:nowrap;
+  letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+.dish .p{margin:0; font-size:14.5px; line-height:1.55; color:var(--muted); max-width:62ch}
+.dish .foot{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:4px}
+.atag{display:inline-flex; align-items:center; gap:5px; padding:3px 9px 3px 6px;
+  border:1px solid var(--line); border-radius:999px; background:var(--chip);
+  font-size:12px; line-height:1.25; color:var(--muted); white-space:nowrap}
+.atag svg{width:14px; height:14px; fill:var(--wine); flex:none}
+.anone{font-size:12.5px; color:var(--faint); font-style:italic}
+.more{margin-left:auto; font-size:13px; color:var(--muted); white-space:nowrap; padding-left:8px}
+.dish.has:hover .more{color:var(--wine)}
+.dish .art{position:relative; width:96px; flex:none; aspect-ratio:1; border-radius:10px; overflow:hidden;
+  background:var(--line-soft); order:2}
+.dish .art img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .3s ease}
+.dish.has:hover .art img{transform:scale(1.04)}
+@media(min-width:640px){ .dish .art{width:124px} }
+/* en móvil, con miniatura al lado, el precio baja bajo el nombre para que este no se parta en tres */
+@media(max-width:639px){ .dish.has .top{flex-direction:column; align-items:flex-start; gap:3px} .dish.has .dots{display:none} }
+/* filtro de alérgenos: lo que no conviene se apaga y lo dice */
+.flag{display:none; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--wine)}
+.flag svg{width:14px; height:14px; fill:currentColor}
+.dish.off{opacity:.42}
+.dish.off .p,.dish.off .foot{display:none}
+.dish.off .flag,.dish.unk .flag{display:flex}
+.dish.unk .flag{color:#8A6420}
+.dish.unk .anone{display:none}
+.okdot{display:inline-block; width:7px; height:7px; border-radius:50%; background:#4E7A3E; margin-right:7px; vertical-align:middle; transform:translateY(-1px)}
+.dish.ok .h3::after{content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
+  background:#4E7A3E; margin-left:9px; vertical-align:middle; transform:translateY(-2px)}
+
+/* ---------- vinos ---------- */
+.grp{margin-top:26px}
+.grp-h{display:flex; align-items:baseline; gap:12px; padding-bottom:7px; border-bottom:1px solid var(--line)}
+.grp-h h3{font-family:var(--serif); font-weight:600; font-size:24px; line-height:1.1; margin:0; color:var(--green)}
+.grp-h .gn{font-size:12.5px; color:var(--faint)}
+.grp-h .gc{margin-left:auto; font-size:12px; color:var(--faint); white-space:nowrap}
+@media(min-width:820px){ .wl{columns:2; column-gap:44px} }
+.line{break-inside:avoid; display:flex; align-items:baseline; gap:10px; padding:9px 2px; border-bottom:1px solid var(--line-soft)}
+.line .ln{flex:0 1 auto; font-size:15px; line-height:1.35; color:var(--ink)}
+.line .lnote{display:inline; color:var(--faint); font-size:12.5px; margin-left:7px}
+.line .price{font-size:14px}
+.line .dots{transform:translateY(-4px)}
+
+/* ---------- ficha (foto del plato) y panel del filtro ---------- */
+.backdrop{position:fixed; inset:0; z-index:60; background:rgba(var(--ink-rgb),.55); backdrop-filter:blur(3px)}
+.sheet{position:fixed; z-index:61; left:0; right:0; bottom:0; overflow:hidden;
+  background:var(--card); border-top:1px solid var(--line); border-radius:20px 20px 0 0;
+  box-shadow:0 -10px 50px rgba(var(--ink-rgb),.35); animation:rise .26s cubic-bezier(.22,.9,.3,1)}
+.sheet-scroll{max-height:88vh; overflow-y:auto; overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-color:var(--line) transparent}
+.grab{position:absolute; z-index:3; top:0; left:50%; transform:translateX(-50%);
+  width:120px; height:28px; display:flex; align-items:center; justify-content:center; touch-action:none}
+.grab::before{content:""; width:38px; height:4px; border-radius:99px; background:rgba(var(--ink-rgb),.28)}
+.sheet.has-art .grab::before{background:rgba(251,248,241,.8); box-shadow:0 1px 6px rgba(0,0,0,.4)}
+@media(min-width:720px){
+  .grab{display:none}
+  .sheet{left:50%; right:auto; bottom:auto; top:50%; transform:translate(-50%,-50%);
+    width:min(560px,92vw); border-radius:18px; border:1px solid var(--line);
+    animation:pop .2s cubic-bezier(.22,.9,.3,1)}
+  .sheet-scroll{max-height:86vh}
+}
+@keyframes rise{from{transform:translateY(22px); opacity:.4} to{transform:none; opacity:1}}
+@keyframes pop{from{transform:translate(-50%,-48%) scale(.99); opacity:0} to{transform:translate(-50%,-50%) scale(1); opacity:1}}
+@media(prefers-reduced-motion:reduce){ .sheet{animation:none} .dish .art img{transition:none} }
+.sheet-art{position:relative; aspect-ratio:16/10; background:var(--line-soft); overflow:hidden}
+.sheet-art img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.sheet-close{position:absolute; right:12px; top:12px; width:34px; height:34px; border-radius:999px;
+  background:rgba(var(--ink-rgb),.6); color:#FBF8F1; display:grid; place-items:center; backdrop-filter:blur(6px)}
+.sheet-close.plain{position:static; margin-left:auto; flex:none; background:var(--chip); color:var(--ink);
+  border:1px solid var(--line)}
+.sheet-close svg{width:14px; height:14px; fill:currentColor}
+.sheet-body{padding:30px 22px 26px; display:flex; flex-direction:column; gap:16px}
+.sheet.has-art .sheet-body{padding-top:20px}
+@media(min-width:720px){ .sheet-body{padding-top:22px} }
+.sheet-head{display:flex; gap:14px; align-items:flex-start}
+.sheet-head h3{font-family:var(--serif); font-weight:600; font-size:28px; line-height:1.1; margin:0;
+  flex:1 1 auto; color:var(--green); text-wrap:balance}
+.sheet-head .price{font-size:19px; padding-top:4px}
+.sheet p.lede{margin:0; font-size:15.5px; line-height:1.62; color:var(--ink)}
+.block{border-top:1px solid var(--line-soft); padding-top:14px}
+.block > .eyebrow{display:block; margin-bottom:10px}
+.aller-grid{display:flex; flex-wrap:wrap; gap:7px}
+.aller-item{display:flex; align-items:center; gap:7px; padding:6px 13px 6px 9px; border:1px solid var(--line);
+  border-radius:999px; font-size:14px; background:var(--chip)}
+.aller-item svg{width:18px; height:18px; fill:var(--wine); flex:none}
+.warn{font-size:14px; color:var(--muted); line-height:1.55; padding:12px 14px; margin:0;
+  border:1px dashed var(--line); border-radius:10px; background:var(--chip)}
+/* panel del filtro */
+.fp-sub{margin:-6px 0 0; color:var(--muted); font-size:14px}
+.fgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+@media(min-width:520px){ .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.fgrid button{display:flex; align-items:center; gap:9px; padding:10px 12px; border:1px solid var(--line);
+  border-radius:11px; background:var(--chip); font-size:14px; text-align:left; line-height:1.2;
+  transition:background .14s ease, border-color .14s ease, color .14s ease}
+.fgrid button svg{width:20px; height:20px; fill:var(--wine); flex:none}
+.fgrid button:hover{border-color:var(--faint)}
+.fgrid button[aria-pressed="true"]{background:var(--wine); border-color:var(--wine); color:var(--on-wine)}
+.fgrid button[aria-pressed="true"] svg{fill:var(--on-wine)}
+.fp-foot{display:flex; align-items:center; gap:12px; position:sticky; bottom:0; margin:4px -22px -26px;
+  padding:14px 22px calc(14px + env(safe-area-inset-bottom)); background:var(--card); border-top:1px solid var(--line-soft)}
+.fp-foot .res{font-size:13px; color:var(--muted); line-height:1.35}
+.fp-foot .res b{color:var(--ink)}
+.fp-foot .go{margin-left:auto; flex:none; padding:11px 18px; border-radius:999px; background:var(--green);
+  color:var(--cream); font-weight:600; font-size:14px}
+.fp-foot .clr{flex:none; font-size:13px; font-weight:600; color:var(--wine)}
+.fp-note{margin:0; font-size:12.5px; color:var(--faint); line-height:1.5}
+
+/* ---------- leyenda ---------- */
+.legend{margin-top:50px; border-top:1px solid var(--line); padding-top:22px}
+.legend .eyebrow{display:block; margin-bottom:12px}
+.legend-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+.legend-grid div{display:flex; align-items:center; gap:9px; font-size:13px; color:var(--muted)}
+.legend-grid svg{width:18px; height:18px; fill:var(--wine); flex:none}
+.legend p{margin:14px 0 0; color:var(--faint); font-size:12.5px; line-height:1.55; max-width:64ch}
+
+/* ---------- pie ---------- */
+footer{margin-top:50px; padding:34px 0 calc(54px + env(safe-area-inset-bottom)); background:var(--hero); color:var(--cream)}
+.foot-in{display:grid; gap:22px}
+@media(min-width:640px){ .foot-in{grid-template-columns:auto 1fr; gap:28px; align-items:start} }
+.foot-escudo{width:50px; height:auto; color:var(--cream); opacity:.92}
+.foot-mark{font-family:var(--serif); font-weight:600; font-size:26px; margin:0; line-height:1}
+.foot-tag{margin:6px 0 14px; font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--brass)}
+.contact{display:flex; flex-wrap:wrap; gap:8px 20px; margin:0 0 14px; font-size:14px}
+.contact a{border-bottom:1px solid rgba(var(--cream-rgb),.3); padding-bottom:1px; transition:color .16s ease, border-color .16s ease}
+.contact a:hover{color:var(--brass); border-color:var(--brass)}
+footer p.small{margin:0; color:rgba(var(--cream-rgb),.66); font-size:13px; max-width:60ch}
+/* precios: según mercado y varios tamaños */
+.price .sm{font-family:var(--sans); font-weight:500; font-size:13px; font-style:italic; color:var(--faint); letter-spacing:0}
+.price .pp{display:inline-flex; align-items:baseline; gap:5px; margin-left:14px}
+.price .pp:first-child{margin-left:0}
+.price .pl{font-family:var(--sans); font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--faint)}
+@media(max-width:639px){ .dish .top:has(.pp){flex-wrap:wrap; row-gap:4px} .dish .top:has(.pp) .dots{display:none}
+  .dish .top:has(.pp) .price{flex-basis:100%; display:grid; grid-template-columns:repeat(3,max-content); gap:0 22px; white-space:normal}
+  .dish .top:has(.pp) .pp{margin-left:0; display:flex; flex-direction:column; align-items:flex-start; gap:0} }
+.sheet-head .price:has(.pp){display:flex; flex-direction:column; align-items:flex-end; gap:4px}
+.sheet-head .price .pp{margin-left:0}
+__CSS__
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <clipPath id="clipRound" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>
+  <symbol id="f-es" viewBox="0 0 60 60"><g clip-path="url(#clipRound)">
+    <rect width="60" height="60" fill="#AA151B"/><rect y="15" width="60" height="30" fill="#F1BF00"/></g></symbol>
+  <symbol id="f-gl" viewBox="0 0 60 60"><g clip-path="url(#clipRound)">
+    <rect width="60" height="60" fill="#FFFFFF"/><path d="M0 11 L49 60 L60 49 L11 0 Z" fill="#0C4DA2"/></g></symbol>
+  <symbol id="f-en" viewBox="0 0 60 60"><g clip-path="url(#clipRound)">
+    <rect width="60" height="60" fill="#012169"/>
+    <path d="M0 0 L60 60 M60 0 L0 60" stroke="#FFFFFF" stroke-width="13"/>
+    <path d="M0 0 L60 60 M60 0 L0 60" stroke="#C8102E" stroke-width="7"/>
+    <path d="M30 0 V60 M0 30 H60" stroke="#FFFFFF" stroke-width="20"/>
+    <path d="M30 0 V60 M0 30 H60" stroke="#C8102E" stroke-width="12"/></g></symbol>
+__ICONS__
+__SYMBOLS__
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.6 4.2 12 10.6l6.4-6.4 1.4 1.4L13.4 12l6.4 6.4-1.4 1.4-6.4-6.4-6.4 6.4-1.4-1.4L10.6 12 4.2 5.6z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3.5 5.2c0-.7.5-1.2 1.2-1.2h14.6c.7 0 1.2.5 1.2 1.2 0 .3-.1.6-.3.8L14.4 12v5.6c0 .4-.2.7-.5.9l-3 1.8c-.6.4-1.4-.1-1.4-.8V12L3.8 6c-.2-.2-.3-.5-.3-.8z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 2.8c.6 0 1.1.3 1.4.8l8.3 14.6c.6 1.1-.2 2.4-1.4 2.4H3.7c-1.2 0-2-1.3-1.4-2.4l8.3-14.6c.3-.5.8-.8 1.4-.8zm0 5.6c-.6 0-1 .5-1 1.1l.2 5c0 .5.4.8.8.8s.8-.3.8-.8l.2-5c0-.6-.4-1.1-1-1.1zm0 8.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></symbol>
+</svg>
+
+<header class="hero" id="inicio">
+__HERO_GHOST__
+  <div class="hero-lang"><div class="wrap">
+    <div class="flags" role="group" aria-label="Idioma">
+      <button data-lang="es" aria-pressed="true" title="Español">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><use href="#f-es"/></svg><span>ES</span></button>
+      <button data-lang="gl" aria-pressed="false" title="Galego">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><use href="#f-gl"/></svg><span>GL</span></button>
+      <button data-lang="en" aria-pressed="false" title="English">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><use href="#f-en"/></svg><span>EN</span></button>
+    </div>
+  </div></div>
+  <div class="hero-body"><div class="wrap">
+__HERO_MARK__
+    <div class="hero-rule"><span data-t="tagline">Tapería · Pontevedra</span></div>
+__HERO_ADDR__
+  </div></div>
+</header>
+
+<div class="bar"><div class="wrap bar-in">
+  <a class="bar-mark" href="#inicio">
+__BAR_MARK__
+  </a>
+  <nav class="navbar" id="navbar" aria-label="Secciones"></nav>
+  <button class="fbtn" id="fbtn" aria-haspopup="dialog">
+    <svg aria-hidden="true"><use href="#i-filter"/></svg><span class="lbl" data-t="allergensBtn">Alérgenos</span><span class="n" id="fbtn-n"></span>
+  </button>
+</div></div>
+
+<main class="wrap">
+  <div class="intro">
+    <p id="intro-text"></p>
+    <button class="cta" id="cta"><svg aria-hidden="true"><use href="#i-filter"/></svg><span data-t="ctaFilter">Filtrar por alérgenos</span></button>
+  </div>
+  <div class="fstate" id="fstate" hidden></div>
+
+  <div id="carta"></div>
+
+  <div class="legend">
+    <span class="eyebrow" data-t="legendTitle">Alérgenos</span>
+    <div class="legend-grid" id="legend-grid"></div>
+    <p data-t="legendFoot"></p>
+  </div>
+</main>
+
+<footer><div class="wrap foot-in">
+__FOOT_ICON__
+  <div>
+    <p class="foot-mark">__NAME__</p>
+    <p class="foot-tag" data-t="tagline">Tapería · Pontevedra</p>
+    <p class="contact">
+__CONTACT__
+    </p>
+    <p class="small" data-t="footNote"></p>
+  </div>
+</div></footer>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></div>
+
+<script>
+/* ============================ textos ============================ */
+const T = {
+  es:{ tagline:"Tapería · Pontevedra", howTo:"Cómo llegar",
+    intro:(n,w)=>`Ensaladas, raciones y postres caseros, y una bodega de ${w} vinos. Toca un plato con foto para verlo en grande.`,
+    introNoPh:(n,w)=>`Ensaladas, raciones y postres caseros, y una bodega de ${w} vinos.`,
+    allergensBtn:"Alérgenos", ctaFilter:"Filtrar por alérgenos",
+    items:"platos", refs:"referencias", more:"Ver",
+    winesNote:"De menor a mayor precio. Todos los vinos contienen sulfitos.",
+    dessertsNote:"Postres caseros y helados en vaso.",
+    sAller:"Alérgenos", noAller:"Alérgenos sin declarar · pregúntanos",
+    noAllerLong:"La cocina aún no ha declarado los alérgenos de este plato. Pregúntanos en sala antes de pedir.",
+    fTitle:"¿Qué necesitas evitar?",
+    fSub:"Marca tus alérgenos y la carta apagará los platos que los llevan.",
+    fNote:"Usamos los alérgenos que declara la cocina. Los platos sin declarar no se dan por aptos: pregúntanos antes de pedir.",
+    fRes:(ok,tot)=>`<b>${ok} de ${tot}</b> platos sin esos alérgenos`,
+    fGo:"Ver la carta", fClear:"Quitar filtro", fEdit:"Cambiar",
+    fState:(l)=>`Sin <b>${l}</b>`,
+    contains:(l)=>`Contiene ${l}`, unknown:"Sin declarar: pregúntanos",
+    legendTitle:"Alérgenos",
+    legendFoot:"Mostramos los alérgenos que la cocina declara plato a plato. Si tienes alergia o intolerancia, dínoslo antes de pedir: alguna elaboración puede tener trazas.",
+    footNote:"Precios con IVA incluido. Si tienes alguna alergia o intolerancia, avísanos antes de pedir.",
+    close:"Cerrar", and:" y " },
+  gl:{ tagline:"Tapería · Pontevedra", howTo:"Como chegar",
+    intro:(n,w)=>`Ensaladas, racións e sobremesas caseiras, e unha adega de ${w} viños. Toca un prato con foto para velo en grande.`,
+    introNoPh:(n,w)=>`Ensaladas, racións e sobremesas caseiras, e unha adega de ${w} viños.`,
+    allergensBtn:"Alérxenos", ctaFilter:"Filtrar por alérxenos",
+    items:"pratos", refs:"referencias", more:"Ver",
+    winesNote:"De menor a maior prezo. Todos os viños conteñen sulfitos.",
+    dessertsNote:"Sobremesas caseiras e xeados en vaso.",
+    sAller:"Alérxenos", noAller:"Alérxenos sen declarar · pregúntanos",
+    noAllerLong:"A cociña aínda non declarou os alérxenos deste prato. Pregúntanos na sala antes de pedir.",
+    fTitle:"Que necesitas evitar?",
+    fSub:"Marca os teus alérxenos e a carta apagará os pratos que os levan.",
+    fNote:"Usamos os alérxenos que declara a cociña. Os pratos sen declarar non se dan por aptos: pregúntanos antes de pedir.",
+    fRes:(ok,tot)=>`<b>${ok} de ${tot}</b> pratos sen eses alérxenos`,
+    fGo:"Ver a carta", fClear:"Quitar filtro", fEdit:"Cambiar",
+    fState:(l)=>`Sen <b>${l}</b>`,
+    contains:(l)=>`Contén ${l}`, unknown:"Sen declarar: pregúntanos",
+    legendTitle:"Alérxenos",
+    legendFoot:"Amosamos os alérxenos que a cociña declara prato a prato. Se tes alerxia ou intolerancia, dinolo antes de pedir: algunha elaboración pode ter trazas.",
+    footNote:"Prezos con IVE incluído. Se tes algunha alerxia ou intolerancia, avísanos antes de pedir.",
+    close:"Pechar", and:" e " },
+  en:{ tagline:"Tapas bar · Pontevedra", howTo:"Directions",
+    intro:(n,w)=>`Salads, sharing plates, homemade desserts and a cellar of ${w} wines. Tap a dish with a photo to see it larger.`,
+    introNoPh:(n,w)=>`Salads, sharing plates, homemade desserts and a cellar of ${w} wines.`,
+    allergensBtn:"Allergens", ctaFilter:"Filter by allergens",
+    items:"dishes", refs:"wines", more:"View",
+    winesNote:"From lowest to highest price. All wines contain sulphites.",
+    dessertsNote:"Homemade desserts and ice cream cups.",
+    sAller:"Allergens", noAller:"Allergens not declared · please ask",
+    noAllerLong:"The kitchen hasn't declared the allergens for this dish yet. Please ask us before ordering.",
+    fTitle:"What do you need to avoid?",
+    fSub:"Pick your allergens and the menu will dim the dishes that contain them.",
+    fNote:"We use the allergens declared by the kitchen. Dishes without a declaration are never shown as safe: please ask before ordering.",
+    fRes:(ok,tot)=>`<b>${ok} of ${tot}</b> dishes without those allergens`,
+    fGo:"Show menu", fClear:"Clear filter", fEdit:"Change",
+    fState:(l)=>`Without <b>${l}</b>`,
+    contains:(l)=>`Contains ${l}`, unknown:"Not declared: please ask",
+    legendTitle:"Allergens",
+    legendFoot:"We show the allergens the kitchen declares for each dish. If you have an allergy or intolerance, tell us before ordering: some dishes may contain traces.",
+    footNote:"Prices include VAT. If you have an allergy or intolerance, please tell us before ordering.",
+    close:"Close", and:" & " }
+};
+__TX__
+
+const ALLERGENS = {
+  gluten:{icon:"i-gluten", es:"Gluten", gl:"Glute", en:"Gluten"},
+  crustaceos:{icon:"i-crustaceos", es:"Crustáceos", gl:"Crustáceos", en:"Crustaceans"},
+  huevo:{icon:"i-huevo", es:"Huevo", gl:"Ovo", en:"Egg"},
+  pescado:{icon:"i-pescado", es:"Pescado", gl:"Peixe", en:"Fish"},
+  cacahuetes:{icon:"i-cacahuetes", es:"Cacahuetes", gl:"Cacahuetes", en:"Peanuts"},
+  soja:{icon:"i-soja", es:"Soja", gl:"Soia", en:"Soy"},
+  lacteos:{icon:"i-lacteos", es:"Lácteos", gl:"Lácteos", en:"Milk"},
+  frutos:{icon:"i-frutos", es:"Frutos de cáscara", gl:"Froitos de casca", en:"Tree nuts"},
+  apio:{icon:"i-apio", es:"Apio", gl:"Apio", en:"Celery"},
+  mostaza:{icon:"i-mostaza", es:"Mostaza", gl:"Mostaza", en:"Mustard"},
+  sesamo:{icon:"i-sesamo", es:"Sésamo", gl:"Sésamo", en:"Sesame"},
+  sulfitos:{icon:"i-sulfitos", es:"Sulfitos", gl:"Sulfitos", en:"Sulphites"},
+  altramuces:{icon:"i-altramuces", es:"Altramuces", gl:"Chícharos bravos", en:"Lupin"},
+  moluscos:{icon:"i-moluscos", es:"Moluscos", gl:"Moluscos", en:"Molluscs"}
+};
+
+__DATA__
+
+/* ============================ utilidades ============================ */
+let lang="es";
+const sel=new Set();                          /* alérgenos que el cliente quiere evitar */
+const $=s=>document.querySelector(s);
+const sheet=$("#sheet"), backdrop=$("#backdrop");
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const tr=v=> v==null ? "" : typeof v==="string" ? v : (v[lang] ?? v.es);
+const price=v=> v.toFixed(2).replace(".",",")+" €";
+const precio=d=> d.p==null ? `<span class="sm">${T[lang].market}</span>` : Array.isArray(d.p)
+  ? d.p.map(([l,v])=>`<span class="pp"><span class="pl">${esc(tr(l))}</span>${price(v)}</span>`).join("") : price(d.p);
+const AKEYS=Object.keys(ALLERGENS);
+const ordenAl=al=> AKEYS.filter(k=>al.includes(k));
+const dishIds=()=> MENU.filter(c=>c.kind==="dishes").flatMap(c=>c.ids);
+const wineCount=()=> MENU.filter(c=>c.kind==="wines").reduce((n,c)=>n+c.groups.reduce((m,g)=>m+g.w.length,0),0);
+const icon=(id,cls="")=>`<svg${cls?` class="${cls}"`:""} aria-hidden="true"><use href="#${id}"/></svg>`;
+function lista(names){ const t=T[lang]; return names.length<2 ? names.join("") : names.slice(0,-1).join(", ")+t.and+names[names.length-1]; }
+function estado(d){                           /* ok · off · unk, según el filtro */
+  if(!sel.size) return "";
+  if(!d.al) return "unk";
+  return d.al.some(a=>sel.has(a)) ? "off" : "ok";
+}
+
+/* ============================ pintar ============================ */
+function dishRow(id){
+  const d=D[id], t=T[lang], st=estado(d), hayFoto=!!d.img;
+  const chips = d.al
+    ? ordenAl(d.al).map(a=>`<span class="atag">${icon(ALLERGENS[a].icon)}${ALLERGENS[a][lang]}</span>`).join("")
+    : `<span class="anone">${t.noAller}</span>`;
+  const choca = st==="off" ? ordenAl(d.al).filter(a=>sel.has(a)).map(a=>ALLERGENS[a][lang].toLowerCase()) : [];
+  const flag = st==="off" ? `<span class="flag">${icon("i-alert")}${t.contains(lista(choca))}</span>`
+             : st==="unk" ? `<span class="flag">${icon("i-alert")}${t.unknown}</span>` : "";
+  const tag = hayFoto ? "button" : "article";
+  return `<${tag} class="dish${hayFoto?" has":""}${st?" "+st:""}"${hayFoto?` data-id="${id}"`:""}>
+    <span class="body">
+      <span class="top"><span class="h3">${esc(tr(d.n))}${d.u?`<span class="u">${esc(tr(d.u))}</span>`:""}</span>
+        <span class="dots"></span><span class="price">${precio(d)}</span></span>
+      ${ tr(d.d) ? `<span class="p">${esc(tr(d.d))}</span>` : "" }
+      ${flag}
+      <span class="foot">${chips}${hayFoto?`<span class="more">${t.more} →</span>`:""}</span>
+    </span>
+    ${ hayFoto ? `<span class="art"><img src="${d.img.replace(/\.webp$/,"-m.webp")}" alt="" loading="lazy" width="240" height="240"></span>` : "" }
+  </${tag}>`;
+}
+
+function wineLine(w){
+  const [n,o,p]=w, nota=tr(o);
+  return `<div class="line"><span class="ln">${esc(n)}${nota?`<span class="lnote">${esc(nota)}</span>`:""}</span>`+
+    `<span class="dots"></span><span class="price">${price(p)}</span></div>`;
+}
+
+function section(c){
+  const t=T[lang];
+  const n = c.kind==="dishes" ? c.ids.length : c.groups.reduce((m,g)=>m+g.w.length,0);
+  let h = `<section class="sec" id="s-${c.id}"><div class="sec-head"><h2>${esc(tr(c.name))}</h2>`+
+    `<span class="rule"></span><span class="count num">${n} ${c.kind==="dishes"?t.items:t.refs}</span></div>`;
+  if(c.note) h += `<p class="sec-note">${t[c.note]}</p>`;
+  if(c.kind==="dishes"){
+    h += `<div class="dishes">${c.ids.map(dishRow).join("")}</div>`;
+  } else {
+    h += `<p class="sec-note">${t.winesNote}</p>`;
+    h += c.groups.map(g=>{
+      const ws=g.w.slice().sort((a,b)=>a[2]-b[2]);
+      return `<div class="grp"><div class="grp-h"><h3>${esc(tr(g.g))}</h3>${g.gn?`<span class="gn">${esc(g.gn)}</span>`:""}`+
+        `<span class="gc num">${ws.length}</span></div><div class="wl">${ws.map(wineLine).join("")}</div></div>`;
+    }).join("");
+  }
+  return h + `</section>`;
+}
+
+function filtroResumen(){
+  const t=T[lang], ids=dishIds();
+  const ok=ids.filter(id=>estado(D[id])==="ok").length;
+  return {ok, tot:ids.length, html:`<span class="okdot" aria-hidden="true"></span>`+t.fRes(ok, ids.length)};
+}
+
+function pintaEstadoFiltro(){
+  const t=T[lang], fs=$("#fstate"), b=$("#fbtn");
+  b.classList.toggle("on", sel.size>0);
+  $("#fbtn-n").textContent = sel.size || "";
+  if(!sel.size){ fs.hidden=true; fs.innerHTML=""; return; }
+  const nombres=ordenAl([...sel]).map(a=>ALLERGENS[a][lang].toLowerCase());
+  fs.hidden=false;
+  fs.innerHTML = `<span>${t.fState(esc(lista(nombres)))} · ${filtroResumen().html}</span>
+    <span class="fx"><button data-act="edit">${t.fEdit}</button><button data-act="clear">${t.fClear}</button></span>`;
+}
+
+function render(){
+  const t=T[lang];
+  $("#intro-text").textContent = (Object.values(D).some(d=>d.img) ? t.intro : t.introNoPh)(dishIds().length, wineCount());
+  $("#carta").innerHTML = MENU.map(section).join("");
+  $("#navbar").innerHTML = MENU.map(c=>`<a href="#s-${c.id}">${esc(tr(c.nav||c.name))}</a>`).join("");
+  $("#legend-grid").innerHTML = Object.values(ALLERGENS).map(a=>`<div>${icon(a.icon)}${a[lang]}</div>`).join("");
+  pintaEstadoFiltro();
+  spy();
+}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{ const v=T[lang][el.dataset.t]; if(typeof v==="string") el.textContent=v; });
+  document.querySelectorAll(".flags button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
+  if(!sheet.hidden && sheet.dataset.kind==="filter") openFilter(true);
+  render();
+}
+
+function heroFoto(){
+  if(!HERO_IMG) return;
+  const h=$(".hero"); h.classList.add("has-photo");
+  h.insertAdjacentHTML("afterbegin", `<img class="hero-photo" src="${HERO_IMG}" alt=""><div class="hero-veil"></div>`);
+}
+
+/* la barra marca la sección que se está leyendo */
+let quitaSpy=null;
+function spy(){
+  if(quitaSpy) quitaSpy();
+  const links=[...document.querySelectorAll("#navbar a")];
+  const secs=links.map(a=>document.getElementById(a.getAttribute("href").slice(1)));
+  let activo=null, pedido=false;
+  function marca(){
+    pedido=false;
+    const linea=$(".bar").getBoundingClientRect().bottom + 24;
+    let i=-1;
+    secs.forEach((s,n)=>{ if(s && s.getBoundingClientRect().top <= linea) i=n; });
+    const a = links[Math.max(0,i)];
+    if(!a || a===activo) return;
+    activo=a;
+    links.forEach(l=>l.removeAttribute("aria-current"));
+    a.setAttribute("aria-current","true");
+    /* mover la tira solo si el enlace activo se ha salido de la vista */
+    const nb=a.parentElement, r=a.getBoundingClientRect(), rb=nb.getBoundingClientRect();
+    if(r.left < rb.left + 8 || r.right > rb.right - 8)
+      nb.scrollTo({left:Math.max(0, nb.scrollLeft + (r.left - rb.left) - 16), behavior:"smooth"});
+  }
+  function pedir(){ if(!pedido){ pedido=true; requestAnimationFrame(marca); } }
+  addEventListener("scroll", pedir, {passive:true});
+  addEventListener("resize", pedir, {passive:true});
+  quitaSpy=()=>{ removeEventListener("scroll", pedir); removeEventListener("resize", pedir); };
+  marca();
+}
+
+/* ============================ hoja inferior ============================ */
+let lastFocus=null;
+function abreHoja(html, kind, conFoto){
+  if(sheet.hidden) lastFocus=document.activeElement;
+  sheet.dataset.kind=kind;
+  sheet.classList.toggle("has-art", !!conFoto);
+  sheet.innerHTML = `<div class="grab" aria-hidden="true"></div><div class="sheet-scroll">${html}</div>`;
+  sheet.style.transition=""; sheet.style.transform=""; backdrop.style.opacity="";
+  sheet.hidden=false; backdrop.hidden=false; document.body.style.overflow="hidden";
+}
+function closeSheet(){
+  sheet.hidden=true; backdrop.hidden=true; sheet.innerHTML=""; delete sheet.dataset.kind;
+  sheet.style.transition=""; sheet.style.transform=""; backdrop.style.opacity="";
+  document.body.style.overflow="";
+  if(lastFocus) lastFocus.focus();
+}
+
+/* ficha de un plato con foto */
+function openDish(id){
+  const d=D[id]; if(!d) return;
+  const t=T[lang], cerrar=`<button class="sheet-close" data-close aria-label="${t.close}">${icon("i-close")}</button>`;
+  abreHoja(`
+    ${ d.img ? `<div class="sheet-art"><img src="${d.img}" alt="">${cerrar}</div>` : "" }
+    <div class="sheet-body">
+      <div class="sheet-head"><h3 id="sheet-title">${esc(tr(d.n))}${d.u?` <span class="u">${esc(tr(d.u))}</span>`:""}</h3>
+        <span class="price">${precio(d)}</span>${ d.img ? "" : cerrar.replace('sheet-close"','sheet-close plain"') }</div>
+      ${ tr(d.d) ? `<p class="lede">${esc(tr(d.d))}</p>` : "" }
+      <div class="block"><span class="eyebrow">${t.sAller}</span>
+        ${ d.al ? `<div class="aller-grid">${ordenAl(d.al).map(a=>`<span class="aller-item">${icon(ALLERGENS[a].icon)}${ALLERGENS[a][lang]}</span>`).join("")}</div>`
+               : `<p class="warn">${t.noAllerLong}</p>` }</div>
+    </div>`, "dish", !!d.img);
+  sheet.querySelector("[data-close]").focus();
+}
+
+/* panel del filtro de alérgenos */
+function openFilter(repinta){
+  const t=T[lang];
+  const scroll = repinta ? sheet.querySelector(".sheet-scroll")?.scrollTop : 0;
+  abreHoja(`<div class="sheet-body">
+      <div class="sheet-head"><h3 id="sheet-title">${t.fTitle}</h3>
+        <button class="sheet-close plain" data-close aria-label="${t.close}">${icon("i-close")}</button></div>
+      <p class="fp-sub">${t.fSub}</p>
+      <div class="fgrid" role="group" aria-label="${t.sAller}">${AKEYS.map(k=>
+        `<button data-al="${k}" aria-pressed="${sel.has(k)}">${icon(ALLERGENS[k].icon)}${ALLERGENS[k][lang]}</button>`).join("")}</div>
+      <p class="fp-note">${t.fNote}</p>
+      <div class="fp-foot"><span class="res" id="fp-res">${filtroResumen().html}</span>
+        <button class="clr" data-act="clear"${sel.size?"":" hidden"}>${t.fClear}</button>
+        <button class="go" data-close>${t.fGo}</button></div>
+    </div>`, "filter", false);
+  if(repinta){ sheet.querySelector(".sheet-scroll").scrollTop=scroll; }
+  else sheet.querySelector(".fgrid button").focus();
+}
+function toggleAl(k){
+  sel.has(k) ? sel.delete(k) : sel.add(k);
+  const b=sheet.querySelector(`[data-al="${k}"]`); if(b) b.setAttribute("aria-pressed", String(sel.has(k)));
+  const r=$("#fp-res"); if(r) r.innerHTML=filtroResumen().html;
+  const c=sheet.querySelector(".fp-foot .clr"); if(c) c.hidden=!sel.size;
+  render();
+}
+function clearFilter(){ sel.clear(); render(); if(sheet.dataset.kind==="filter") openFilter(true); }
+
+/* arrastrar la hoja hacia abajo para cerrarla (móvil) */
+(function deslizable(){
+  let y0=0, dy=0, t0=0, activo=false, decidido=false, cerrando=false;
+  const centrada=()=>matchMedia("(min-width:720px)").matches;
+  sheet.addEventListener("touchstart", e=>{
+    if(centrada() || cerrando || e.touches.length!==1) return;
+    const sc=sheet.querySelector(".sheet-scroll");
+    if(!e.target.closest(".grab") && sc && sc.scrollTop > 0) return;
+    y0=e.touches[0].clientY; dy=0; t0=Date.now(); activo=true; decidido=false;
+    sheet.style.transition="none";
+  }, {passive:true});
+  sheet.addEventListener("touchmove", e=>{
+    if(!activo) return;
+    const d=e.touches[0].clientY - y0;
+    if(!decidido){
+      if(Math.abs(d) < 6) return;
+      decidido=true;
+      if(d < 0){ activo=false; sheet.style.transition=""; return; }
+    }
+    dy=Math.max(0,d); e.preventDefault();
+    sheet.style.transform=`translateY(${dy}px)`;
+    backdrop.style.opacity=String(Math.max(0, 1 - dy/420));
+  }, {passive:false});
+  function suelta(){
+    if(!activo) return;
+    activo=false;
+    const v=dy/Math.max(1, Date.now()-t0);
+    sheet.style.transition="transform .22s cubic-bezier(.3,.8,.4,1)";
+    if(dy > 110 || (dy > 55 && v > 0.5)){
+      cerrando=true; sheet.style.transform="translateY(100%)"; backdrop.style.opacity="0";
+      let hecho=false;
+      const fin=()=>{ if(hecho) return; hecho=true; cerrando=false; sheet.removeEventListener("transitionend", fin); closeSheet(); };
+      sheet.addEventListener("transitionend", fin); setTimeout(fin, 320);
+    } else { sheet.style.transform=""; backdrop.style.opacity=""; }
+  }
+  sheet.addEventListener("touchend", suelta);
+  sheet.addEventListener("touchcancel", suelta);
+})();
+
+/* ============================ eventos ============================ */
+document.addEventListener("click", e=>{
+  const lg=e.target.closest(".flags button");
+  if(lg){ lang=lg.dataset.lang; applyLang(); return; }
+  if(e.target.closest("#backdrop") || e.target.closest("[data-close]")){ closeSheet(); return; }
+  if(e.target.closest("#fbtn") || e.target.closest("#cta") || e.target.closest('[data-act="edit"]')){ openFilter(); return; }
+  if(e.target.closest('[data-act="clear"]')){ clearFilter(); return; }
+  const al=e.target.closest("[data-al]");
+  if(al && sheet.contains(al)){ toggleAl(al.dataset.al); return; }
+  const hit=e.target.closest(".dish[data-id]");
+  if(hit) openDish(hit.dataset.id);
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !sheet.hidden) closeSheet(); });
+
+heroFoto();
+applyLang();
+</script>
+</body>
+</html>

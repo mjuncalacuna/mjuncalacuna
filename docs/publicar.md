@@ -8,6 +8,9 @@ web/
   index.html            → manueljuncal.netlify.app/
   osmaristas/index.html → manueljuncal.netlify.app/osmaristas
   laestafeta/index.html → manueljuncal.netlify.app/laestafeta
+  la-pipa-tapas/…       → manueljuncal.netlify.app/la-pipa-tapas
+  padal-da-santina/…    → manueljuncal.netlify.app/padal-da-santina
+  hangar-218/…          → manueljuncal.netlify.app/hangar-218
   casa-pepe/index.html  → manueljuncal.netlify.app/casa-pepe
 ```
 
@@ -20,7 +23,8 @@ que las carpetas tampoco se pueden husmear; una ruta que no exista da 404.
 
 ## Añadir un restaurante
 
-1. Crea `web/<slug>/index.html` con la propuesta.
+1. Crea `web/<slug>/index.html` con la propuesta (con `herramientas/cartas`,
+   ver su README).
 2. `git push`. Si el repo está enlazado con Netlify, se publica solo; si no,
    arrastra el contenido de `web/` a la pestaña Deploys del proyecto.
 
