@@ -11,8 +11,8 @@ de cada local.
   contacto, textos de la intro y qué foto va con cada plato).
 - `<slug>/data.js`: la carta (`D` con los platos y `MENU` con las secciones).
 - `<slug>/*.d`: el logo vectorizado, si lo hay.
-- `ejemplo/`: la carta de Taberna Exemplo, un local inventado que sale en la
-  portada (`web/index.html`, capturas en `web/img/`).
+- `ejemplo/`: la carta de Taberna Ejemplo, un local inventado que sale en la
+  portada y en el vídeo demo. `carta_imagen.py` maqueta su «antes» como imagen.
 
 ## Uso
 

@@ -15,7 +15,7 @@ from PIL import Image
 import segno
 
 BASE = 'https://manueljuncal.netlify.app'
-MARCA = 'Ollo á Carta'
+MARCA = 'Manuel Juncal'
 MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
 H = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(H))
 slug = sys.argv[1]; D = f'{H}/{slug}'; CAP = f'{D}/.capturas'

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Escena del vídeo demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Escenario que graba grabar.js: 1280×720 con el texto a la izquierda y el móvil a la derecha,
+   o 720×1280 (escena.html#v) con el texto arriba y el móvil debajo. */
+:root{--ria:#0F3550; --pim:#E2492F}
+*{box-sizing:border-box}
+html,body{margin:0; width:1280px; height:720px; overflow:hidden; background:var(--ria); color:#fff; font-family:"Instrument Sans",sans-serif}
+.stage{position:absolute; inset:0; display:grid; grid-template-columns:1fr 360px; gap:70px; align-items:center; padding:0 110px 0 100px}
+.txt{position:relative; height:300px}
+.cap{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; opacity:0; transform:translateY(14px); transition:opacity .45s, transform .45s}
+.cap.on{opacity:1; transform:none}
+.cap h2{font-family:"Instrument Serif",serif; font-weight:400; font-size:58px; line-height:1.04; margin:0}
+.cap h2 em{color:#FF8A70}
+.cap p{font-size:22px; color:#C9DAE7; margin:18px 0 0; max-width:30ch}
+.phone{position:relative; width:360px; height:658px; border:10px solid #050505; border-radius:46px; overflow:hidden; background:#000;
+  box-shadow:0 40px 70px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.16)}
+.scr{position:absolute; inset:0; transition:opacity .5s}
+.scr.off{opacity:0; pointer-events:none}
+#antes{background:#0e0e0e; display:flex; align-items:center; overflow:hidden}
+#antes img{width:100%; display:block; transform-origin:30% 22%; transition:transform 2.2s cubic-bezier(.4,0,.2,1)}
+#antes.zoom img{transform:scale(3.1)}
+#despues iframe{width:390px; height:844px; border:0; transform:scale(.871); transform-origin:0 0; background:#fff}
+.tap{position:absolute; width:46px; height:46px; margin:-23px; border-radius:50%; background:rgba(255,255,255,.55); border:2px solid #fff;
+  pointer-events:none; opacity:0; transform:scale(.6); transition:opacity .2s, transform .2s; z-index:5}
+.tap.on{opacity:1; transform:scale(1)}
+.card{position:absolute; inset:0; display:grid; place-items:center; text-align:center; background:var(--ria); opacity:0; transition:opacity .6s; z-index:9}
+.card.on{opacity:1}
+.card h1{font-family:"Instrument Serif",serif; font-weight:400; font-size:96px; line-height:1; margin:0}
+.card p{font-size:26px; color:#C9DAE7; margin:18px 0 0}
+.card .m{margin-top:34px; font-size:22px; color:#fff; padding:12px 26px; border:2px solid rgba(255,255,255,.4); border-radius:99px; display:inline-block}
+.card i{color:var(--pim); font-style:normal}
+html.v,html.v body{width:720px; height:1280px}
+html.v .stage{grid-template-columns:1fr; grid-template-rows:300px 1fr; gap:34px; padding:64px 56px 0; justify-items:center; align-items:start}
+html.v .txt{width:100%}
+html.v .cap{align-items:center; text-align:center}
+html.v .cap h2{font-size:54px}
+html.v .cap p{font-size:24px}
+html.v .phone{width:440px; height:900px}
+html.v #despues iframe{transform:scale(1.077)}
+html.v .card h1{font-size:76px}
+html.v .card p{font-size:24px; padding:0 40px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="txt">
+    <div class="cap" id="c1"><h2>Así se ve hoy en el móvil la carta de muchos restaurantes</h2></div>
+    <div class="cap" id="c2"><h2>Hay que <em>ampliar</em> para leerla</h2><p>Y los alérgenos son números que el cliente tiene que buscar en una leyenda.</p></div>
+    <div class="cap" id="c3"><h2>Así se ve con una carta hecha para el móvil</h2></div>
+    <div class="cap" id="c4"><h2>Cada plato con su precio y sus alérgenos <em>por su nombre</em></h2></div>
+    <div class="cap" id="c5"><h2>El cliente marca lo que no puede comer</h2><p>Por ejemplo, gluten y lácteos.</p></div>
+    <div class="cap" id="c6"><h2>…y ve al momento qué puede pedir</h2><p>Los platos que no le sirven se apagan.</p></div>
+    <div class="cap" id="c7"><h2>En varios idiomas, con <em>un toque</em></h2></div>
+    <div class="cap" id="c8"><h2>Con la marca de vuestro local</h2><p>Sin apps ni descargas: un enlace o un QR en la mesa.</p></div>
+  </div>
+  <div class="phone">
+    <div class="scr" id="antes"><img src="../cartas/ejemplo/carta-imagen.jpg" alt=""></div>
+    <div class="scr off" id="despues"><iframe id="ifr" src="../../web/ejemplo/index.html" title="Carta de ejemplo"></iframe></div>
+    <div class="tap" id="tap"></div>
+  </div>
+</div>
+<div class="card on" id="ini"><div><h1>Manuel Juncal</h1><p>Cartas digitales para restaurantes</p></div></div>
+<div class="card" id="fin"><div><h1>¿Os preparo una<br>con vuestra carta?</h1><p>Manuel Juncal · cartas digitales para restaurantes</p><span class="m">manueljuncalacuna<i>@</i>gmail.com</span></div></div>
+<script>
+const V = location.hash === '#v'; if (V) document.documentElement.classList.add('v');
+const $ = id => document.getElementById(id);
+window.cap = n => { document.querySelectorAll('.cap').forEach(c => c.classList.toggle('on', c.id === 'c' + n)); };
+window.card = (id, on) => $(id).classList.toggle('on', on);
+window.pantalla = s => { $('antes').classList.toggle('off', s !== 'antes'); $('despues').classList.toggle('off', s !== 'despues'); };
+window.zoom = on => $('antes').classList.toggle('zoom', on);
+// marca un toque en la pantalla, en coordenadas de la carta (390 de ancho)
+window.toque = (x, y) => { const t = $('tap'), k = V ? 1.077 : .871; t.style.left = (x * k) + 'px'; t.style.top = (y * k) + 'px';
+  t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 380); };
+</script>
+</body>
+</html>

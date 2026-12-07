@@ -6,236 +6,159 @@
 <!-- Quitar el noindex cuando la portada esté en el dominio propio -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0F3550">
-<title>Ollo á Carta · Cartas digitales para restaurantes en Pontevedra</title>
-<meta name="description" content="Cartas digitales para restaurantes y bares de Pontevedra: se leen en el móvil sin ampliar, con los alérgenos de cada plato y filtro, en español, gallego e inglés, y con la marca del local.">
+<title>Manuel Juncal · Cartas digitales para restaurantes</title>
+<meta name="description" content="Hago cartas digitales para restaurantes y bares: se leen en el móvil sin ampliar, con los alérgenos de cada plato y un filtro, en varios idiomas y con la marca del local.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ollo á Carta · Cartas digitales para restaurantes">
-<meta property="og:description" content="Vuestra carta, clara en cualquier móvil: alérgenos por nombre, filtro, tres idiomas y vuestra marca.">
+<meta property="og:title" content="Manuel Juncal · Cartas digitales para restaurantes">
+<meta property="og:description" content="Cartas que se leen bien en el móvil: alérgenos por nombre, filtro, varios idiomas y la marca del local.">
 <meta property="og:image" content="https://manueljuncal.netlify.app/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3550'/%3E%3Cpath d='M8 32Q32 8 56 32Q32 56 8 32Z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%23E2492F' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23E2492F'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3550'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23fff'%3EMJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: un profesional de aquí que explica claro y sin humo lo que hace.
-   IDEA: la página se comporta como una carta: lo que incluye va con puntos guía y «Incluido» donde iría el precio.
-   PICTURE: un móvil con cortinilla que pasa de la carta en imagen a la carta nueva.
-   COLOUR and TYPE: azul ría de fondo, blanco, pimentón para lo que importa; Instrument Serif + Instrument Sans.
-   LAYOUT: cabecera con cortinilla; qué incluye como carta; cómo funciona; ejemplo en tres móviles; contacto. */
-:root{--ria:#0F3550; --ria2:#164668; --pim:#E2492F; --pim2:#C93A22; --ink:#141619; --mut:#58616B; --line:#DCE2E7; --soft:#F1F4F6; --paper:#fff;
+/* VOICE: una persona que se presenta y enseña su trabajo, de tú a tú, sin humo.
+   IDEA: la tarjeta de presentación de un oficio: nombre, lo que hago y el trabajo enseñándose solo en vídeo.
+   PICTURE: el vídeo del servicio, grande, bajo el saludo.
+   COLOUR and TYPE: azul oscuro de fondo, blanco, rojo para lo que importa; Instrument Serif + Instrument Sans.
+   LAYOUT: barra con nombre; saludo y vídeo; cuatro puntos; cómo trabajo; contacto. */
+:root{--ria:#0F3550; --ria2:#164668; --pim:#E2492F; --pim2:#C93A22; --ink:#141619; --mut:#58616B; --line:#DCE2E7; --soft:#F1F4F6;
   --serif:"Instrument Serif",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box; min-width:0}
 html{scroll-behavior:smooth; scroll-padding-top:76px; -webkit-text-size-adjust:100%}
-body{margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 var(--sans); overflow-x:clip}
+body{margin:0; background:#fff; color:var(--ink); font:17px/1.55 var(--sans); overflow-x:clip}
 h1,h2,h3{font-family:var(--serif); font-weight:400; line-height:1.04; text-wrap:balance; margin:0}
 p{margin:0}
 a{color:inherit}
-.wrap{max-width:1180px; margin:0 auto; padding:0 max(5vw,18px)}
+.wrap{max-width:1120px; margin:0 auto; padding:0 max(5vw,18px)}
 :focus-visible{outline:3px solid var(--pim); outline-offset:3px}
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:0 24px; border-radius:99px;
-  font-weight:600; font-size:16.5px; text-decoration:none; border:2px solid transparent; transition:background .2s,color .2s,border-color .2s}
+.btn{display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:0 24px; border-radius:99px;
+  font-weight:600; font-size:16.5px; text-decoration:none; border:2px solid transparent; transition:background .2s,border-color .2s}
 .btn.p{background:var(--pim); color:#fff}
 .btn.p:hover{background:var(--pim2)}
 .btn.o{border-color:rgba(255,255,255,.45); color:#fff}
 .btn.o:hover{border-color:#fff}
-.btn.d{background:var(--ria); color:#fff}
-.btn.d:hover{background:var(--ria2)}
 
-/* barra */
-.nav{position:sticky; top:0; z-index:9; background:rgba(255,255,255,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex; align-items:center; gap:24px; min-height:64px}
-.logo{display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--serif); font-size:27px; line-height:1}
-.logo svg{width:40px; height:32px; flex:none}
-.logo i{color:var(--pim)}
-.nav nav{display:flex; gap:22px; margin-left:auto; font-size:15.5px}
-.nav nav a{text-decoration:none; color:var(--mut)}
-.nav nav a:hover{color:var(--ink)}
+.nav{position:sticky; top:0; z-index:9; background:rgba(15,53,80,.96); backdrop-filter:blur(10px); color:#fff; border-bottom:1px solid rgba(255,255,255,.1)}
+.nav .wrap{display:flex; align-items:center; gap:16px; min-height:64px}
+.name{font-family:var(--serif); font-size:28px; line-height:1; text-decoration:none}
+.nav small{font-size:14.5px; color:#9FB6C8; margin-right:auto}
 .nav .btn{min-height:42px; padding:0 18px; font-size:15px}
-@media(max-width:820px){ .nav nav{display:none} .nav .btn{margin-left:auto} }
-@media(max-width:380px){ .logo{font-size:23px} .nav .btn{padding:0 14px} }
+@media(max-width:640px){ .nav small{display:none} .nav .btn{margin-left:auto} }
 
-/* cabecera */
-.hero{background:var(--ria); color:#fff; padding:clamp(40px,7vw,88px) 0 clamp(44px,7vw,96px)}
-.hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,330px); gap:clamp(36px,7vw,100px); align-items:center}
-.kick{font-size:15px; font-weight:500; color:#9FC4E0; margin-bottom:18px}
-.hero h1{font-size:clamp(44px,6.4vw,76px); letter-spacing:-.01em}
+.hero{background:var(--ria); color:#fff; padding:clamp(44px,7vw,84px) 0 clamp(48px,7vw,90px); text-align:center}
+.kick{font-size:15.5px; font-weight:500; color:#9FC4E0; margin-bottom:16px}
+.hero h1{font-size:clamp(40px,6vw,70px); max-width:16ch; margin:0 auto}
 .hero h1 em{color:#FF8A70}
-.lead{font-size:19px; color:#D3E1EC; margin:24px 0 32px; max-width:52ch}
-.ctas{display:flex; flex-wrap:wrap; gap:12px}
-.note{font-size:14.5px; color:#9FB6C8; margin-top:18px}
-@media(max-width:820px){ .hero .wrap{grid-template-columns:minmax(0,1fr)} .tel{max-width:300px; width:100%; margin:0 auto} }
-.wipe{position:relative; aspect-ratio:390/844; border:9px solid #050505; border-radius:42px; overflow:hidden; background:#000; --x:52%;
-  box-shadow:0 40px 70px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.16)}
-.wipe img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
-.wipe .aft{position:absolute; inset:0; clip-path:inset(0 0 0 var(--x))}
-.wipe .bar{position:absolute; top:0; bottom:0; left:var(--x); width:3px; margin-left:-1.5px; background:#fff; pointer-events:none; box-shadow:0 0 10px rgba(0,0,0,.5)}
-.wipe .bar::after{content:"‹ ›"; position:absolute; top:50%; left:50%; width:44px; height:44px; margin:-22px; border-radius:50%; background:#fff; color:#222;
-  display:grid; place-items:center; font:600 20px/1 system-ui,sans-serif; letter-spacing:2px; box-shadow:0 4px 14px rgba(0,0,0,.45)}
-.wipe .tg{position:absolute; bottom:14px; padding:4px 11px; border-radius:99px; font-size:13px; font-weight:600; pointer-events:none}
-.wipe .tg.l{left:12px; background:rgba(0,0,0,.78); color:#fff}
-.wipe .tg.r{right:12px; background:#fff; color:#111}
-.wipe input{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize}
-.wipe:has(input:focus-visible){outline:3px solid #fff; outline-offset:5px}
-.cap{font-size:13.5px; color:#9FB6C8; text-align:center; margin-top:14px}
+.lead{font-size:19px; color:#D3E1EC; margin:22px auto 0; max-width:56ch}
+.vid{max-width:1000px; margin:clamp(32px,5vw,52px) auto 0; border-radius:20px; overflow:hidden; background:#0b2a40;
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12)}
+.vid video{display:block; width:100%; height:auto; aspect-ratio:16/9; background:#0b2a40}
+@media(max-width:640px){ .vid{max-width:400px; border-radius:24px} .vid video{aspect-ratio:9/16} }
+.ctas{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:32px}
+.note{font-size:14.5px; color:#9FB6C8; margin-top:16px}
 
-/* bandas */
-.band{padding:clamp(56px,8vw,104px) 0}
-.band h2{font-size:clamp(38px,5vw,56px)}
-.sub{color:var(--mut); font-size:18px; margin-top:14px; max-width:58ch}
-
-/* qué incluye, como una carta */
-.inc .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,300px); gap:clamp(36px,6vw,88px); align-items:start}
-@media(max-width:900px){ .inc .wrap{grid-template-columns:minmax(0,1fr)} .inc .side{display:none} }
-.carta{margin-top:36px; border:1px solid var(--line); border-radius:22px; padding:clamp(22px,4vw,44px); background:#fff;
-  box-shadow:0 30px 60px -44px rgba(15,53,80,.45)}
-.carta h3{font-size:30px; color:var(--ria); display:flex; align-items:center; gap:14px; margin:0 0 18px}
-.carta h3::after{content:""; flex:1; height:1px; background:var(--line)}
-.carta h3 + ul{margin-bottom:34px}
-.carta ul{list-style:none; margin:0; padding:0; display:grid; gap:18px}
-.it .t{display:flex; align-items:baseline; gap:10px}
-.it b{font-weight:600; font-size:18px}
-.it .dots{flex:1; border-bottom:2px dotted #B9C3CC; transform:translateY(-4px); min-width:24px}
-.it .pr{font-family:var(--serif); font-style:italic; font-size:20px; color:var(--pim); white-space:nowrap}
-.it p{color:var(--mut); font-size:16px; margin-top:3px; max-width:56ch}
-.side{position:sticky; top:100px}
-.ph{aspect-ratio:390/844; border:7px solid #111; border-radius:34px; overflow:hidden; background:#000; box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
-.ph img{display:block; width:100%; height:100%; object-fit:cover}
-figure{margin:0}
-figcaption{font-size:14.5px; color:var(--mut); text-align:center; margin-top:12px}
-
-/* cómo funciona */
+.band{padding:clamp(56px,8vw,100px) 0}
+.band h2{font-size:clamp(36px,4.6vw,52px)}
+.pts{list-style:none; margin:36px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(18px,2.6vw,34px)}
+@media(max-width:900px){ .pts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media(max-width:540px){ .pts{grid-template-columns:minmax(0,1fr)} }
+.pts li{border-top:3px solid var(--pim); padding-top:18px}
+.pts h3{font-size:27px; color:var(--ria); margin-bottom:8px}
+.pts p{color:var(--mut); font-size:16.5px}
 .pasos{background:var(--soft)}
-.pasos ol{list-style:none; margin:40px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,3vw,40px); counter-reset:p}
-@media(max-width:820px){ .pasos ol{grid-template-columns:minmax(0,1fr)} }
-.pasos li{border-top:3px solid var(--pim); padding-top:20px}
-.pasos h3{font-size:30px; color:var(--ria); margin-bottom:10px}
+.pasos .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:clamp(28px,5vw,72px)}
+@media(max-width:820px){ .pasos .wrap{grid-template-columns:minmax(0,1fr)} }
+.pasos ol{list-style:none; margin:0; padding:0; display:grid; gap:24px; counter-reset:p}
+.pasos li{display:grid; grid-template-columns:48px minmax(0,1fr); gap:16px; counter-increment:p}
+.pasos li::before{content:counter(p); width:44px; height:44px; border-radius:50%; background:var(--ria); color:#fff;
+  display:grid; place-items:center; font-family:var(--serif); font-size:24px}
+.pasos h3{font-size:26px; margin-bottom:4px}
 .pasos p{color:var(--mut)}
+.pasos .ej{margin-top:20px; font-size:16.5px}
+.pasos .ej a{color:var(--ria); font-weight:600}
 
-/* ejemplo */
-.ej{text-align:center}
-.ej .sub{margin-left:auto; margin-right:auto}
-.tres{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,3vw,44px); max-width:900px; margin:44px auto 36px; text-align:center}
-@media(max-width:700px){
-  .tres{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:16px; margin:36px calc(-1*max(5vw,18px)) 28px; padding:0 max(5vw,18px) 10px}
-  .tres figure{flex:none; width:64vw; max-width:260px; scroll-snap-align:center}
-}
-
-/* contacto */
 .con{background:var(--ria); color:#fff}
 .con .wrap{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(28px,5vw,72px); align-items:end}
 @media(max-width:820px){ .con .wrap{grid-template-columns:minmax(0,1fr)} }
-.con .sub{color:#C9DAE7}
+.con p{color:#C9DAE7; font-size:18px; margin-top:14px; max-width:52ch}
 .mail{display:grid; gap:14px; justify-items:start}
-.mail p{font-size:15.5px; color:#9FB6C8}
-.mail p b{color:#fff; font-weight:500; overflow-wrap:anywhere}
+.mail span{font-size:16px; color:#fff; overflow-wrap:anywhere}
 footer{padding:26px 0 34px; font-size:14px; color:var(--mut)}
 footer .wrap{display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between}
 @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .btn{transition:none} }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="ollo" viewBox="0 0 40 32"><path d="M2 16Q20 -1 38 16Q20 33 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-    <circle cx="20" cy="16" r="7.2" fill="none" stroke="#E2492F" stroke-width="2.4"/><circle cx="20" cy="16" r="3.2" fill="#E2492F"/></symbol>
-</svg>
-
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#inicio" aria-label="Ollo á Carta, inicio"><svg aria-hidden="true"><use href="#ollo"/></svg><span>Ollo <i>á</i> Carta</span></a>
-  <nav aria-label="Secciones"><a href="#incluye">Qué incluye</a><a href="#como">Cómo funciona</a><a href="#ejemplo">Ejemplo</a></nav>
-  <a class="btn p" href="#contacto">Pide tu propuesta</a>
+  <a class="name" href="#inicio">Manuel Juncal</a>
+  <small>Cartas digitales para restaurantes</small>
+  <a class="btn p" href="#contacto">Escríbeme</a>
 </div></header>
 
 <main id="inicio">
 <section class="hero"><div class="wrap">
-  <div>
-    <p class="kick">Cartas digitales para restaurantes y bares de Pontevedra</p>
-    <h1>Vuestra carta, <em>clara</em> en cualquier móvil</h1>
-    <p class="lead">Paso vuestra carta a una página que se lee sin ampliar, con los alérgenos de cada plato por su nombre, en español, gallego e inglés, y con la marca de vuestro local.</p>
-    <div class="ctas">
-      <a class="btn p" href="#contacto">Pide tu propuesta</a>
-      <a class="btn o" href="ejemplo/">Ver una carta de ejemplo</a>
-    </div>
-    <p class="note">Os preparo la propuesta con vuestra propia carta, para probarla antes de decidir nada.</p>
+  <p class="kick">Cartas digitales para restaurantes y bares</p>
+  <h1>Hago cartas que se leen <em>bien</em> en el móvil</h1>
+  <p class="lead">Paso vuestra carta a una página clara, con los alérgenos de cada plato por su nombre, un filtro para quien no puede comer algo, varios idiomas y la marca de vuestro local.</p>
+  <div class="vid">
+    <video id="demo" poster="video/demo.jpg" controls muted autoplay loop playsinline preload="metadata"
+      aria-label="Demostración: una carta en imagen frente a la carta digital, con el filtro de alérgenos y el cambio de idioma">
+      <source src="video/demo-vertical.mp4" type="video/mp4" media="(max-width:640px)">
+      <source src="video/demo.mp4" type="video/mp4">
+    </video>
   </div>
-  <div class="tel">
-    <div class="wipe" id="wipe">
-      <img src="img/ejemplo-antes.webp" alt="Antes: la carta como una imagen que hay que ampliar" width="390" height="844">
-      <div class="aft"><img src="img/ejemplo-carta.webp" alt="Después: la carta en texto, con alérgenos por plato" width="390" height="844"></div>
-      <span class="bar"></span><span class="tg l">Antes</span><span class="tg r">Después</span>
-      <input type="range" id="wr" min="0" max="100" value="52" aria-label="Mover la cortinilla entre antes y después">
-    </div>
-    <p class="cap">Arrastra para comparar · ejemplo con una taberna inventada</p>
+  <div class="ctas">
+    <a class="btn p" href="#contacto">Pide tu propuesta</a>
+    <a class="btn o" href="ejemplo/">Prueba la carta de ejemplo</a>
   </div>
+  <p class="note">Os la preparo con vuestra propia carta, para probarla antes de decidir nada.</p>
 </div></section>
 
-<section class="band inc" id="incluye"><div class="wrap">
-  <div>
-    <h2>Qué incluye</h2>
-    <p class="sub">Todo lo que necesita una carta para que el cliente la lea, la entienda y pida tranquilo.</p>
-    <div class="carta">
-      <h3>Para quien come</h3>
-      <ul>
-        <li class="it"><div class="t"><b>Se lee sin ampliar</b><span class="dots"></span><span class="pr">Incluido</span></div><p>Texto de verdad, no una foto de la carta: se lee a tamaño normal en cualquier móvil.</p></li>
-        <li class="it"><div class="t"><b>Alérgenos por su nombre</b><span class="dots"></span><span class="pr">Incluido</span></div><p>Los catorce de la normativa europea, escritos en cada plato. Nada de iconos sin leyenda.</p></li>
-        <li class="it"><div class="t"><b>Filtro de alérgenos</b><span class="dots"></span><span class="pr">Incluido</span></div><p>El cliente marca lo que no puede comer y ve al momento qué platos puede pedir.</p></li>
-        <li class="it"><div class="t"><b>Tres idiomas</b><span class="dots"></span><span class="pr">Incluido</span></div><p>Español, gallego e inglés, con un toque. Para la gente de aquí y para quien hace el Camino.</p></li>
-        <li class="it"><div class="t"><b>Fotos de los platos</b><span class="dots"></span><span class="pr">Incluido</span></div><p>Al tocar un plato con foto se abre en grande, con su descripción y alérgenos.</p></li>
-      </ul>
-      <h3>Para el local</h3>
-      <ul>
-        <li class="it"><div class="t"><b>Con vuestra marca</b><span class="dots"></span><span class="pr">Incluido</span></div><p>Vuestro logo redibujado, vuestros colores y una tipografía que vaya con el local.</p></li>
-        <li class="it"><div class="t"><b>Sin apps ni descargas</b><span class="dots"></span><span class="pr">Incluido</span></div><p>Se abre en el navegador desde un enlace: en Google, en Instagram o en la web.</p></li>
-        <li class="it"><div class="t"><b>Código QR para las mesas</b><span class="dots"></span><span class="pr">Incluido</span></div><p>Para las mesas, la barra o el escaparate, que lleva directo a la carta.</p></li>
-      </ul>
-    </div>
-  </div>
-  <figure class="side"><div class="ph"><img src="img/ejemplo-filtro.webp" alt="Filtro de alérgenos de la carta de ejemplo" loading="lazy" width="390" height="844"></div><figcaption>El filtro: gluten y lácteos fuera</figcaption></figure>
+<section class="band"><div class="wrap">
+  <h2>Qué tiene una carta mía</h2>
+  <ul class="pts">
+    <li><h3>Se lee sin ampliar</h3><p>Texto de verdad, no una foto de la carta, en cualquier móvil.</p></li>
+    <li><h3>Alérgenos claros</h3><p>Los catorce de la normativa, por su nombre en cada plato, y un filtro para quitarlos.</p></li>
+    <li><h3>Varios idiomas</h3><p>Español, inglés y los que pida vuestra clientela, con un toque.</p></li>
+    <li><h3>Vuestra marca</h3><p>Logo, colores y tipografía del local. Sin apps: un enlace o un QR en la mesa.</p></li>
+  </ul>
 </div></section>
 
-<section class="band pasos" id="como"><div class="wrap">
-  <h2>Cómo funciona</h2>
+<section class="band pasos"><div class="wrap">
+  <div>
+    <h2>Cómo trabajo</h2>
+    <p class="ej">¿Quieres verla por dentro? <a href="ejemplo/">Abre la carta de ejemplo</a> en el móvil.</p>
+  </div>
   <ol>
-    <li><h3>Me pasáis la carta</h3><p>Una foto, un PDF o la que tengáis en la web. Si ya está publicada, la saco yo.</p></li>
-    <li><h3>Os preparo una propuesta</h3><p>Con vuestros platos, precios y marca, para que la probéis en el móvil antes de decidir nada.</p></li>
-    <li><h3>La ajustamos y la publicáis</h3><p>Revisamos juntos alérgenos y precios, y la enlazáis desde Google, Instagram y el QR de las mesas.</p></li>
+    <li><div><h3>Me pasáis la carta</h3><p>Una foto, un PDF o la que tengáis en la web. Si ya está publicada, la saco yo.</p></div></li>
+    <li><div><h3>Os preparo una propuesta</h3><p>Con vuestros platos, precios y marca, para que la probéis en el móvil antes de decidir nada.</p></div></li>
+    <li><div><h3>La ajustamos y la publicáis</h3><p>Revisamos juntos alérgenos y precios, y la enlazáis desde Google, Instagram y las mesas.</p></div></li>
   </ol>
-</div></section>
-
-<section class="band ej" id="ejemplo"><div class="wrap">
-  <h2>Así queda una carta</h2>
-  <p class="sub">Una taberna inventada, con su carta completa. Ábrela en el móvil y prueba el filtro y los idiomas.</p>
-  <div class="tres">
-    <figure><div class="ph"><img src="img/ejemplo-portada.webp" alt="Portada de la carta de ejemplo" loading="lazy" width="390" height="844"></div><figcaption>Portada con la marca del local</figcaption></figure>
-    <figure><div class="ph"><img src="img/ejemplo-carta.webp" alt="Lista de platos con precios y alérgenos" loading="lazy" width="390" height="844"></div><figcaption>Platos, precios y alérgenos</figcaption></figure>
-    <figure><div class="ph"><img src="img/ejemplo-filtro.webp" alt="Filtro de alérgenos" loading="lazy" width="390" height="844"></div><figcaption>Filtro para quien no puede comer algo</figcaption></figure>
-  </div>
-  <a class="btn d" href="ejemplo/">Abrir la carta de ejemplo</a>
 </div></section>
 
 <section class="band con" id="contacto"><div class="wrap">
   <div>
     <h2>¿Os preparo una propuesta?</h2>
-    <p class="sub">Escribidme con el nombre del local y, si la tenéis, la dirección de vuestra carta. Os mando una versión con vuestros platos para que la probéis.</p>
+    <p>Escribidme con el nombre del local y, si la tenéis, la dirección de vuestra carta. Os mando una versión con vuestros platos para que la probéis.</p>
   </div>
   <div class="mail">
     <a class="btn p" href="mailto:manueljuncalacuna@gmail.com?subject=Propuesta%20de%20carta">Escríbeme</a>
-    <p>Manuel Juncal · Pontevedra<br><b>manueljuncalacuna@gmail.com</b></p>
+    <span>manueljuncalacuna@gmail.com</span>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <span>Ollo á Carta · cartas digitales para restaurantes</span>
-  <span>Manuel Juncal · Pontevedra · 2026</span>
+  <span>Manuel Juncal · cartas digitales para restaurantes</span>
+  <span>2026</span>
 </div></footer>
-
 <script>
-{
-  const w = document.getElementById('wipe'), r = document.getElementById('wr');
-  r.addEventListener('input', () => w.style.setProperty('--x', r.value + '%'));
+{ // en móvil, el póster del vídeo vertical
+  if (matchMedia('(max-width:640px)').matches) document.getElementById('demo').poster = 'video/demo-vertical.jpg';
 }
 </script>
 </body>

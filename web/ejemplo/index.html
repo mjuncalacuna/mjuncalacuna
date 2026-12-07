@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#26313A">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Carta de ejemplo de una taberna gallega inventada, para enseñar cómo queda una carta digital con alérgenos y tres idiomas.">
+<meta name="description" content="Carta de ejemplo de una taberna inventada, para enseñar cómo queda una carta digital con alérgenos y en varios idiomas.">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyNjMxM0EiLz48dGV4dCB4PSIzMiIgeT0iNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjI2IiBmaWxsPSIjRTBCNDVDIj5URTwvdGV4dD48L3N2Zz4=">
-<title>Taberna Exemplo · Carta</title>
+<title>Taberna Ejemplo · Carta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap">
@@ -298,6 +298,7 @@ footer p.small{margin:0; color:rgba(var(--cream-rgb),.66); font-size:13px; max-w
 .dish .h3{font-weight:600; font-size:18.5px; line-height:1.25}
 .sheet-head h3{font-weight:700; font-size:23px; line-height:1.2}
 .price{font-weight:600; font-size:16.5px}
+.flags button[data-lang="gl"]{display:none}
 </style>
 </head>
 <body>
@@ -347,7 +348,7 @@ footer p.small{margin:0; color:rgba(var(--cream-rgb),.66); font-size:13px; max-w
     </div>
   </div></div>
   <div class="hero-body"><div class="wrap">
-    <h1 class="hero-word">Taberna <span>Exemplo</span></h1>
+    <h1 class="hero-word">Taberna <span>Ejemplo</span></h1>
     <div class="hero-rule"><span data-t="tagline">Tapería · Pontevedra</span></div>
     <p class="hero-addr">Un local inventado para enseñar la carta</p>
   </div></div>
@@ -355,7 +356,7 @@ footer p.small{margin:0; color:rgba(var(--cream-rgb),.66); font-size:13px; max-w
 
 <div class="bar"><div class="wrap bar-in">
   <a class="bar-mark" href="#inicio">
-    <span class="bar-word">Taberna <b>Exemplo</b></span>
+    <span class="bar-word">Taberna <b>Ejemplo</b></span>
   </a>
   <nav class="navbar" id="navbar" aria-label="Secciones"></nav>
   <button class="fbtn" id="fbtn" aria-haspopup="dialog">
@@ -382,10 +383,10 @@ footer p.small{margin:0; color:rgba(var(--cream-rgb),.66); font-size:13px; max-w
 <footer><div class="wrap foot-in">
   <span class="foot-badge" aria-hidden="true">TE</span>
   <div>
-    <p class="foot-mark">Taberna Exemplo</p>
+    <p class="foot-mark">Taberna Ejemplo</p>
     <p class="foot-tag" data-t="tagline">Tapería · Pontevedra</p>
     <p class="contact">
-      <span>Carta de ejemplo hecha por Ollo á Carta. Taberna Exemplo no es un local real.</span>
+      <span>Carta de ejemplo hecha por Manuel Juncal. Taberna Ejemplo no es un local real.</span>
     </p>
     <p class="small" data-t="footNote"></p>
   </div>
@@ -459,16 +460,14 @@ const T = {
     close:"Close", and:" & " }
 };
 const TX={
- es:{tagline:"Taberna gallega · Carta de ejemplo",
-   intro:(n,w)=>`Cocina gallega de siempre para compartir. Marca lo que no puedes comer y la carta te dice al momento qué puedes pedir.`,
-   introNoPh:(n,w)=>`Cocina gallega de siempre para compartir. Marca lo que no puedes comer y la carta te dice al momento qué puedes pedir.`},
- gl:{tagline:"Taberna galega · Carta de exemplo",
-   intro:(n,w)=>`Cociña galega de sempre para compartir. Marca o que non podes comer e a carta dite no momento que podes pedir.`,
-   introNoPh:(n,w)=>`Cociña galega de sempre para compartir. Marca o que non podes comer e a carta dite no momento que podes pedir.`},
- en:{tagline:"Galician tavern · Sample menu",
-   intro:(n,w)=>`Classic Galician food to share. Tick what you can't eat and the menu shows you straight away what you can order.`,
-   introNoPh:(n,w)=>`Classic Galician food to share. Tick what you can't eat and the menu shows you straight away what you can order.`}
+ es:{tagline:"Taberna · Carta de ejemplo",
+   intro:(n,w)=>`Tapas y platos de siempre para compartir. Marca lo que no puedes comer y la carta te dice al momento qué puedes pedir.`,
+   introNoPh:(n,w)=>`Tapas y platos de siempre para compartir. Marca lo que no puedes comer y la carta te dice al momento qué puedes pedir.`},
+ en:{tagline:"Tavern · Sample menu",
+   intro:(n,w)=>`Classic Spanish tapas and dishes to share. Tick what you can't eat and the menu shows you straight away what you can order.`,
+   introNoPh:(n,w)=>`Classic Spanish tapas and dishes to share. Tick what you can't eat and the menu shows you straight away what you can order.`}
 };
+TX.gl=TX.es;
 const TXBASE={es:{market:"Según mercado"},gl:{market:"Segundo mercado"},en:{market:"Market price"}};
 for(const k in T){ Object.assign(T[k], TXBASE[k], (typeof TX!=="undefined"&&TX[k])||{}); }
 
@@ -489,54 +488,58 @@ const ALLERGENS = {
   moluscos:{icon:"i-moluscos", es:"Moluscos", gl:"Moluscos", en:"Molluscs"}
 };
 
-/* ====== carta de ejemplo: Taberna Exemplo es un local inventado ======
-   al:[] = sin alérgenos declarados por la cocina; p:null = según mercado */
+/* ====== carta de ejemplo: Taberna Ejemplo es un local inventado ======
+   al:[] = sin alérgenos declarados por la cocina; p:null = según mercado.
+   Solo se enseñan español e inglés: el gallego repite el español y su botón está oculto. */
 const L = (es,gl,en)=>({es,gl,en});
+const E = (es,en)=>L(es,es,en);
 const D = {
   /* para picar */
-  pementos:{ n:L("Pimientos de Padrón","Pementos de Padrón","Padrón peppers"), p:7.5,
-    d:L("Fritos en aceite de oliva, con sal en escamas. Unos pican y otros no.","Fritidos en aceite de oliva, con sal en escamas. Uns pican e outros non.","Fried in olive oil with flaky salt. Some are hot and some are not."), al:[] },
-  croquetas:{ n:L("Croquetas de jamón","Croquetas de xamón","Ham croquettes"), u:L("8 uds.","8 u.","8 pcs"), p:10,
-    d:L("Caseras, con bechamel de leche fresca y jamón ibérico.","Caseiras, con bechamel de leite fresco e xamón ibérico.","Homemade, with fresh-milk béchamel and Iberian ham."), al:["gluten","huevo","lacteos"] },
-  tortilla:{ n:L("Tortilla de Betanzos","Tortilla de Betanzos","Betanzos-style omelette"), p:12,
-    d:L("Jugosa, con huevos camperos y patata del país. Para dos.","Zumarenta, con ovos de galiñas da casa e pataca do país. Para dous.","Soft and runny, with free-range eggs and local potatoes. Serves two."), al:["huevo"] },
-  empanada:{ n:L("Empanada de zamburiñas","Empanada de zamburiñas","Queen scallop pie"), u:L("Ración","Ración","Portion"), p:9,
-    d:L("Masa de maíz hecha en casa, con zamburiñas y sofrito de cebolla.","Masa de millo feita na casa, con zamburiñas e refogado de cebola.","Homemade cornmeal pastry with queen scallops and slow-cooked onion."), al:["gluten","huevo","moluscos"] },
-  quesos:{ n:L("Tabla de quesos gallegos","Táboa de queixos galegos","Galician cheese board"), p:14,
-    d:L("Tetilla, Arzúa-Ulloa, San Simón da Costa y Cebreiro, con membrillo y nueces.","Tetilla, Arzúa-Ulloa, San Simón da Costa e Cebreiro, con marmelo e noces.","Tetilla, Arzúa-Ulloa, San Simón da Costa and Cebreiro, with quince paste and walnuts."), al:["lacteos","frutos"] },
-  /* do mar */
-  pulpo:{ n:L("Pulpo á feira","Polbo á feira","Galician-style octopus"), p:18,
-    d:L("Con aceite de oliva, sal gorda y pimentón, sobre cachelos.","Con aceite de oliva, sal grosa e pemento, sobre cachelos.","With olive oil, coarse salt and paprika, on boiled potatoes."), al:["moluscos"] },
-  zamburinas:{ n:L("Zamburiñas a la plancha","Zamburiñas á prancha","Grilled queen scallops"), u:L("12 uds.","12 u.","12 pcs"), p:16,
-    d:L("Con ajada de ajo y perejil.","Con allada de allo e perexil.","With garlic and parsley oil."), al:["moluscos"] },
-  mejillones:{ n:L("Mejillones al vapor","Mexillóns ao vapor","Steamed mussels"), p:9,
-    d:L("De las rías, con laurel y limón.","Das rías, con loureiro e limón.","From the Galician rías, with bay leaf and lemon."), al:["moluscos"] },
-  merluza:{ n:L("Merluza a la gallega","Pescada á galega","Galician-style hake"), p:19,
-    d:L("Lomo de merluza de pincho con cachelos, ajada y pimentón.","Lombo de pescada de pincho con cachelos, allada e pemento.","Line-caught hake loin with potatoes, garlic oil and paprika."), al:["pescado"] },
-  percebes:{ n:L("Percebes","Percebes","Goose barnacles"), u:L("200 g","200 g","200 g"), p:null,
-    d:L("Cocidos al momento, con agua de mar.","Cocidos no momento, con auga de mar.","Cooked to order in seawater."), al:["crustaceos"] },
-  /* da terra */
-  raxo:{ n:L("Raxo con patatas","Raxo con patacas","Marinated pork with chips"), p:12,
-    d:L("Lomo de cerdo adobado con ajo, pimentón y vino blanco, con patatas fritas caseras.","Lombo de porco adobado con allo, pemento e viño branco, con patacas fritidas caseiras.","Pork loin marinated in garlic, paprika and white wine, with homemade chips."), al:["sulfitos"] },
-  lacon:{ n:L("Lacón con grelos","Lacón con grelos","Pork shoulder with turnip greens"), p:15,
-    d:L("Con cachelos y chorizo, como en el entroido.","Con cachelos e chourizo, como no entroido.","With boiled potatoes and chorizo, as at carnival time."), al:[] },
-  churrasco:{ n:L("Churrasco de ternera gallega","Churrasco de tenreira galega","Galician veal ribs"), p:16,
-    d:L("A la brasa, con patatas fritas y pimientos.","Á brasa, con patacas fritidas e pementos.","Chargrilled, with chips and peppers."), al:[] },
-  entrecot:{ n:L("Entrecot de vaca vieja","Entrecot de vaca vella","Aged beef sirloin"), u:L("400 g","400 g","400 g"), p:26,
-    d:L("Madurado treinta días, a la brasa y con sal en escamas.","Madurado trinta días, á brasa e con sal en escamas.","Aged thirty days, chargrilled, with flaky salt."), al:[] },
-  /* sobremesas */
-  tarta:{ n:L("Tarta de Santiago","Torta de Santiago","Santiago almond cake"), p:5.5,
-    d:L("De almendra, como la de siempre. Sin gluten.","De améndoa, como a de sempre. Sen glute.","The classic almond cake. Gluten-free."), al:["huevo","frutos"] },
-  filloas:{ n:L("Filloas con crema","Filloas con crema","Galician crêpes with custard"), u:L("2 uds.","2 u.","2 pcs"), p:5.5,
-    d:L("Rellenas de crema pastelera, con un toque de licor café.","Recheas de crema pasteleira, cun toque de licor café.","Filled with custard and a dash of coffee liqueur."), al:["gluten","huevo","lacteos"] },
-  requeixo:{ n:L("Requesón con miel","Requeixo con mel","Fresh curd cheese with honey"), p:5,
-    d:L("Requesón fresco con miel de castaño.","Requeixo fresco con mel de castiñeiro.","Fresh curd cheese with chestnut honey."), al:["lacteos"] }
+  jamon:{ n:E("Jamón ibérico de bellota","Acorn-fed Iberian ham"), u:E("100 g","100 g"), p:22,
+    d:E("Cortado a cuchillo, con pan de cristal y tomate.","Hand-carved, with crispy bread and tomato."), al:["gluten"] },
+  croquetas:{ n:E("Croquetas de jamón","Ham croquettes"), u:E("8 uds.","8 pcs"), p:10,
+    d:E("Caseras, con bechamel de leche fresca.","Homemade, with fresh-milk béchamel."), al:["gluten","huevo","lacteos"] },
+  bravas:{ n:E("Patatas bravas","Patatas bravas"), p:6.5,
+    d:E("Con salsa brava picante y alioli.","With spicy brava sauce and aioli."), al:["huevo"] },
+  pimientos:{ n:E("Pimientos de Padrón","Padrón peppers"), p:7,
+    d:E("Fritos en aceite de oliva, con sal en escamas. Unos pican y otros no.","Fried in olive oil with flaky salt. Some are hot and some are not."), al:[] },
+  ensaladilla:{ n:E("Ensaladilla rusa","Russian salad"), p:8,
+    d:E("Con ventresca de bonito y mayonesa casera.","With tuna belly and homemade mayonnaise."), al:["huevo","pescado"] },
+  tortilla:{ n:E("Tortilla de patata","Spanish omelette"), p:9,
+    d:E("Jugosa, con cebolla. Para dos.","Soft and runny, with onion. Serves two."), al:["huevo"] },
+  /* del mar */
+  pulpo:{ n:E("Pulpo a la gallega","Galician-style octopus"), p:18,
+    d:E("Con aceite de oliva, sal gorda y pimentón, sobre patata cocida.","With olive oil, coarse salt and paprika, on boiled potatoes."), al:["moluscos"] },
+  calamares:{ n:E("Calamares a la andaluza","Fried squid"), p:12,
+    d:E("Rebozados en harina y fritos al momento, con limón.","Dusted in flour and fried to order, with lemon."), al:["gluten","moluscos"] },
+  gambas:{ n:E("Gambas al ajillo","Garlic prawns"), p:14,
+    d:E("En cazuela de barro, con ajo y guindilla.","Sizzling in a clay dish with garlic and chilli."), al:["crustaceos"] },
+  boquerones:{ n:E("Boquerones en vinagre","Anchovies in vinegar"), p:8,
+    d:E("Marinados en casa, con ajo y perejil.","Marinated in house, with garlic and parsley."), al:["pescado","sulfitos"] },
+  gamba:{ n:E("Gamba roja a la plancha","Grilled red prawns"), u:E("200 g","200 g"), p:null,
+    d:E("Con sal gorda, recién hecha.","With coarse salt, cooked to order."), al:["crustaceos"] },
+  /* de la tierra */
+  secreto:{ n:E("Secreto ibérico a la brasa","Chargrilled Iberian pork"), p:17,
+    d:E("Con patatas panaderas y pimientos asados.","With sliced roast potatoes and roasted peppers."), al:[] },
+  rabo:{ n:E("Rabo de toro estofado","Braised oxtail"), p:19,
+    d:E("Guisado lento al vino tinto, con puré de patata.","Slow-cooked in red wine, with mashed potato."), al:["apio","lacteos","sulfitos"] },
+  albondigas:{ n:E("Albóndigas en salsa","Meatballs in sauce"), p:11,
+    d:E("De ternera y cerdo, en salsa de tomate casera.","Beef and pork, in homemade tomato sauce."), al:["gluten","huevo","apio"] },
+  entrecot:{ n:E("Entrecot de vaca madurada","Aged beef sirloin"), u:E("400 g","400 g"), p:26,
+    d:E("A la brasa, con sal en escamas.","Chargrilled, with flaky salt."), al:[] },
+  /* postres */
+  tarta:{ n:E("Tarta de queso al horno","Baked cheesecake"), p:6,
+    d:E("Cremosa por dentro, con base de galleta.","Creamy inside, on a biscuit base."), al:["gluten","huevo","lacteos"] },
+  torrija:{ n:E("Torrija caramelizada","Caramelised French toast"), p:6,
+    d:E("Con helado de vainilla.","With vanilla ice cream."), al:["gluten","huevo","lacteos"] },
+  crema:{ n:E("Crema catalana","Crema catalana"), p:5.5,
+    d:E("Con azúcar quemado al momento.","With sugar caramelised to order."), al:["huevo","lacteos"] }
 };
 const MENU = [
-  { id:"picar", kind:"dishes", name:L("Para picar","Para petiscar","To share"), ids:["pementos","croquetas","tortilla","empanada","quesos"] },
-  { id:"mar", kind:"dishes", name:L("Del mar","Do mar","From the sea"), ids:["pulpo","zamburinas","mejillones","merluza","percebes"] },
-  { id:"terra", kind:"dishes", name:L("De la tierra","Da terra","From the land"), ids:["raxo","lacon","churrasco","entrecot"] },
-  { id:"postres", kind:"dishes", name:L("Postres","Sobremesas","Desserts"), ids:["tarta","filloas","requeixo"] }
+  { id:"picar", kind:"dishes", name:E("Para picar","To share"), ids:["jamon","croquetas","bravas","pimientos","ensaladilla","tortilla"] },
+  { id:"mar", kind:"dishes", name:E("Del mar","From the sea"), ids:["pulpo","calamares","gambas","boquerones","gamba"] },
+  { id:"tierra", kind:"dishes", name:E("De la tierra","From the land"), ids:["secreto","rabo","albondigas","entrecot"] },
+  { id:"postres", kind:"dishes", name:E("Postres","Desserts"), ids:["tarta","torrija","crema"] }
 ];
 /* sin foto de portada: portada tipográfica */
 const HERO_IMG = "";
