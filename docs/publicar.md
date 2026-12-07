@@ -7,6 +7,7 @@ directorio `web/` es la raíz del sitio, así que **cada carpeta es una URL**:
 web/
   index.html            → manueljuncal.netlify.app/
   osmaristas/index.html → manueljuncal.netlify.app/osmaristas
+  laestafeta/index.html → manueljuncal.netlify.app/laestafeta
   casa-pepe/index.html  → manueljuncal.netlify.app/casa-pepe
 ```
 
