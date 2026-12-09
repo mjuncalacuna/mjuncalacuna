@@ -46,4 +46,4 @@ const LOCALES = {
       head: '"Alfa Slab One",Rockwell,Georgia,serif', body: 'Barlow,system-ui,sans-serif', mayus: true, hw: 400, indfs: '21px', shfs: '18px' }
   }
 };
-const LOCAL = LOCALES[CFG.local];
+const LOCAL = Object.assign({ dir: '', layout: CFG.layout }, LOCALES[CFG.local]);

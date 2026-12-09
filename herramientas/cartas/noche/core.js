@@ -1,4 +1,5 @@
-/* Núcleo de los prototipos «Escaparate de noche»: idioma, alérgenos, precios y hoja inferior. */
+/* Núcleo de la carta «Noche»: idioma, alérgenos, precios y hoja inferior.
+   Necesita antes data.js (D, MENU, HERO_IMG) y LOCAL (datos y tema del local). */
 const UI = {
   es: { market: 'Según mercado', alergenos: 'Alérgenos', filtroT: '¿Hay algo que no podáis tomar?',
     filtroP: 'Marcadlo y os señalamos los platos que lo llevan.', ver: 'Ver la carta', quitar: 'Quitar filtros',
@@ -34,15 +35,16 @@ const AL = {
   sesamo: ['i-sesamo', 'Sésamo', 'Sésamo', 'Sesame'], sulfitos: ['i-sulfitos', 'Sulfitos', 'Sulfitos', 'Sulphites'],
   altramuces: ['i-altramuces', 'Altramuces', 'Chícharos bravos', 'Lupin'], moluscos: ['i-moluscos', 'Moluscos', 'Moluscos', 'Molluscs']
 };
-const LANGS = ['es', 'gl', 'en'];
+const LANGS = LOCAL.langs || ['es', 'gl', 'en'];
+const IDX = { es: 1, gl: 2, en: 3 };
 let lang = 'es';
-try { lang = LANGS.includes(localStorage.getItem('proto-lang')) ? localStorage.getItem('proto-lang') : 'es'; } catch (e) {}
+try { const g = localStorage.getItem('carta-lang'); if (LANGS.includes(g)) lang = g; } catch (e) {}
 const sel = new Set();
 const $ = s => document.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const t = k => UI[lang][k] ?? UI.es[k];
 const tr = o => (o == null ? '' : typeof o === 'string' ? o : (o[lang] || o.es || ''));
-const alNom = a => AL[a][LANGS.indexOf(lang) + 1];
+const alNom = a => AL[a][IDX[lang]];
 const ico = (id, c = '') => `<svg class="ico ${c}" aria-hidden="true"><use href="#${id}"/></svg>`;
 const eur = p => p == null ? t('market')
   : p.toLocaleString(lang === 'en' ? 'en-GB' : 'es-ES', { minimumFractionDigits: p % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
@@ -64,7 +66,7 @@ const aviso = d => {
 };
 const platos = sec => sec.ids.map(id => Object.assign({ id }, D[id]));
 const todos = () => MENU.flatMap(platos);
-function setLang(l) { lang = l; try { localStorage.setItem('proto-lang', l); } catch (e) {} document.documentElement.lang = l; pinta(); }
+function setLang(l) { lang = l; try { localStorage.setItem('carta-lang', l); } catch (e) {} document.documentElement.lang = l; pinta(); }
 
 /* hoja inferior compartida */
 function abreHoja(html, cls = '') {

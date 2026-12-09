@@ -1,9 +1,9 @@
-/* Escaparate de noche: pinta portada, secciones, ficha, filtro e índice. CFG.layout: noche | pantalla | estante. */
+/* Carta «Noche»: pinta portada, secciones, ficha, filtro e índice. LOCAL.layout: noche (por defecto) | pantalla | estante. */
 {
-const TM = LOCAL.tema, R = document.documentElement.style;
+const TM = LOCAL.tema, R = document.documentElement.style, LAY = LOCAL.layout || 'noche';
 ['bg', 'bg2', 'ink', 'mut', 'acc', 'warn', 'head', 'body', 'hw'].forEach(k => R.setProperty('--' + k, TM[k]));
 document.querySelector('meta[name=theme-color]')?.setAttribute('content', TM.bg);
-document.body.classList.add('v-' + CFG.layout); if (TM.mayus) document.body.classList.add('mayus');
+document.body.classList.add('v-' + LAY); if (TM.mayus) document.body.classList.add('mayus');
 document.body.insertAdjacentHTML('beforeend', `<header class="cov" id="cov"></header><main id="main"></main><footer id="foot"></footer>
   <button class="bar" id="bar" type="button"></button><div class="scrim" id="scrim" hidden></div><section class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></section>`);
 const X = () => `<button class="x" data-cerrar aria-label="${t('cerrar')}"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>`;
@@ -22,11 +22,11 @@ const fila = d => `<button class="row${off(d)}" data-plato="${d.id}"><div class=
 const pantalla = (d, i, n) => `<button class="fs${off(d)}" data-plato="${d.id}"><img src="${foto(d)}" alt="" loading="lazy"><span class="num">${i} / ${n}</span>${cap(d)}</button>`;
 const tarjeta = d => `<button class="card${off(d)}" data-plato="${d.id}"><img src="${foto(d)}" alt="" loading="lazy"><div class="cap"><span class="n H">${nom(d)}</span>${precio(d)}${warn(d)}</div></button>`;
 function cuerpo(s, ps) {
-  if (CFG.layout === 'estante') {
+  if (LAY === 'estante') {
     const con = ps.filter(d => d.img), sin = ps.filter(d => !d.img);
     return (con.length ? `<div class="rail" data-rail>${con.map(tarjeta).join('')}</div>${con.length > 1 ? `<div class="dots">${con.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}` : '') + sin.map(fila).join('');
   }
-  if (CFG.layout === 'pantalla') {
+  if (LAY === 'pantalla') {
     const n = ps.filter(d => d.img).length; let i = 0;
     return ps.map(d => d.img ? pantalla(d, ++i, n) : fila(d)).join('');
   }
@@ -47,13 +47,14 @@ const seccion = s => {
 window.pinta = function () {
   document.documentElement.lang = lang;
   R.setProperty('--indfs', TM.indfs || (MENU.length > 4 ? '25px' : '30px')); if (TM.shfs) R.setProperty('--shfs', TM.shfs);
-  $('#cov').innerHTML = `<img src="${LOCAL.dir}${HERO_IMG}" alt="">
-    <div class="tp"><span class="mk">${LOCAL.marca}</span><span class="lg">${LANGS.map(l => `<button data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('')}</span></div>
-    <div class="bt"><p class="lema">${esc(tr(LOCAL.lema))}</p><p class="dirc">${esc(LOCAL.calle)} · <a href="${LOCAL.maps}" target="_blank" rel="noopener">${t('como')}</a></p>
+  $('#cov').classList.toggle('sin', !HERO_IMG);
+  $('#cov').innerHTML = `${HERO_IMG ? `<img src="${LOCAL.dir}${HERO_IMG}" alt="">` : ''}
+    <div class="tp"><span class="mk">${LOCAL.marca}</span>${LANGS.length > 1 ? `<span class="lg">${LANGS.map(l => `<button data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('')}</span>` : ''}</div>
+    <div class="bt"><p class="lema">${esc(tr(LOCAL.lema))}</p><p class="dirc">${esc(tr(LOCAL.calle))}${LOCAL.maps ? ` · <a href="${LOCAL.maps}" target="_blank" rel="noopener">${t('como')}</a>` : ''}</p>
       <ol class="ind">${MENU.map(s => `<li><a href="#s-${s.id}"><span class="H">${esc(tr(s.name))}</span><span>${s.ids.length} ${t('platos')}${CHEV}</span></a></li>`).join('')}</ol></div>`;
   $('#main').innerHTML = MENU.map(seccion).join('');
-  $('#foot').innerHTML = `${LOCAL.pie}<p>${esc(LOCAL.direccion)}</p>
-    <div class="acts"><a href="${LOCAL.maps}" target="_blank" rel="noopener">${t('como')}</a>${LOCAL.tel ? `<a href="${LOCAL.telHref}">${t('llamar')}</a>` : ''}<a href="https://www.instagram.com/${LOCAL.ig}/" target="_blank" rel="noopener">Instagram</a></div>
+  $('#foot').innerHTML = `${LOCAL.pie}<p>${esc(tr(LOCAL.direccion))}</p>
+    <div class="acts">${LOCAL.maps ? `<a href="${LOCAL.maps}" target="_blank" rel="noopener">${t('como')}</a>` : ''}${LOCAL.tel ? `<a href="${LOCAL.telHref}">${t('llamar')}</a>` : ''}${LOCAL.ig ? `<a href="https://www.instagram.com/${LOCAL.ig}/" target="_blank" rel="noopener">Instagram</a>` : ''}</div>
     ${LOCAL.tel ? `<p>${LOCAL.tel}</p>` : LOCAL.correo ? `<p>${LOCAL.correo}</p>` : ''}<p class="nota">${esc(t('nota'))}</p>`;
   $('#bar').innerHTML = `${FIL}${t('alergenos')}${sel.size ? `<b>${sel.size}</b>` : ''}`;
   aparece(); carriles();

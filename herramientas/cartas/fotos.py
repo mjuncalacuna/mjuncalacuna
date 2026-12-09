@@ -19,7 +19,7 @@ for k, (n, cx, cy) in C['fotos'].items():
     im = crop(load(n), 4/3, cx, cy)
     big = im.resize((1120, 840), Image.LANCZOS) if im.width >= 1120 else im.resize((im.width, int(im.width*3/4)), Image.LANCZOS)
     big.save(f'{OUT}/{k}.webp', 'WEBP', quality=68, method=6)
-    crop(im, 1, .5, .5).resize((240, 240), Image.LANCZOS).save(f'{OUT}/{k}-m.webp', 'WEBP', quality=72, method=6)
+    crop(im, 1, .5, .5).resize((480, 480), Image.LANCZOS).save(f'{OUT}/{k}-m.webp', 'WEBP', quality=72, method=6)
 if C.get('portada'):
     im = load(C['portada'][0])
     if C.get('portada_top'): w, h = im.size; im = im.crop((0, int(h*C['portada_top']), w, h))

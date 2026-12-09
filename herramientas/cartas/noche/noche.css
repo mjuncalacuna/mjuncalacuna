@@ -1,4 +1,4 @@
-/* Escaparate de noche: estilos comunes. Colores y letras llegan del tema de cada local (locales.js).
+/* Carta «Noche»: estilos comunes. Colores y letras llegan del tema de cada local (locales.js).
    Variantes por clase en <body>: .v-noche (una grande y dos en pareja), .v-pantalla (cada foto a pantalla completa), .v-estante (fotos en estanterías horizontales). */
 :root{--line:color-mix(in srgb,var(--ink) 13%,transparent);--line2:color-mix(in srgb,var(--ink) 24%,transparent)}
 *{box-sizing:border-box;min-width:0}
@@ -11,6 +11,8 @@ a{color:inherit}
 .mayus .H{text-transform:uppercase;letter-spacing:.01em}
 /* portada */
 .cov{position:relative;min-height:min(100svh,860px);display:flex;flex-direction:column;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) 20px 24px;isolation:isolate;overflow:hidden}
+.cov.sin{min-height:auto;gap:clamp(70px,22vh,180px)}
+.cov.sin .bt{background:none;margin-top:0;padding-top:0}
 .cov>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform-origin:50% 40%}
 .cov::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 80%,transparent) 0%,transparent 28%,color-mix(in srgb,var(--bg) 30%,transparent) 46%,color-mix(in srgb,var(--bg) 96%,transparent) 76%,var(--bg) 100%)}
 .cov .bt{margin:0 -20px -24px;padding:70px 20px 24px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 72%,transparent) 90px,color-mix(in srgb,var(--bg) 92%,transparent) 55%,var(--bg))}

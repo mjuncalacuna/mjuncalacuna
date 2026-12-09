@@ -1,18 +1,27 @@
 # Generador de cartas
 
-Monta una carta digital con el mismo sistema que la de La Estafeta (barra de
-secciones, fichas con foto, filtro de alérgenos y tres idiomas), con la marca
-de cada local.
+Monta una carta digital con el diseño «Noche»: portada con la foto del local,
+platos con foto grande, filtro de alérgenos e idiomas, con el color y las
+tipografías de cada local.
 
-- `base.html`: la plantilla común, sacada de la de La Estafeta, con huecos
-  `__X__` para colores, tipografías, logo, textos y carta.
+- `carta.html`: la plantilla, con huecos `__X__` (título, fuentes, CSS, iconos,
+  carta y motor). `carta.py` lo junta todo en un único `index.html`.
+- `noche/`: el motor (`core.js` con idiomas, filtro y hojas; `noche.js` con el
+  pintado) y su CSS (`noche.css`). Lo usan también los prototipos de
+  `direcciones/noche/`.
 - `icons.svgfrag`: los 14 iconos de alérgenos.
-- `<slug>/conf.py`: marca del local (colores, fuentes, logo, portada,
-  contacto, textos de la intro y qué foto va con cada plato).
-- `<slug>/data.js`: la carta (`D` con los platos y `MENU` con las secciones).
+- `<slug>/conf.py`: nombre, fuentes, favicon, CSS extra y `noche=dict(...)`
+  con idiomas, calle, dirección, lema, marca, pie, notas y `tema` (colores,
+  tipografías, mayúsculas, `hk` para escalar titulares muy anchos). También
+  qué foto va con cada plato y cuál es la portada. Los textos en tres idiomas
+  van como tupla `(es, gl, en)`.
+- `<slug>/data.js`: la carta (`D` con los platos, `MENU` con las secciones y
+  `HERO_IMG` con la portada).
 - `<slug>/*.d`: el logo vectorizado, si lo hay.
 - `ejemplo/`: la carta de Taberna Ejemplo, un local inventado que sale en la
-  portada y en el vídeo demo. `carta_imagen.py` maqueta su «antes» como imagen.
+  portada y en el vídeo demo, en español e inglés. Sus fotos son de Wikimedia
+  Commons con licencia libre (CC BY, CC BY-SA o dominio público) y los
+  créditos van en el pie (`conf.py`). `carta_imagen.py` maqueta su «antes».
 
 ## Uso
 
@@ -50,8 +59,11 @@ python3 herramientas/cartas/propuesta.py <slug> [--capturas]   # → web/<slug>/
   Instagram, la frase del problema para el correo (`gancho`), una nota
   opcional (`extra`), los cambios (`[hoy, nueva]`) y lo pendiente.
 - `capturas.js` hace las capturas de móvil con Playwright (las repite con
-  `--capturas`) y la imagen de 1200×630 `antes-despues.jpg`, que sirve para el
-  correo y para la vista previa del enlace.
+  `--capturas`; con `--despues` solo las de la carta nueva) y la imagen de
+  1200×630 `antes-despues.jpg`, que sirve para el correo y para la vista previa
+  del enlace en WhatsApp.
+- La página es oscura, con los colores, fuentes y foto del local; el botón
+  principal es WhatsApp y no lleva precio.
 - El texto del correo queda en `<slug>/.capturas/correo.txt` y `.html` (fuera
   del repositorio). La imagen va dentro del correo, enlazada a la propuesta.
 - Requiere Pillow y segno (`pip install pillow segno`).

@@ -1,5 +1,6 @@
 // Capturas para la propuesta de un local.
 //   node herramientas/cartas/capturas.js <slug>            → antes y después, en herramientas/cartas/<slug>/.capturas/
+//   node herramientas/cartas/capturas.js <slug> --despues  → solo las de la carta nueva (deja la de «antes»)
 //   node herramientas/cartas/capturas.js <slug> --tarjeta  → imagen 1200×630 para correo y vista previa
 // La carta actual se lee de herramientas/cartas/<slug>/propuesta.json: antes.url y, si hace falta,
 // antes.sel (elemento al que bajar) o antes.clic (texto de un botón que abre la carta). En lugar de antes.url
@@ -34,7 +35,9 @@ async function quitaCookies(p) {
     console.log(dst); await b.close(); return;
   }
   // antes: la carta actual tal como se ve en el móvil
-  let ctx = await b.newContext(MOVIL), p = await ctx.newPage();
+  let ctx, p;
+  if (modo !== '--despues') {
+  ctx = await b.newContext(MOVIL); p = await ctx.newPage();
   await p.goto(P.antes.archivo ? 'file://' + path.join(D, P.antes.archivo) : P.antes.url, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(4000);
   await quitaCookies(p);
   if (P.antes.clic) { await p.getByText(P.antes.clic, { exact: true }).first().click().catch(() => console.log('sin', P.antes.clic)); await p.waitForTimeout(1500); }
@@ -43,21 +46,39 @@ async function quitaCookies(p) {
     await p.waitForTimeout(1500);
   }
   await p.screenshot({ path: path.join(OUT, 'antes.png') }); await ctx.close();
+  }
   // después: la carta nueva
   ctx = await b.newContext({ ...MOVIL, userAgent: undefined }); p = await ctx.newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto('file://' + path.join(REPO, 'web', slug, 'index.html'), { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
   await p.screenshot({ path: path.join(OUT, 'despues-portada.png') });
-  await p.evaluate(() => { const s = document.querySelector('#carta .sec') || document.querySelector('#carta'); scrollTo(0, s.getBoundingClientRect().top + scrollY - 60); });
-  await p.waitForTimeout(900); await p.screenshot({ path: path.join(OUT, 'despues-carta.png') });
-  if (await p.locator('.dish[data-id]').count()) {   // la ficha solo se abre en platos con foto
-    await p.locator('.dish[data-id]').first().click(); await p.waitForTimeout(1100);
-    await p.screenshot({ path: path.join(OUT, 'despues-plato.png') });
-    await p.keyboard.press('Escape'); await p.waitForTimeout(500);
-  }
-  await p.locator('#fbtn').click(); await p.waitForTimeout(700);
-  for (const a of ['gluten', 'lacteos']) await p.locator(`#sheet [data-al="${a}"]`).click();
-  await p.waitForTimeout(600); await p.screenshot({ path: path.join(OUT, 'despues-filtro.png') });
+  // la carta: desde el primer plato con foto, con la cabecera de su sección fija arriba
+  const baja = () => p.evaluate(() => {
+    const f = document.querySelector('.full, .pair, .card') || document.querySelector('.sec');
+    scrollTo(0, f.getBoundingClientRect().top + scrollY - document.querySelector('.sh').offsetHeight);
+  });
+  await baja(); await p.waitForTimeout(1200); await p.screenshot({ path: path.join(OUT, 'despues-carta.png') });
+  // ficha de un plato, mejor uno con foto
+  const conFoto = p.locator('.full[data-plato], .pair [data-plato], .card[data-plato]');
+  await ((await conFoto.count()) ? conFoto : p.locator('[data-plato]')).first().click(); await p.waitForTimeout(1000);
+  await p.screenshot({ path: path.join(OUT, 'despues-plato.png') });
+  await p.keyboard.press('Escape'); await p.waitForTimeout(500);
+  // filtro: se marca el alérgeno que lleva más o menos un tercio de la carta, para que se vean platos apagados y platos que sí
+  const al = await p.evaluate(() => {
+    const ds = Object.values(D), n = {};
+    ds.forEach(d => (d.al || []).forEach(a => n[a] = (n[a] || 0) + 1));
+    return Object.keys(n).sort((a, b) => Math.abs(n[a] / ds.length - .35) - Math.abs(n[b] / ds.length - .35))[0] || 'gluten';
+  });
+  await p.locator('#bar').click(); await p.waitForTimeout(700);
+  await p.locator(`#sheet [data-al="${al}"]`).click();
+  await p.locator('#sheet .pri').click(); await p.waitForTimeout(500);
+  await p.evaluate(() => {   // desde el primer plato apagado que tenga al lado alguno que sí se puede pedir
+    const xs = [...document.querySelectorAll('.full, .pair > button, .row, .card')];
+    const i = Math.max(0, xs.findIndex((x, k) => x.classList.contains('off') && xs.slice(k + 1, k + 3).some(y => !y.classList.contains('off'))));
+    scrollTo(0, xs[i].getBoundingClientRect().top + scrollY - document.querySelector('.sh').offsetHeight - 8);
+  });
+  await p.waitForTimeout(1200); await p.screenshot({ path: path.join(OUT, 'despues-filtro.png') });
+  console.log('filtro de la captura:', al);
   if (errs.length) { console.error('errores en la carta:', errs); process.exitCode = 1; }
   console.log('capturas en', OUT); await b.close();
 })();

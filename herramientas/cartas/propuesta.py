@@ -1,16 +1,16 @@
 """Genera la propuesta de un local: página, imagen para correo y texto del correo.
 
-uso: python3 herramientas/cartas/propuesta.py <slug> [--capturas]
+uso: python3 herramientas/cartas/propuesta.py <slug> [--capturas | --despues]
 
 Necesita la carta ya generada (carta.py) y herramientas/cartas/<slug>/propuesta.json.
-Hace las capturas con capturas.js si faltan (o si se pide --capturas) y escribe:
+Hace las capturas con capturas.js si faltan (todas con --capturas; solo las de la carta nueva con --despues) y escribe:
   web/<slug>/propuesta/index.html          la página que se manda al local
   web/<slug>/propuesta/img/*.webp          capturas antes/después
   web/<slug>/propuesta/antes-despues.jpg   imagen 1200×630 para el correo y la vista previa
   herramientas/cartas/<slug>/.capturas/correo.{txt,html}   el correo, listo para un borrador
 Requiere Pillow y segno (pip install pillow segno).
 """
-import sys, os, json, html, base64, runpy, subprocess, datetime
+import sys, os, re, json, html, base64, runpy, subprocess, datetime
 from PIL import Image
 import segno
 
@@ -38,21 +38,18 @@ WA = ''.join(ch for ch in WA if ch.isdigit())
 def node(*args):
     subprocess.run(['node', f'{H}/capturas.js', slug, *args], check=True)
 
-def rgb(h): h = h.lstrip('#'); return ','.join(str(int(h[i:i+2], 16)) for i in (0, 2, 4))
-
-V = C['vars']
+TM = C['noche']['tema']
 ROOT = '\n'.join([
- f"  --paper:{V['paper']}; --card:{V['card']}; --chip:{V['chip']};",
- f"  --ink:{V['ink']}; --muted:{V['muted']}; --faint:{V['faint']};",
- f"  --line:{V['line']}; --line-soft:{V['line_soft']};",
- f"  --green:{V['head']}; --hero:{V['hero']}; --cream:{V['cream']};",
- f"  --wine:{V['accent']}; --accent-hover:{V['accent_hover']}; --on-wine:{V['on_accent']}; --brass:{V['gold']};",
- f"  --cream-rgb:{rgb(V['cream'])};",
- f"  --serif:{C['serif']}; --sans:{C['sans']}; --num:{C['num']};"])
+ f"  --bg:{TM['bg']}; --bg2:{TM['bg2']}; --ink:{TM['ink']}; --mut:{TM['mut']}; --acc:{TM['acc']}; --warn:{TM['warn']};",
+ f"  --head:{TM['head']}; --body:{TM['body']}; --hw:{TM['hw']}; --hk:{TM.get('hk', 1)};"])
+_hero = re.search(r'HERO_IMG\s*=\s*"([^"]*)"', open(f'{D}/data.js', encoding='utf-8').read())
+HERO = _hero.group(1) if _hero else ''
 
 # 1. capturas
-if '--capturas' in sys.argv or not all(os.path.exists(f'{CAP}/{s}.png') for s in SHOTS):
+if '--capturas' in sys.argv or not os.path.exists(f'{CAP}/antes.png'):
     node()
+elif '--despues' in sys.argv or not all(os.path.exists(f'{CAP}/{s}.png') for s in SHOTS):
+    node('--despues')
 for s in SHOTS:
     im = Image.open(f'{CAP}/{s}.png').convert('RGB')
     if im.size != (780, 1688): im = im.resize((780, 1688), Image.LANCZOS)
@@ -61,22 +58,24 @@ for s in SHOTS:
 # 2. imagen para correo y vista previa
 TARJETA = f'''<!DOCTYPE html><html><head><meta charset="utf-8"><link href="{C['fonts']}" rel="stylesheet"><style>
 :root{{ {ROOT} }}
-body{{margin:0; width:1200px; height:630px; overflow:hidden; background:var(--hero); color:var(--cream); font-family:var(--sans),sans-serif;
-  display:grid; grid-template-columns:370px 1fr; gap:44px; align-items:center; padding:0 56px; box-sizing:border-box}}
-.k{{font-size:20px; color:var(--brass); margin:0 0 16px}}
-h1{{font-family:var(--serif); font-weight:500; font-size:50px; line-height:1.05; margin:0; color:#fff}}
-.l{{font-size:21px; line-height:1.4; color:rgba(var(--cream-rgb),.8); margin:20px 0 0}}
+body{{margin:0; width:1200px; height:630px; overflow:hidden; background:var(--bg); color:var(--ink); font-family:var(--body);
+  display:grid; grid-template-columns:380px 1fr; gap:40px; align-items:center; padding:0 56px; box-sizing:border-box; position:relative; isolation:isolate}}
+.bgi{{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; opacity:.35}}
+body::before{{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,var(--bg) 35%,color-mix(in srgb,var(--bg) 70%,transparent))}}
+.k{{font-size:20px; color:var(--acc); margin:0 0 16px}}
+h1{{font-family:var(--head); font-weight:var(--hw); font-size:calc(52px * var(--hk)); line-height:1.1; margin:0; {'text-transform:uppercase;' if TM.get('mayus') else ''}}}
+.l{{font-size:21px; line-height:1.4; color:var(--mut); margin:20px 0 0}}
 .t{{display:flex; gap:20px; align-items:flex-end; justify-content:center}}
 .g{{display:flex; flex-direction:column; gap:12px; align-items:center}}
-.g span{{font-size:17px; font-weight:600; padding:4px 14px; border-radius:99px; background:rgba(255,255,255,.12)}}
-.g.n span{{background:var(--wine); color:var(--on-wine)}}
+.g span{{font-size:17px; font-weight:600; padding:4px 14px; border-radius:99px; background:rgba(255,255,255,.14)}}
+.g.n span{{background:var(--acc); color:var(--bg)}}
 .g div{{display:flex; gap:14px}}
-.p{{width:190px; aspect-ratio:390/844; border:7px solid #050505; border-radius:30px; overflow:hidden; background:#000;
-  box-shadow:0 24px 40px -18px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.14)}}
+.p{{width:190px; aspect-ratio:390/844; border:7px solid #000; border-radius:30px; overflow:hidden; background:#000;
+  box-shadow:0 24px 40px -18px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.16)}}
 .p img{{width:100%; height:100%; object-fit:cover; display:block}}
-</style></head><body>
+</style></head><body>{f'<img class="bgi" src="{REPO}/web/{slug}/{HERO}">' if HERO else ''}
 <div><p class="k">Propuesta de carta digital</p><h1>Una carta nueva para {esc(C['name'])}</h1>
-<p class="l">Con vuestros platos y precios, los alérgenos por nombre y en tres idiomas.</p></div>
+<p class="l">Con vuestros platos y precios, fotos de los platos y los alérgenos por nombre.</p></div>
 <div class="t"><div class="g"><span>Hoy</span><div><div class="p"><img src="antes.png"></div></div></div>
 <div class="g n"><span>Con la carta nueva</span><div><div class="p"><img src="despues-portada.png"></div><div class="p"><img src="despues-carta.png"></div></div></div></div>
 </body></html>'''
@@ -85,7 +84,7 @@ node('--tarjeta')
 
 # 3. página
 hoy = datetime.date.today()
-qr = segno.make(f'{BASE}/{slug}/', error='m').svg_inline(scale=4, border=2, dark=V['ink'], light='#ffffff')
+qr = segno.make(f'{BASE}/{slug}/', error='m').svg_inline(scale=4, border=2, dark='#111111', light='#ffffff')
 qr = qr.replace('<svg ', '<svg role="img" aria-label="Código QR de la carta" ', 1)
 cambios = '\n'.join(
     f'    <div class="row2"><div class="hoy"><b>Hoy</b><p>{esc(a)}</p></div>'
@@ -107,9 +106,11 @@ if os.path.exists(f'{REPO}/web{VIDEO}'):
              f'<img src="{VIDEO[:-4]}.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>\n'
              f'</div></section>\n')
 t = open(f'{H}/propuesta.html', encoding='utf-8').read()
-rep = {'__HERO__': V['hero'], '__NAME__': esc(C['name']), '__OGDESC__': esc(ogdesc), '__OGIMG__': f'{URL}antes-despues.jpg',
-       '__URL__': URL, '__FAVICON__': fav, '__FONTS__': C['fonts'], '__ROOT__': ROOT, '__CSS__': C.get('css', ''),
-       '__SYMBOLS__': C.get('symbols', ''), '__BAR_MARK__': C['bar_mark'], '__MES__': f'{MESES[hoy.month-1]} de {hoy.year}',
+portada = f'<img src="../{HERO}" alt="" aria-hidden="true">' if HERO else ''
+rep = {'__HERO__': TM['bg'], '__NAME__': esc(C['name']), '__OGDESC__': esc(ogdesc), '__OGIMG__': f'{URL}antes-despues.jpg',
+       '__URL__': URL, '__FAVICON__': fav, '__FONTS__': C['fonts'], '__ROOT__': ROOT,
+       '__SYMBOLS__': C.get('symbols', ''), '__BAR_MARK__': C['noche']['marca'], '__PORTADA__': portada,
+       '__MAYUS__': 'mayus' if TM.get('mayus') else '', '__MES__': f'{MESES[hoy.month-1]} de {hoy.year}',
        '__ANTESQUE__': esc(P['antes'].get('que', 'Vuestra carta hoy')), '__QR__': qr, '__CAMBIOS__': cambios,
        '__PENDIENTE__': pend, '__MARCA__': MARCA, '__FECHA__': f'{hoy.day} de {MESES[hoy.month-1]} de {hoy.year}',
        '__IDIOMAS__': esc(C.get('idiomas', 'español, gallego e inglés')), '__VIDEO__': video,
