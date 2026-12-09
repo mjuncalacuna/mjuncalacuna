@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Escena del vídeo demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* Escenario que graba grabar.js: 1280×720 con el texto a la izquierda y el móvil a la derecha,
    o 720×1280 (escena.html#v) con el texto arriba y el móvil debajo. */
@@ -34,6 +34,9 @@ html,body{margin:0; width:1280px; height:720px; overflow:hidden; background:var(
 .card p{font-size:26px; color:var(--ink2); margin:18px 0 0}
 .card .m{margin-top:34px; font-size:22px; font-weight:600; color:#fff; background:var(--ink); padding:14px 28px; border-radius:14px; display:inline-block}
 .card i{font-style:normal; opacity:.7}
+.card .marca{display:flex; align-items:center; justify-content:center; gap:22px; font:600 84px/1 Fraunces,Georgia,serif; letter-spacing:-.015em}
+.card .marca b{font-weight:600; color:var(--red)}
+html.v .card .marca{font-size:66px; gap:16px}
 html.v,html.v body{width:720px; height:1280px}
 html.v .stage{grid-template-columns:1fr; grid-template-rows:300px 1fr; gap:34px; padding:64px 56px 0; justify-items:center; align-items:start}
 html.v .txt{width:100%}
@@ -57,7 +60,7 @@ html.v .card p{font-size:24px; padding:0 40px}
     <div class="cap" id="c6"><h2>El cliente marca lo que no puede comer</h2><p>Por ejemplo, gluten y lácteos.</p></div>
     <div class="cap" id="c7"><h2>…y ve al momento qué puede pedir</h2><p>Los platos que no le sirven se apagan.</p></div>
     <div class="cap" id="c8"><h2>En varios idiomas, con <em>un toque</em></h2></div>
-    <div class="cap" id="c9"><h2>Con los colores de vuestro local</h2><p>Sin apps ni descargas: un enlace o un QR en la mesa.</p></div>
+    <div class="cap" id="c9"><h2>Con los colores de tu local</h2><p>Sin apps ni descargas: un enlace o un QR en la mesa.</p></div>
   </div>
   <div class="phone">
     <div class="scr" id="antes"><img src="../cartas/ejemplo/carta-imagen.jpg" alt=""></div>
@@ -65,8 +68,8 @@ html.v .card p{font-size:24px; padding:0 40px}
     <div class="tap" id="tap"></div>
   </div>
 </div>
-<div class="card on" id="ini"><div><h1>Manuel Juncal</h1><p>Cartas digitales para restaurantes</p></div></div>
-<div class="card" id="fin"><div><h1>¿Os preparo una<br>con vuestra carta?</h1><p>Manuel Juncal · cartas digitales para restaurantes</p><span class="m">manueljuncalacuna<i>@</i>gmail.com</span></div></div>
+<div class="card on" id="ini"><div><div class="marca"><svg class="lg" viewBox="0 0 32 32" width="86" height="86" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8.5 4.5 6v18.5L16 27l11.5-2.5V6z"/><path d="M16 8.5V27"/><path d="M8 11.6l4.5.9M8 15.6l4.5.9M8 19.6l4.5.9M19.5 12.5l4.5-.9M19.5 16.5l4.5-.9M19.5 20.5l4.5-.9"/></svg><span>Carta <b>Nueva</b></span></div><p>Cartas digitales para bares y restaurantes</p></div></div>
+<div class="card" id="fin"><div><h1>¿Te preparo la tuya?</h1><p>Carta Nueva · cartas digitales para bares y restaurantes</p><span class="m">manueljuncalacuna<i>@</i>gmail.com</span></div></div>
 <script>
 const V = location.hash === '#v'; if (V) document.documentElement.classList.add('v');
 const $ = id => document.getElementById(id);

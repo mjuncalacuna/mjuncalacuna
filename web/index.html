@@ -6,21 +6,21 @@
 <!-- Quitar el noindex cuando la portada esté en el dominio propio -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
-<title>Digitaliza tu carta · Manuel Juncal</title>
-<meta name="description" content="Cartas digitales para restaurantes y bares: se leen en el móvil sin ampliar, con los alérgenos de cada plato por su nombre y en varios idiomas.">
+<title>Carta Nueva · Cartas digitales para bares y restaurantes</title>
+<meta name="description" content="Tu carta con fotos de tus platos, adaptada al móvil, con los alérgenos claros y en varios idiomas. Te la preparo y la ves terminada antes de decidir.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Una carta que se lee en el móvil">
-<meta property="og:description" content="Con los alérgenos de cada plato por su nombre y en varios idiomas. Os preparo una propuesta con vuestra carta.">
+<meta property="og:title" content="Carta Nueva: una carta con fotos, que se lee en el móvil">
+<meta property="og:description" content="Con los alérgenos claros y en varios idiomas. Te la preparo con tu carta y la ves terminada antes de decidir.">
 <meta property="og:image" content="https://manueljuncal.netlify.app/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='12' width='40' height='40' rx='11' fill='%23c8412e'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0b'/%3E%3Cg transform='translate(3.2 3.2) scale(.8)' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 8.5 4.5 6v18.5L16 27l11.5-2.5V6z'/%3E%3Cpath d='M16 8.5V27'/%3E%3Cpath d='M8 11.6l4.5.9M8 15.6l4.5.9M8 19.6l4.5.9M19.5 12.5l4.5-.9M19.5 16.5l4.5-.9M19.5 20.5l4.5-.9'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
 <style>
-/* Página de vídeo en blanco, como la de gestorías. Pantalla 1: titular, vídeo y botón.
+/* Carta Nueva. Página de vídeo en blanco. Pantalla 1: titular, vídeo y botón.
    Pantalla 2: tres cosas que cambian, quién soy, tres preguntas y cierre. */
 :root{
   color-scheme:light;
@@ -38,13 +38,16 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
 svg.ic{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
 .page{max-width:1000px; margin-inline:auto; padding-block:0 56px;
   padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px))}
-.top{display:flex; align-items:center; justify-content:space-between; height:64px}
-.brand{display:flex; align-items:center; gap:9px; font:600 16px/1 var(--f-head); text-decoration:none}
-.brand i{width:10px; height:10px; border-radius:3px; background:var(--red)}
-.top span{font-size:14px; color:var(--ink3)}
+.top{display:flex; align-items:center; justify-content:space-between; gap:16px; height:72px}
+.brand{display:flex; align-items:center; gap:10px; font:600 21px/1 "Fraunces",Georgia,serif; letter-spacing:-.01em; text-decoration:none; white-space:nowrap}
+.brand svg{width:26px; height:26px; flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.brand b{font-weight:600; color:var(--red)}
+.tnav{display:flex; align-items:center; gap:22px; font:500 15px/1 var(--f-ui)}
+.tnav a{text-decoration:none}
+.tnav .bt{background:var(--ink); color:#fff; padding:11px 16px; border-radius:10px}
+@media (max-width:640px){ .tnav a:not(.bt){display:none} .brand{font-size:19px} .tnav .bt{padding:10px 13px; font-size:14px} }
 
 .hero{display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px; padding-block:28px 26px}
-.hero .eyebrow{font:600 13px/1 var(--f-ui); letter-spacing:.08em; text-transform:uppercase; color:var(--red)}
 .hero h1{font:700 clamp(2rem,1.2rem + 3.6vw,3.5rem)/1.04 var(--f-head); letter-spacing:-.04em; text-wrap:balance; max-width:18ch}
 .hero p{font-size:clamp(1.02rem,.95rem + .4vw,1.2rem); color:var(--ink2); max-width:44ch}
 
@@ -69,10 +72,7 @@ svg.ic{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; strok
 .btn{display:inline-flex; align-items:center; gap:10px; height:54px; padding:0 26px; border-radius:14px; background:var(--ink); color:#fff;
   font:600 17px/1 var(--f-ui); text-decoration:none; transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
-.terms{display:flex; flex-wrap:wrap; justify-content:center; gap:8px}
-.tag{display:inline-flex; align-items:center; height:30px; padding:0 11px; border-radius:8px; background:var(--soft); color:var(--ink2);
-  font:600 13.5px/1 var(--f-ui); white-space:nowrap}
-.tag.r{background:var(--red-soft); color:var(--red)}
+.terms{font-size:15px; color:var(--ink2); text-align:center; max-width:40ch}
 .demo{font-size:15px; color:var(--ink2)}
 .demo a{font-weight:600; color:var(--ink); text-underline-offset:3px}
 
@@ -80,7 +80,8 @@ svg.ic{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; strok
 .sec h2{font:700 clamp(1.6rem,1.2rem + 1.6vw,2.3rem)/1.08 var(--f-head); letter-spacing:-.03em; text-align:center; text-wrap:balance}
 .steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
 .step{display:flex; flex-direction:column; gap:10px; padding:22px; border:1px solid var(--line); border-radius:18px; min-width:0}
-.step .sq{display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background:var(--red-soft); color:var(--red)}
+.step .sq{display:block; color:var(--red)}
+.step .sq .ic{width:26px; height:26px}
 .step h3{font:700 1.2rem/1.15 var(--f-head); letter-spacing:-.02em}
 .step p{font-size:15px; color:var(--ink2)}
 @media (max-width:760px){ .steps{grid-template-columns:minmax(0,1fr)} }
@@ -109,6 +110,7 @@ svg.ic{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; strok
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="14" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 5.5 10 3.5h4l1.5 2"/></symbol>
   <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M8.5 11h5M11 8.5v5"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V18l-4 2v-7.5z"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.3 3.2 14.7 0 18M12 3c-3.2 3.3-3.2 14.7 0 18"/></symbol>
@@ -117,15 +119,14 @@ svg.ic{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; strok
 
 <div class="page">
   <header class="top">
-    <a class="brand" href="#"><i></i>Digitaliza tu carta</a>
-    <span>Manuel Juncal</span>
+    <a class="brand" href="#" aria-label="Carta Nueva"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8.5 4.5 6v18.5L16 27l11.5-2.5V6z"/><path d="M16 8.5V27"/><path d="M8 11.6l4.5.9M8 15.6l4.5.9M8 19.6l4.5.9M19.5 12.5l4.5-.9M19.5 16.5l4.5-.9M19.5 20.5l4.5-.9"/></svg>Carta <b>Nueva</b></a>
+    <nav class="tnav"><a href="ejemplo/">Ver un ejemplo</a><a class="bt" href="mailto:manueljuncalacuna@gmail.com?subject=Quiero%20mi%20carta%20nueva">Pide la tuya</a></nav>
   </header>
 
   <main>
     <section class="hero">
-      <p class="eyebrow">Para restaurantes y bares</p>
-      <h1>Una carta que se lee en el móvil, con los alérgenos claros.</h1>
-      <p>Os enseño en menos de un minuto cómo quedaría la vuestra.</p>
+      <h1>Una carta con fotos, que se lee en el móvil y con los alérgenos claros.</h1>
+      <p>En menos de un minuto te enseño cómo quedaría la tuya.</p>
     </section>
 
     <figure class="video" id="video">
@@ -140,17 +141,17 @@ svg.ic{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; strok
     </figure>
 
     <section class="cta">
-      <a class="btn" href="mailto:manueljuncalacuna@gmail.com?subject=Quiero%20una%20propuesta%20para%20mi%20carta"><svg class="ic"><use href="#i-mail"/></svg>Pedidme vuestra propuesta</a>
-      <div class="terms"><span class="tag r">Propuesta gratis</span><span class="tag">Con vuestra propia carta</span><span class="tag">Sin compromiso</span></div>
-      <p class="demo">¿Queréis tocarla? <a href="ejemplo/">Abrid la carta de ejemplo</a></p>
+      <a class="btn" href="mailto:manueljuncalacuna@gmail.com?subject=Quiero%20mi%20carta%20nueva"><svg class="ic"><use href="#i-mail"/></svg>Pide la tuya</a>
+      <p class="terms">Te la preparo con tu carta y la ves terminada antes de decidir. Sin compromiso.</p>
+      <p class="demo">¿Quieres tocarla? <a href="ejemplo/">Abre la carta de ejemplo</a></p>
     </section>
 
     <section class="sec">
-      <h2>Lo que deja de pasar en vuestras mesas</h2>
+      <h2>Lo que deja de pasar en tus mesas</h2>
       <div class="steps">
-        <article class="step"><span class="sq"><svg class="ic"><use href="#i-zoom"/></svg></span><h3>Ampliar para leer</h3><p>La carta es texto, no una foto ni un PDF: se lee en cualquier móvil sin pellizcar la pantalla.</p></article>
+        <article class="step"><span class="sq"><svg class="ic"><use href="#i-photo"/></svg></span><h3>Imaginarse el plato</h3><p>Cada plato lleva su foto, de tu Instagram o hecha en el local, y una descripción que da ganas de pedirlo.</p></article>
         <article class="step"><span class="sq"><svg class="ic"><use href="#i-filter"/></svg></span><h3>Preguntar por los alérgenos</h3><p>Cada plato muestra los suyos, y el cliente marca lo que no puede comer para ver al momento qué puede pedir.</p></article>
-        <article class="step"><span class="sq"><svg class="ic"><use href="#i-globe"/></svg></span><h3>Explicar la carta por señas</h3><p>En español, inglés y los idiomas que pida vuestra clientela, con un toque.</p></article>
+        <article class="step"><span class="sq"><svg class="ic"><use href="#i-globe"/></svg></span><h3>Ampliar o explicarla por señas</h3><p>Se lee en cualquier móvil sin pellizcar la pantalla, y en gallego, inglés o lo que pida tu clientela, con un toque.</p></article>
       </div>
     </section>
 
@@ -159,23 +160,23 @@ svg.ic{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; strok
         <span class="av" aria-hidden="true">MJ</span>
         <div>
           <h3>Manuel Juncal</h3>
-          <p>Ingeniero informático desde hace 8 años, en empresas como Inditex y Gadisa. Ahora trabajo por mi cuenta y hago cartas digitales para restaurantes: os preparo una con vuestros platos y, si os convence, la dejamos publicada.</p>
+          <p>Ingeniero informático desde hace 8 años, en empresas como Inditex y Gadisa. Ahora trabajo por mi cuenta y hago cartas digitales para bares y restaurantes: te preparo una con tus platos y, si te convence, la dejamos publicada.</p>
         </div>
       </div>
       <div class="faq">
-        <details open><summary>¿Quién revisa los alérgenos?<svg class="ic"><use href="#i-chev"/></svg></summary><p>Los saco de vuestra carta y los revisáis con cocina antes de publicarla. Si un plato no los tiene declarados, os lo marco para que lo confirméis.</p></details>
-        <details><summary>¿Tenemos que cambiar algo en el local?<svg class="ic"><use href="#i-chev"/></svg></summary><p>No. Es una página web: la enlazáis desde Google, Instagram o un QR en la mesa. Sin apps ni descargas.</p></details>
-        <details><summary>¿Qué nos cuesta la propuesta?<svg class="ic"><use href="#i-chev"/></svg></summary><p>Nada. Os la preparo con vuestra carta y la probáis en el móvil. Si no os convence, no habéis perdido nada.</p></details>
+        <details open><summary>¿Quién revisa los alérgenos?<svg class="ic"><use href="#i-chev"/></svg></summary><p>Los saco de tu carta y los revisas con cocina antes de publicarla. Si un plato no los tiene declarados, te lo marco para que lo confirmes.</p></details>
+        <details><summary>¿Tengo que cambiar algo en el local?<svg class="ic"><use href="#i-chev"/></svg></summary><p>No. Es una página web: la enlazas desde Google, Instagram o un QR en la mesa. Sin apps ni descargas.</p></details>
+        <details><summary>¿Qué me cuesta la propuesta?<svg class="ic"><use href="#i-chev"/></svg></summary><p>Nada. Te la preparo con tu carta y la pruebas en el móvil. Si no te convence, no has perdido nada.</p></details>
       </div>
     </section>
 
     <section class="final">
-      <h2>¿Os preparo la vuestra?</h2>
-      <a class="btn" href="mailto:manueljuncalacuna@gmail.com?subject=Quiero%20una%20propuesta%20para%20mi%20carta"><svg class="ic"><use href="#i-mail"/></svg>Pedidme vuestra propuesta</a>
+      <h2>¿Te preparo la tuya?</h2>
+      <a class="btn" href="mailto:manueljuncalacuna@gmail.com?subject=Quiero%20mi%20carta%20nueva"><svg class="ic"><use href="#i-mail"/></svg>Pide la tuya</a>
       <p class="mail">manueljuncalacuna@gmail.com</p>
     </section>
   </main>
-  <footer class="foot">© 2026 Manuel Juncal</footer>
+  <footer class="foot">© 2026 Carta Nueva</footer>
 </div>
 
 <script>
