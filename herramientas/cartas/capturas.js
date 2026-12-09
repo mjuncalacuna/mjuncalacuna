@@ -54,12 +54,12 @@ async function quitaCookies(p) {
   await p.screenshot({ path: path.join(OUT, 'despues-portada.png') });
   // la carta: desde el primer plato con foto, con la cabecera de su sección fija arriba
   const baja = () => p.evaluate(() => {
-    const f = document.querySelector('.full, .pair, .card') || document.querySelector('.sec');
+    const f = document.querySelector('.mi:not(.sin), .card') || document.querySelector('.sec');
     scrollTo(0, f.getBoundingClientRect().top + scrollY - document.querySelector('.sh').offsetHeight);
   });
   await baja(); await p.waitForTimeout(1200); await p.screenshot({ path: path.join(OUT, 'despues-carta.png') });
   // ficha de un plato, mejor uno con foto
-  const conFoto = p.locator('.full[data-plato], .pair [data-plato], .card[data-plato]');
+  const conFoto = p.locator('.mi:not(.sin), .card[data-plato]');
   await ((await conFoto.count()) ? conFoto : p.locator('[data-plato]')).first().click(); await p.waitForTimeout(1000);
   await p.screenshot({ path: path.join(OUT, 'despues-plato.png') });
   await p.keyboard.press('Escape'); await p.waitForTimeout(500);
@@ -73,7 +73,7 @@ async function quitaCookies(p) {
   await p.locator(`#sheet [data-al="${al}"]`).click();
   await p.locator('#sheet .pri').click(); await p.waitForTimeout(500);
   await p.evaluate(() => {   // desde el primer plato apagado que tenga al lado alguno que sí se puede pedir
-    const xs = [...document.querySelectorAll('.full, .pair > button, .row, .card')];
+    const xs = [...document.querySelectorAll('.mi, .row, .card')];
     const i = Math.max(0, xs.findIndex((x, k) => x.classList.contains('off') && xs.slice(k + 1, k + 3).some(y => !y.classList.contains('off'))));
     scrollTo(0, xs[i].getBoundingClientRect().top + scrollY - document.querySelector('.sh').offsetHeight - 8);
   });

@@ -56,7 +56,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   const poster = (Date.now() - t0) / 1000 - inicio - .3;   // la lista entera, para el póster
   await p.evaluate(() => { window.lista(false); window.cap(3); window.pantalla('despues'); }); await espera(2600);
   const sec = await fr.evaluate(() => {   // el primer plato con foto, justo bajo la cabecera de su sección
-    const f = document.querySelector('.full, .pair, .card') || document.querySelector('.sec');
+    const f = document.querySelector('.mi:not(.sin), .card') || document.querySelector('.sec');
     return Math.max(0, f.getBoundingClientRect().top + scrollY - document.querySelector('.sh').offsetHeight - 8); });
   await baja(sec); await p.evaluate(() => window.cap(4)); await espera(1400);
   await baja(sec + 420, 1800);
@@ -84,7 +84,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => window.cap(7));
   await toca('#sheet .pri'); await espera(1200);
   const y = await fr.evaluate(() => {   // desde el primer plato apagado que tenga al lado alguno que sí se puede pedir
-    const xs = [...document.querySelectorAll('.full, .pair > button, .row, .card')];
+    const xs = [...document.querySelectorAll('.mi, .row, .card')];
     const i = Math.max(0, xs.findIndex((x, k) => x.classList.contains('off') && xs.slice(k + 1, k + 3).some(y => !y.classList.contains('off'))));
     return Math.max(0, xs[i].getBoundingClientRect().top + scrollY - document.querySelector('.sh').offsetHeight - 8); });
   await baja(y, 1800); await baja(y + 500, 2000);
