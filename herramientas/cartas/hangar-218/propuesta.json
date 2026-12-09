@@ -21,6 +21,26 @@
       "En español, gallego e inglés, con fotos de vuestras hamburguesas y la fachada en la portada."
     ]
   ],
+  "defectos": [
+    [
+      "Hay que ampliar para leerla",
+      "Es una imagen apaisada: en el móvil se ve diminuta."
+    ],
+    [
+      "Alérgenos imposibles de distinguir",
+      "Son iconos de unos 12 píxeles."
+    ],
+    [
+      "Faltan alérgenos",
+      "La ensalada de ventresca no marca pescado."
+    ],
+    [
+      "Ninguna hamburguesa tiene foto"
+    ],
+    [
+      "Solo en español"
+    ]
+  ],
   "pendiente": [
     "Las croquetas declaran crustáceos; las de chipirones llevan además moluscos.",
     "La ensalada de ventresca no declara pescado.",

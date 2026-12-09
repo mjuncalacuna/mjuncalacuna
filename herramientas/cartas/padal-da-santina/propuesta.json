@@ -22,6 +22,26 @@
       "En español, gallego e inglés, con fotos de siete platos y vuestro pulpo como logo."
     ]
   ],
+  "defectos": [
+    [
+      "Hay que ampliar para leerla",
+      "Es una imagen: en el móvil, la letra se ve diminuta."
+    ],
+    [
+      "Alérgenos que hay que adivinar",
+      "Son iconos sin leyenda y sin nombre."
+    ],
+    [
+      "Faltan alérgenos",
+      "El pulpo y los chipirones no marcan moluscos."
+    ],
+    [
+      "Ningún plato tiene foto"
+    ],
+    [
+      "Solo en español"
+    ]
+  ],
   "pendiente": [
     "Confirmar los alérgenos dudosos: el icono «E-X» lo he leído como sulfitos y el de tres bolitas de los noodles como mostaza.",
     "Chipirones y pulpo no tienen marcado el alérgeno de moluscos.",

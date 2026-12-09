@@ -12,13 +12,14 @@ const NOMBRE = (LOCAL ? 'video' : 'demo') + (VERT ? '-vertical' : '');
 const REPO = path.resolve(__dirname, '../..'), TMP = path.join(__dirname, `.grabacion-${SLUG}${VERT ? '-v' : ''}`);
 const OUT = path.join(REPO, LOCAL ? `web/${SLUG}/propuesta` : 'web/video');
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
-function consulta() {   // nombre del local (conf.py) y su problema con los alérgenos (propuesta.json)
+function consulta() {   // nombre del local (conf.py) y los defectos de su carta de hoy (propuesta.json)
   if (!LOCAL) return '';
   const C = path.join(REPO, 'herramientas/cartas', SLUG);
   const nombre = execFileSync('python3', ['-c', 'import runpy,sys; print(runpy.run_path(sys.argv[1])["C"]["name"])', path.join(C, 'conf.py')]).toString().trim();
-  const pj = JSON.parse(fs.readFileSync(path.join(C, 'propuesta.json'), 'utf8')), al = ((pj.cambios || [])[1] || [])[0] || '';
+  const pj = JSON.parse(fs.readFileSync(path.join(C, 'propuesta.json'), 'utf8'));
+  if (!(pj.defectos || []).length) throw new Error('Faltan los «defectos» de su carta de hoy en propuesta.json');
   if (!fs.existsSync(path.join(C, '.capturas/antes.png'))) throw new Error('Falta .capturas/antes.png: node herramientas/cartas/capturas.js ' + SLUG);
-  return '?' + new URLSearchParams({ local: SLUG, nombre, al });
+  return '?' + new URLSearchParams({ local: SLUG, nombre, def: JSON.stringify(pj.defectos) });
 }
 const espera = ms => new Promise(r => setTimeout(r, ms));
 
@@ -45,9 +46,15 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   const baja = async (y, ms = 1400) => { await fr.evaluate(y => scrollTo({ top: y, behavior: 'smooth' }), y); await espera(ms); };
 
   await espera(2200);                                   // título
-  await p.evaluate(() => { window.card('ini', false); window.pantalla('antes'); window.cap(1); }); await espera(3200);
-  await p.evaluate(() => { window.cap(2); window.zoom(true); }); await espera(3600);
-  await p.evaluate(() => { window.zoom(false); window.cap(3); window.pantalla('despues'); }); await espera(2600);
+  await p.evaluate(() => { window.card('ini', false); window.pantalla('antes'); window.cap(1); window.lista(true); }); await espera(1500);
+  // los defectos de su carta de hoy, de uno en uno: los importantes (los que llevan explicación) más rato, con la lupa sobre la carta
+  const defs = await p.evaluate(() => [...document.querySelectorAll('#c1 .def li')].map(li => !li.classList.contains('menor')));
+  for (const [i, imp] of defs.entries()) {
+    await p.evaluate(i => { window.defecto(i); if (i === 0) window.zoom(true); if (i === 3) window.zoom(false); }, i);
+    await espera(imp ? 1900 : 1100); }
+  await p.evaluate(() => window.zoom(false)); await espera(1800);
+  const poster = (Date.now() - t0) / 1000 - inicio - .3;   // la lista entera, para el póster
+  await p.evaluate(() => { window.lista(false); window.cap(3); window.pantalla('despues'); }); await espera(2600);
   const sec = await fr.evaluate(() => {   // el primer plato con foto, justo bajo la cabecera de su sección
     const f = document.querySelector('.full, .pair, .card') || document.querySelector('.sec');
     return Math.max(0, f.getBoundingClientRect().top + scrollY - document.querySelector('.sh').offsetHeight - 8); });
@@ -95,7 +102,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   const mp4 = path.join(OUT, NOMBRE + '.mp4');
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', inicio.toFixed(2), '-i', path.join(TMP, webm), '-t', dur.toFixed(2),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', mp4]);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', LOCAL ? '4.8' : '24', '-i', mp4,   // póster: en un local, «Así se ve hoy en el móvil la carta de…»
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', LOCAL ? poster.toFixed(2) : '26.5', '-i', mp4,   // póster: en un local, su carta de hoy con todos sus defectos
     '-frames:v', '1', '-q:v', '4', path.join(OUT, NOMBRE + '.jpg')]);
   fs.rmSync(TMP, { recursive: true, force: true });
   console.log(mp4, (fs.statSync(mp4).size / 1e6).toFixed(1), 'MB,', dur.toFixed(1), 's');

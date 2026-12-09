@@ -17,7 +17,17 @@ html,body{margin:0; width:1280px; height:720px; overflow:hidden; background:var(
 .cap h2{font-weight:700; font-size:62px; line-height:1.03; letter-spacing:-.045em; margin:0; text-wrap:balance}
 .cap h2 em{color:var(--red); font-style:normal}
 .cap p{font-size:22px; color:var(--ink2); margin:18px 0 0; max-width:30ch}
-.phone{position:relative; width:360px; height:658px; border:10px solid #050505; border-radius:46px; overflow:hidden; background:#000;
+/* defectos de la carta de hoy, con una cruz roja; los importantes llevan debajo una línea que lo explica */
+#c1.lista h2{font-size:50px}
+.def{list-style:none; margin:30px 0 0; padding:0; display:flex; flex-direction:column; gap:16px}
+.def li{display:grid; grid-template-columns:32px 1fr; column-gap:14px; opacity:0; transform:translateX(-12px); transition:opacity .35s, transform .35s}
+.def li.on{opacity:1; transform:none}
+.def svg{width:32px; height:32px; align-self:center}
+.def b{font-weight:700; font-size:30px; line-height:1.1; letter-spacing:-.03em}
+.def span{grid-column:2; font-size:21px; line-height:1.3; margin-top:4px}
+.def li.menor svg{width:26px; height:26px; justify-self:center}
+.def li.menor b{font-size:25px; font-weight:600; letter-spacing:-.02em}
+.phone{position:relative; transition:transform .7s cubic-bezier(.4,0,.2,1); width:360px; height:658px; border:10px solid #050505; border-radius:46px; overflow:hidden; background:#000;
   box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
 .scr{position:absolute; inset:0; transition:opacity .5s}
 .scr.off{opacity:0; pointer-events:none}
@@ -47,6 +57,12 @@ html.v .txt{width:100%}
 html.v .cap{align-items:center; text-align:center}
 html.v .cap h2{font-size:54px}
 html.v .cap p{font-size:24px}
+html.v #c1{justify-content:flex-start}
+html.v #c1.lista h2{font-size:46px}
+html.v .def{align-self:center; text-align:left; max-width:600px}
+html.v .def b{font-size:34px} html.v .def span{font-size:24px} html.v .def li.menor b{font-size:28px}
+html.v .def li{grid-template-columns:36px 1fr} html.v .def svg{width:36px; height:36px}
+html.v.lista .phone{transform:translateY(var(--baja,0px))}
 html.v .phone{width:440px; height:900px}
 html.v #despues iframe{height:817px; transform:scale(1.077)}
 html.v .card h1{font-size:78px; padding:0 30px}
@@ -57,7 +73,6 @@ html.v .card p{font-size:24px; padding:0 40px}
 <div class="stage">
   <div class="txt">
     <div class="cap" id="c1"><h2>Así se ve hoy en el móvil la carta de muchos restaurantes</h2></div>
-    <div class="cap" id="c2"><h2>Hay que <em>ampliar</em> para leerla</h2><p>Y los alérgenos son números que el cliente tiene que buscar en una leyenda.</p></div>
     <div class="cap" id="c3"><h2>Así se ve con una carta hecha para el móvil</h2></div>
     <div class="cap" id="c4"><h2>Cada plato con su <em>foto</em> y su precio</h2></div>
     <div class="cap" id="c5"><h2>Un toque y se ven sus alérgenos <em>por su nombre</em></h2></div>
@@ -77,7 +92,7 @@ html.v .card p{font-size:24px; padding:0 40px}
 <script>
 const V = location.hash === '#v'; if (V) document.documentElement.classList.add('v');
 const $ = id => document.getElementById(id);
-// ?local=<slug>&nombre=…&al=…  → vídeo de la propuesta de ese local; sin parámetros, el de la carta de ejemplo
+// ?local=<slug>&nombre=…&def=[[defecto, explicación?], …]  → vídeo de la propuesta de ese local; sin parámetros, el de la carta de ejemplo
 const Q = new URLSearchParams(location.search), LOC = Q.get('local');
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 $('ifr').src = `../../web/${LOC || 'ejemplo'}/index.html`;
@@ -86,12 +101,25 @@ if (LOC) {
   document.documentElement.classList.add('local');
   $('antesimg').src = `../cartas/${LOC}/.capturas/antes.png`;
   $('c1').innerHTML = `<h2>Así se ve hoy en el móvil la carta de <em>${N}</em></h2>`;
-  if (Q.get('al')) $('c2').querySelector('p').textContent = Q.get('al');
   $('c3').innerHTML = '<h2>Así se vería vuestra carta nueva</h2>';
   $('c9').querySelector('h2').textContent = 'Con los colores de vuestro local';
   $('ini').innerHTML = `<div><p class="para">Para el equipo de</p><h1>${N}</h1><p>Vuestra carta, antes y después</p><div class="pie">${LOGO}<span>Carta <b>Nueva</b></span></div></div>`;
   $('fin').innerHTML = `<div><h1>¿Os la dejo lista?</h1><p>Respondedme al WhatsApp y la dejamos publicada.</p><div class="pie">${LOGO}<span>Carta <b>Nueva</b></span></div></div>`;
 }
+// los defectos de la carta de hoy (de propuesta.json); sin ellos, los de la carta de ejemplo
+const X = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#c8412e"/><path d="M11 11l10 10M21 11 11 21" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>';
+let DEF = null; try { DEF = JSON.parse(Q.get('def')); } catch (e) {}
+if (!Array.isArray(DEF) || !DEF.length) DEF = [['Hay que ampliar para leerla', 'Es una imagen: en el móvil, la letra se ve diminuta.'],
+  ['Alérgenos con números', 'El cliente tiene que buscarlos en una leyenda aparte.'], ['Ningún plato tiene foto'], ['Solo en un idioma']];
+$('c1').classList.add('lista');
+$('c1').insertAdjacentHTML('beforeend', '<ul class="def">' + DEF.map(([t, s]) =>
+  `<li${s ? '' : ' class="menor"'}>${X}<b>${esc(t)}</b>${s ? `<span>${esc(s)}</span>` : ''}</li>`).join('') + '</ul>');
+window.defecto = i => $('c1').querySelectorAll('.def li')[i].classList.add('on');
+// en vertical, el móvil baja para dejar sitio a la lista
+window.lista = on => { const h = document.documentElement;
+  if (on && V) { const r = $('c1').querySelector('.def').getBoundingClientRect(), f = document.querySelector('.phone').getBoundingClientRect();
+    h.style.setProperty('--baja', Math.max(0, Math.round(r.bottom + 44 - f.top)) + 'px'); }
+  h.classList.toggle('lista', on); };
 window.cap = n => { document.querySelectorAll('.cap').forEach(c => c.classList.toggle('on', c.id === 'c' + n)); };
 window.card = (id, on) => $(id).classList.toggle('on', on);
 window.pantalla = s => { $('antes').classList.toggle('off', s !== 'antes'); $('despues').classList.toggle('off', s !== 'despues'); };

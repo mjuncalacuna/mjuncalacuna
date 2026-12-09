@@ -22,6 +22,26 @@
       "En español, gallego e inglés, con fotos de nueve platos y vuestra barra en la portada."
     ]
   ],
+  "defectos": [
+    [
+      "Hay que ampliar para leerla",
+      "Son dos imágenes: en el móvil, la letra se ve diminuta."
+    ],
+    [
+      "Alérgenos que hay que adivinar",
+      "Iconos de pocos píxeles y sin leyenda."
+    ],
+    [
+      "Faltan alérgenos",
+      "La tarta de Santiago no marca huevo ni almendra."
+    ],
+    [
+      "Ningún plato tiene foto"
+    ],
+    [
+      "Solo en español"
+    ]
+  ],
   "pendiente": [
     "El icono de vaina con semillas lo he leído como sésamo y el de botella como sulfitos.",
     "El pulpo y el pescado del día declaran pescado; el pulpo es además un molusco.",
