@@ -92,3 +92,19 @@ doce pegatinas de 6 × 6 cm y dos carteles de mesa A5. Se manda al local junto
 con el enlace, para que lo pegue en su ficha de Google, en Instagram y en su
 web. Los cambios de la carta (platos, precios, fotos) los piden por WhatsApp y
 se publican regenerando la carta con `carta.py`.
+
+## Mandarla por Instagram
+
+```
+python3 herramientas/cartas/dm.py <slug>   # → <slug>/.capturas/dm.jpg y dm.txt
+```
+
+- `dm.jpg` (1080×1350): «Vuestra carta, antes y después», con su carta de hoy y
+  sus tres defectos principales (los de `defectos` que llevan explicación) frente
+  a la nueva.
+- `dm.txt`: el primer mensaje, que va con la imagen y sin enlace, y el segundo,
+  con el enlace a la propuesta, que solo se manda si contestan que sí.
+- Un mensaje por local y ninguno de recuerdo; como mucho 15–20 al día para que
+  Instagram no limite la cuenta.
+- Si se rellena `INSTAGRAM` en `sitio.py`, la firma de la propuesta enlaza a esa
+  cuenta; si no, va sin enlace (ya no enlaza a la portada del sitio).

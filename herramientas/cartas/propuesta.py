@@ -13,7 +13,7 @@ Requiere Pillow y segno (pip install pillow segno).
 import sys, os, re, json, html, base64, runpy, subprocess, datetime
 from PIL import Image
 import segno
-from sitio import BASE
+from sitio import BASE, INSTAGRAM
 
 MARCA = 'Manuel Juncal'
 CORREO = 'manueljuncalacuna@gmail.com'
@@ -120,7 +120,8 @@ rep = {'__HERO__': TM['bg'], '__NAME__': esc(C['name']), '__OGDESC__': esc(ogdes
        '__SYMBOLS__': C.get('symbols', ''), '__BAR_MARK__': C['noche']['marca'], '__PORTADA__': portada,
        '__MAYUS__': 'mayus' if TM.get('mayus') else '', '__MES__': f'{MESES[hoy.month-1]} de {hoy.year}',
        '__ANTESQUE__': esc(P['antes'].get('que', 'Vuestra carta hoy')), '__QR__': qr, '__CAMBIOS__': cambios,
-       '__PENDIENTE__': pend, '__MARCA__': MARCA, '__FECHA__': f'{hoy.day} de {MESES[hoy.month-1]} de {hoy.year}',
+       '__PENDIENTE__': pend, '__MARCA__': MARCA,
+       '__FIRMA__': f'<a href="https://www.instagram.com/{INSTAGRAM}/" target="_blank" rel="noopener">{MARCA}</a>' if INSTAGRAM else MARCA, '__FECHA__': f'{hoy.day} de {MESES[hoy.month-1]} de {hoy.year}',
        '__IDIOMAS__': esc(C.get('idiomas', 'español, gallego e inglés')), '__VIDEO__': video,
        '__WA__': esc(wa), '__MAILTO__': esc(mailto), '__NO__': esc(no),
        '__CADUCA__': f'{caduca.day} de {MESES[caduca.month-1]} de {caduca.year}'}
