@@ -1,19 +1,20 @@
 # Publicar y añadir propuestas
 
-Un solo proyecto de Netlify (`manueljuncal`) sirve todas las propuestas. El
+Un solo proyecto de Netlify (`manueljuncal`) sirve todas las propuestas, con el
+dominio `tucartanueva.com` (pendiente de comprar y apuntar al proyecto). El
 directorio `web/` es la raíz del sitio, así que **cada carpeta es una URL**:
 
 ```
 web/
-  index.html            → manueljuncal.netlify.app/          (portada: quién soy y el servicio)
-  ejemplo/index.html    → manueljuncal.netlify.app/ejemplo   (Taberna Ejemplo, un local inventado)
-  osmaristas/index.html → manueljuncal.netlify.app/osmaristas
-  laestafeta/index.html → manueljuncal.netlify.app/laestafeta
-  la-pipa-tapas/…       → manueljuncal.netlify.app/la-pipa-tapas
-  padal-da-santina/…    → manueljuncal.netlify.app/padal-da-santina
+  index.html            → tucartanueva.com/          (portada: quién soy y el servicio)
+  ejemplo/index.html    → tucartanueva.com/ejemplo   (Taberna Ejemplo, un local inventado)
+  osmaristas/index.html → tucartanueva.com/osmaristas
+  laestafeta/index.html → tucartanueva.com/laestafeta
+  la-pipa-tapas/…       → tucartanueva.com/la-pipa-tapas
+  padal-da-santina/…    → tucartanueva.com/padal-da-santina
                           y su propuesta en /padal-da-santina/propuesta/
-  hangar-218/…          → manueljuncal.netlify.app/hangar-218
-  casa-pepe/index.html  → manueljuncal.netlify.app/casa-pepe
+  hangar-218/…          → tucartanueva.com/hangar-218
+  casa-pepe/index.html  → tucartanueva.com/casa-pepe
 ```
 
 El nombre de la carpeta es la URL: en minúsculas, sin acentos y con guiones.

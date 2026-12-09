@@ -71,3 +71,19 @@ python3 herramientas/cartas/propuesta.py <slug> [--capturas]   # → web/<slug>/
 - El texto del correo queda en `<slug>/.capturas/correo.txt` y `.html` (fuera
   del repositorio). La imagen va dentro del correo, enlazada a la propuesta.
 - Requiere Pillow y segno (`pip install pillow segno`).
+
+## Entrega: enlace y QR para las mesas
+
+La carta queda en `https://tucartanueva.com/<slug>/` (la dirección está en
+`sitio.py`). Esa dirección no cambia: si un local lo deja, se redirige a donde
+diga y sus QR impresos siguen valiendo.
+
+```
+python3 herramientas/cartas/qr.py <slug>   # → <slug>/.capturas/qr-mesas.pdf
+```
+
+A4 de dos páginas, en negro sobre blanco con el logo y las fuentes del local:
+doce pegatinas de 6 × 6 cm y dos carteles de mesa A5. Se manda al local junto
+con el enlace, para que lo pegue en su ficha de Google, en Instagram y en su
+web. Los cambios de la carta (platos, precios, fotos) los piden por WhatsApp y
+se publican regenerando la carta con `carta.py`.

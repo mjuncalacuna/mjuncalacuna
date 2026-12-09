@@ -2,3 +2,4 @@
 herramientas/cartas/*/.capturas/
 herramientas/video/.grabacion*/
 herramientas/cartas/contacto.json
+__pycache__/

@@ -13,8 +13,8 @@ Requiere Pillow y segno (pip install pillow segno).
 import sys, os, re, json, html, base64, runpy, subprocess, datetime
 from PIL import Image
 import segno
+from sitio import BASE
 
-BASE = 'https://manueljuncal.netlify.app'
 MARCA = 'Manuel Juncal'
 CORREO = 'manueljuncalacuna@gmail.com'
 # El número de WhatsApp no va en el repositorio: se lee de la variable WHATSAPP o de

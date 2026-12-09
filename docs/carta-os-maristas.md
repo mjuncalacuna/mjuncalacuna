@@ -45,7 +45,7 @@ ninguna imagen externa.
 
 El sitio de Netlify `manueljuncal` publica el directorio `web/`, según
 `netlify.toml`. La portada vive en `web/index.html` y cada trabajo en su propia
-carpeta, de modo que la carta queda en `manueljuncal.netlify.app/osmaristas`.
+carpeta, de modo que la carta queda en `tucartanueva.com/osmaristas`.
 
 ## Pendiente (depende del cliente)
 
