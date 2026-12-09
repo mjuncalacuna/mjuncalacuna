@@ -87,7 +87,7 @@ svg.ic{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; strok
 @media (max-width:760px){ .steps{grid-template-columns:minmax(0,1fr)} }
 
 .about{display:grid; grid-template-columns:auto minmax(0,1fr); gap:20px; align-items:center; padding:24px; border-radius:18px; background:var(--frame); border:1px solid var(--line)}
-.av{display:grid; place-items:center; width:68px; height:68px; border-radius:50%; background:var(--ink); color:#fff; font:700 22px/1 var(--f-head)}
+.av{display:block; width:84px; height:84px; border-radius:50%; object-fit:cover; background:var(--soft)}
 .about h3{font:700 1.25rem/1.2 var(--f-head); letter-spacing:-.02em}
 .about p{color:var(--ink2); margin-top:4px}
 @media (max-width:520px){ .about{grid-template-columns:minmax(0,1fr)} }
@@ -157,7 +157,7 @@ svg.ic{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; strok
 
     <section class="sec">
       <div class="about">
-        <span class="av" aria-hidden="true">MJ</span>
+        <img class="av" src="img/manuel.webp" alt="Manuel Juncal" width="84" height="84" loading="lazy">
         <div>
           <h3>Manuel Juncal</h3>
           <p>Ingeniero informático desde hace 8 años, en empresas como Inditex y Gadisa. Ahora trabajo por mi cuenta y hago cartas digitales para bares y restaurantes: te preparo una con tus platos y, si te convence, la dejamos publicada.</p>
