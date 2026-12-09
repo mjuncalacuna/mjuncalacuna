@@ -34,6 +34,10 @@ html,body{margin:0; width:1280px; height:720px; overflow:hidden; background:var(
 .card p{font-size:26px; color:var(--ink2); margin:18px 0 0}
 .card .m{margin-top:34px; font-size:22px; font-weight:600; color:#fff; background:var(--ink); padding:14px 28px; border-radius:14px; display:inline-block}
 .card i{font-style:normal; opacity:.7}
+.card .para{font-size:24px; color:var(--ink2); margin:0 0 10px}
+.card .pie{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:44px; font:600 26px/1 Fraunces,Georgia,serif; color:var(--ink)}
+.card .pie b{font-weight:600; color:var(--red)}
+html.local #antes{align-items:flex-start}
 .card .marca{display:flex; align-items:center; justify-content:center; gap:22px; font:600 84px/1 Fraunces,Georgia,serif; letter-spacing:-.015em}
 .card .marca b{font-weight:600; color:var(--red)}
 html.v .card .marca{font-size:66px; gap:16px}
@@ -63,8 +67,8 @@ html.v .card p{font-size:24px; padding:0 40px}
     <div class="cap" id="c9"><h2>Con los colores de tu local</h2><p>Sin apps ni descargas: un enlace o un QR en la mesa.</p></div>
   </div>
   <div class="phone">
-    <div class="scr" id="antes"><img src="../cartas/ejemplo/carta-imagen.jpg" alt=""></div>
-    <div class="scr off" id="despues"><iframe id="ifr" src="../../web/ejemplo/index.html" title="Carta de ejemplo"></iframe></div>
+    <div class="scr" id="antes"><img id="antesimg" src="../cartas/ejemplo/carta-imagen.jpg" alt=""></div>
+    <div class="scr off" id="despues"><iframe id="ifr" title="Carta"></iframe></div>
     <div class="tap" id="tap"></div>
   </div>
 </div>
@@ -73,6 +77,21 @@ html.v .card p{font-size:24px; padding:0 40px}
 <script>
 const V = location.hash === '#v'; if (V) document.documentElement.classList.add('v');
 const $ = id => document.getElementById(id);
+// ?local=<slug>&nombre=…&al=…  → vídeo de la propuesta de ese local; sin parámetros, el de la carta de ejemplo
+const Q = new URLSearchParams(location.search), LOC = Q.get('local');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+$('ifr').src = `../../web/${LOC || 'ejemplo'}/index.html`;
+if (LOC) {
+  const N = esc(Q.get('nombre') || ''), LOGO = document.querySelector('#ini svg').outerHTML.replace(/width="86" height="86"/, 'width="30" height="30"');
+  document.documentElement.classList.add('local');
+  $('antesimg').src = `../cartas/${LOC}/.capturas/antes.png`;
+  $('c1').innerHTML = `<h2>Así se ve hoy en el móvil la carta de <em>${N}</em></h2>`;
+  if (Q.get('al')) $('c2').querySelector('p').textContent = Q.get('al');
+  $('c3').innerHTML = '<h2>Así se vería vuestra carta nueva</h2>';
+  $('c9').querySelector('h2').textContent = 'Con los colores de vuestro local';
+  $('ini').innerHTML = `<div><p class="para">Para el equipo de</p><h1>${N}</h1><p>Vuestra carta, antes y después</p><div class="pie">${LOGO}<span>Carta <b>Nueva</b></span></div></div>`;
+  $('fin').innerHTML = `<div><h1>¿Os la dejo lista?</h1><p>Respondedme al WhatsApp y la dejamos publicada.</p><div class="pie">${LOGO}<span>Carta <b>Nueva</b></span></div></div>`;
+}
 window.cap = n => { document.querySelectorAll('.cap').forEach(c => c.classList.toggle('on', c.id === 'c' + n)); };
 window.card = (id, on) => $(id).classList.toggle('on', on);
 window.pantalla = s => { $('antes').classList.toggle('off', s !== 'antes'); $('despues').classList.toggle('off', s !== 'despues'); };

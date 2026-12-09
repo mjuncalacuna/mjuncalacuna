@@ -64,6 +64,10 @@ python3 herramientas/cartas/propuesta.py <slug> [--capturas]   # → web/<slug>/
   del enlace en WhatsApp.
 - La página es oscura, con los colores, fuentes y foto del local; el botón
   principal es WhatsApp y no lleva precio.
+- Vídeo antes/después del local: `node herramientas/video/grabar.js <slug>` y
+  `… <slug> vertical` graban su carta de hoy (`.capturas/antes.png`) frente a la
+  nueva, con su nombre, en `web/<slug>/propuesta/video(-vertical).mp4`. Si
+  existe, `propuesta.py` lo pone debajo del inicio de la página.
 - El texto del correo queda en `<slug>/.capturas/correo.txt` y `.html` (fuera
   del repositorio). La imagen va dentro del correo, enlazada a la propuesta.
 - Requiere Pillow y segno (`pip install pillow segno`).

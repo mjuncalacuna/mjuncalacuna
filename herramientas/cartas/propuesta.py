@@ -99,11 +99,19 @@ wa = f"https://wa.me/{WA}?text={quote(hola)}" if WA else f"https://wa.me/?text={
 mailto = f"mailto:{CORREO}?subject={quote('Propuesta de carta · ' + C['name'])}&body={quote(hola)}"
 no = f"mailto:{CORREO}?subject={quote('Ahora no, gracias · ' + C['name'])}&body={quote('Gracias por la propuesta, pero ahora no nos interesa.')}"
 video = ''
-if os.path.exists(f'{REPO}/web{VIDEO}'):
+PLAY = '<span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>'
+if os.path.exists(f'{OUT}/video.mp4'):   # vídeo antes/después de este local (herramientas/video/grabar.js <slug>)
+    vert = os.path.exists(f'{OUT}/video-vertical.mp4')
+    poster = (f'<picture>{"<source media=\"(max-width:820px)\" srcset=\"video-vertical.jpg\">" if vert else ""}<img src="video.jpg" alt=""></picture>')
+    video = (f'<section class="band alt"><div class="wrap vid">\n  <div><h2>Vuestra carta, antes y después</h2>'
+             f'<blockquote>En menos de un minuto: cómo se ve hoy en el móvil y cómo se vería la nueva.</blockquote></div>\n'
+             f'  <button class="vbox{" v9" if vert else ""}" type="button" data-src="video.mp4"{" data-srcv=\"video-vertical.mp4\"" if vert else ""} '
+             f'aria-label="Ver el vídeo: vuestra carta de hoy y la nueva">{poster}{PLAY}</button>\n</div></section>\n')
+elif os.path.exists(f'{REPO}/web{VIDEO}'):
     video = (f'<section class="band alt"><div class="wrap vid">\n  <div><h2>Os lo cuento en un minuto</h2>'
              f'<blockquote>«Os la he hecho: probadla y, si os gusta, la dejamos lista.»</blockquote></div>\n'
              f'  <button class="vbox" type="button" data-src="{VIDEO}" aria-label="Ver el vídeo de presentación">'
-             f'<img src="{VIDEO[:-4]}.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>\n'
+             f'<img src="{VIDEO[:-4]}.jpg" alt="">{PLAY}</button>\n'
              f'</div></section>\n')
 t = open(f'{H}/propuesta.html', encoding='utf-8').read()
 portada = f'<img src="../{HERO}" alt="" aria-hidden="true">' if HERO else ''
