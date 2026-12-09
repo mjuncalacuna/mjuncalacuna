@@ -1,0 +1,30 @@
+{
+  "web": "hangar218pontevedra.com/carta",
+  "antes": {
+    "url": "https://hangar218pontevedra.com/wp-content/uploads/2026/07/CARTA_MENU_2026_espanol.jpg",
+    "que": "Vuestra carta hoy: una imagen apaisada"
+  },
+  "instagram": "hangar218pontevedra",
+  "gancho": "como es una imagen apaisada, en el móvil hay que ampliarla mucho para leerla y los iconos de alérgenos se quedan muy pequeños",
+  "extra": "Al pasarla he visto algún alérgeno que convendría revisar: por ejemplo, las croquetas de chipirones no tienen marcado el de moluscos.",
+  "cambios": [
+    [
+      "La carta es una imagen apaisada: en el móvil se ve diminuta y hay que ampliar y moverse para leer cada hamburguesa.",
+      "Es texto a tamaño normal, y cada hamburguesa enseña sus tres tamaños con su precio."
+    ],
+    [
+      "Los alérgenos son iconos de unos 12 píxeles, imposibles de distinguir en el móvil.",
+      "Cada plato dice sus alérgenos con palabras, y el cliente marca los suyos para ver al momento qué puede pedir."
+    ],
+    [
+      "La carta está solo en español y no tiene fotos de las hamburguesas.",
+      "En español, gallego e inglés, con fotos de vuestras hamburguesas y la fachada en la portada."
+    ]
+  ],
+  "pendiente": [
+    "Las croquetas declaran crustáceos; las de chipirones llevan además moluscos.",
+    "La ensalada de ventresca no declara pescado.",
+    "El brioche de salmón, las patatas, las patatas chip y el entrecot no tienen alérgenos: ahora salen como «sin declarar».",
+    "Las fotos son de vuestra ficha de Google Maps y las he asignado por cómo se ven: decidme qué hamburguesa es cada una, o pasadme fotos vuestras."
+  ]
+}

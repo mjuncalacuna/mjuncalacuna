@@ -16,6 +16,11 @@ import segno
 
 BASE = 'https://manueljuncal.netlify.app'
 MARCA = 'Manuel Juncal'
+CORREO = 'manueljuncalacuna@gmail.com'
+# El número de WhatsApp no va en el repositorio: se lee de la variable WHATSAPP o de
+# herramientas/cartas/contacto.json ({"whatsapp": "346XXXXXXXX"}), que está en .gitignore.
+# Sin número, el botón abre WhatsApp para elegir a quién mandar el mensaje.
+VIDEO = '/video/propuesta.mp4'   # vídeo de presentación común a todas las propuestas, si existe en web/
 MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
 H = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(H))
 slug = sys.argv[1]; D = f'{H}/{slug}'; CAP = f'{D}/.capturas'
@@ -25,6 +30,10 @@ OUT = f'{REPO}/web/{slug}/propuesta'; os.makedirs(f'{OUT}/img', exist_ok=True)
 URL = f'{BASE}/{slug}/propuesta/'
 esc = html.escape
 SHOTS = ['antes', 'despues-portada', 'despues-carta', 'despues-plato', 'despues-filtro']
+from urllib.parse import quote
+try: WA = os.environ.get('WHATSAPP') or json.load(open(f'{H}/contacto.json', encoding='utf-8')).get('whatsapp', '')
+except FileNotFoundError: WA = ''
+WA = ''.join(ch for ch in WA if ch.isdigit())
 
 def node(*args):
     subprocess.run(['node', f'{H}/capturas.js', slug, *args], check=True)
@@ -79,18 +88,33 @@ hoy = datetime.date.today()
 qr = segno.make(f'{BASE}/{slug}/', error='m').svg_inline(scale=4, border=2, dark=V['ink'], light='#ffffff')
 qr = qr.replace('<svg ', '<svg role="img" aria-label="Código QR de la carta" ', 1)
 cambios = '\n'.join(
-    f'    <div class="row"><div class="hoy"><b>Hoy</b><p>{esc(a)}</p></div>'
+    f'    <div class="row2"><div class="hoy"><b>Hoy</b><p>{esc(a)}</p></div>'
     f'<div class="nue"><b>Con la carta nueva</b><p>{esc(b)}</p></div></div>' for a, b in P['cambios'])
 pend = '\n'.join(f'      <li>{esc(x)}</li>' for x in P['pendiente'])
 fav = C.get('favicon_svg')
 fav = 'data:image/svg+xml;base64,' + base64.b64encode(fav.encode()).decode() if fav else ''
 ogdesc = f"Propuesta de carta digital para {C['name']}: vuestra carta de hoy junto a la nueva, para probarla en el móvil."
+caduca = hoy + datetime.timedelta(days=35)
+hola = f"Hola Manuel, somos {C['name']}. Hemos visto la propuesta de la carta."
+wa = f"https://wa.me/{WA}?text={quote(hola)}" if WA else f"https://wa.me/?text={quote(hola)}"
+mailto = f"mailto:{CORREO}?subject={quote('Propuesta de carta · ' + C['name'])}&body={quote(hola)}"
+no = f"mailto:{CORREO}?subject={quote('Ahora no, gracias · ' + C['name'])}&body={quote('Gracias por la propuesta, pero ahora no nos interesa.')}"
+video = ''
+if os.path.exists(f'{REPO}/web{VIDEO}'):
+    video = (f'<section class="band alt"><div class="wrap vid">\n  <div><h2>Os lo cuento en un minuto</h2>'
+             f'<blockquote>«Os la he hecho: probadla y, si os gusta, la dejamos lista.»</blockquote></div>\n'
+             f'  <button class="vbox" type="button" data-src="{VIDEO}" aria-label="Ver el vídeo de presentación">'
+             f'<img src="{VIDEO[:-4]}.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>\n'
+             f'</div></section>\n')
 t = open(f'{H}/propuesta.html', encoding='utf-8').read()
 rep = {'__HERO__': V['hero'], '__NAME__': esc(C['name']), '__OGDESC__': esc(ogdesc), '__OGIMG__': f'{URL}antes-despues.jpg',
        '__URL__': URL, '__FAVICON__': fav, '__FONTS__': C['fonts'], '__ROOT__': ROOT, '__CSS__': C.get('css', ''),
        '__SYMBOLS__': C.get('symbols', ''), '__BAR_MARK__': C['bar_mark'], '__MES__': f'{MESES[hoy.month-1]} de {hoy.year}',
        '__ANTESQUE__': esc(P['antes'].get('que', 'Vuestra carta hoy')), '__QR__': qr, '__CAMBIOS__': cambios,
-       '__PENDIENTE__': pend, '__MARCA__': MARCA, '__FECHA__': f'{hoy.day} de {MESES[hoy.month-1]} de {hoy.year}'}
+       '__PENDIENTE__': pend, '__MARCA__': MARCA, '__FECHA__': f'{hoy.day} de {MESES[hoy.month-1]} de {hoy.year}',
+       '__IDIOMAS__': esc(C.get('idiomas', 'español, gallego e inglés')), '__VIDEO__': video,
+       '__WA__': esc(wa), '__MAILTO__': esc(mailto), '__NO__': esc(no),
+       '__CADUCA__': f'{caduca.day} de {MESES[caduca.month-1]} de {caduca.year}'}
 for k, v in rep.items():
     assert k in t, k; t = t.replace(k, v)
 if not fav: t = t.replace('<link rel="icon" href="">\n', '')

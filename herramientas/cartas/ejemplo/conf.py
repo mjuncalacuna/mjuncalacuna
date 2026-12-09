@@ -1,5 +1,5 @@
 # Carta de ejemplo para la portada: Taberna Ejemplo es un local inventado.
-C=dict(
+C = dict(idiomas="español e inglés", 
  name="Taberna Ejemplo",
  desc="Carta de ejemplo de una taberna inventada, para enseñar cómo queda una carta digital con alérgenos y en varios idiomas.",
  fonts="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap",

@@ -1,0 +1,32 @@
+{
+  "web": "lapipa.es",
+  "antes": {
+    "url": "https://lapipa.es/wp-content/uploads/2026/11/Carta-La-Pipa-Tapas-ESP-1-1471x2048.jpg",
+    "que": "Vuestra carta hoy: dos imágenes"
+  },
+  "correo": "info@lapipa.es",
+  "instagram": "lapipatapas",
+  "gancho": "como son dos imágenes, en el móvil hay que ampliar para leerla y los alérgenos son iconos muy pequeños y sin leyenda",
+  "extra": "Al pasarla he visto algún alérgeno que convendría revisar: por ejemplo, el pulpo tiene marcado pescado, pero es un molusco.",
+  "cambios": [
+    [
+      "La carta son dos imágenes: en el móvil hay que ampliarlas y moverse por ellas para leer platos y precios.",
+      "Es texto: se lee a tamaño normal en cualquier móvil, por secciones, y los buscadores pueden leerla."
+    ],
+    [
+      "Los alérgenos son iconos de pocos píxeles sin leyenda: el cliente tiene que adivinar qué significa cada uno.",
+      "Cada plato dice sus alérgenos con palabras, y el cliente marca los suyos para ver al momento qué puede pedir."
+    ],
+    [
+      "La carta está solo en español y no tiene fotos de los platos.",
+      "En español, gallego e inglés, con fotos de nueve platos y vuestra barra en la portada."
+    ]
+  ],
+  "pendiente": [
+    "El icono de vaina con semillas lo he leído como sésamo y el de botella como sulfitos.",
+    "El pulpo y el pescado del día declaran pescado; el pulpo es además un molusco.",
+    "La tarta de avellana y Nutella no declara frutos de cáscara, y la de Santiago no declara huevo ni almendra.",
+    "Oreja, chorizos, costilla, codillo, lacón, jamón y la ración de pan no tienen alérgenos: ahora salen como «sin declarar».",
+    "El pescado del día no tiene precio en vuestra carta: ahora sale «según mercado»."
+  ]
+}
