@@ -114,5 +114,14 @@ python3 herramientas/cartas/envios.py [slug …]   # → .envios/ (todos los que
 Hoja de envíos para publicar como artefacto: por cada local, la imagen del DM, los
 mensajes con botón de copiar, su chat de Instagram, su carta de hoy para comprobar
 el aviso, una casilla de «Enviado» y el vídeo de la propuesta.
+
+```
+python3 herramientas/cartas/artefacto.py [slug …]   # → .artefactos/<slug>/
+```
+
+Mientras no haya dominio, cada propuesta se publica como artefacto de Claude (con su
+carta para probar en `carta/`, marcada como propuesta) y se comparte con enlace
+público. Los enlaces van en `.artefactos/enlaces.json` ({"slug": "url"}) y
+`envios.py` los pone en el segundo mensaje.
 - Si se rellena `INSTAGRAM` en `sitio.py`, la firma de la propuesta enlaza a esa
   cuenta; si no, va sin enlace (ya no enlaza a la portada del sitio).

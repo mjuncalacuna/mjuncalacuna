@@ -6,18 +6,21 @@ uso: python3 herramientas/cartas/envios.py [slug …]   (sin slugs, todos los lo
 Por cada local: la imagen del DM, el primer mensaje y el de reserva, el segundo (con el enlace), el chat de
 Instagram, su carta de hoy para comprobar el aviso, y el vídeo de su propuesta. Antes, dm.py y grabar.js.
 """
-import sys, os, json, html, glob, shutil, runpy
+import sys, os, re, json, html, glob, shutil, runpy
 
 H = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(H)); OUT = f'{H}/.envios'
 slugs = sys.argv[1:] or sorted(os.path.basename(os.path.dirname(os.path.dirname(f))) for f in glob.glob(f'{H}/*/.capturas/dm.json'))
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(f'{OUT}/img'); os.makedirs(f'{OUT}/video')
 esc = lambda t: html.escape(str(t), quote=True)
 COPIA = '<button class="cp" type="button" data-copia="{}">Copiar</button>'
+try: ENLACES = json.load(open(f'{H}/.artefactos/enlaces.json', encoding='utf-8'))   # artefacto.py: la propuesta publicada como artefacto
+except (OSError, ValueError): ENLACES = {}
 
 locales = []
 for s in slugs:
     D = f'{H}/{s}'; C = runpy.run_path(f'{D}/conf.py')['C']
     P = json.load(open(f'{D}/propuesta.json', encoding='utf-8')); M = json.load(open(f'{D}/.capturas/dm.json', encoding='utf-8'))
+    if s in ENLACES: M['segundo'] = re.sub(r'https?://\S+', ENLACES[s], M['segundo'], count=1)
     shutil.copy(f'{D}/.capturas/dm.jpg', f'{OUT}/img/{s}.jpg')
     v = f'{REPO}/web/{s}/propuesta/video'
     hay_video = os.path.exists(f'{v}.mp4')
@@ -47,7 +50,7 @@ def seccion(s, nombre, P, M, hay_video):
     <ol class="pasos">
       <li>{caja(f"{s}-1", "1. Primer mensaje", M["primero"], "Mándalo antes que la imagen: así en la vista previa se lee el aviso y no «Ha enviado una foto».")}{reserva}</li>
       <li class="img-paso"><b>2. La imagen</b> <span>justo después del texto.</span></li>
-      <li>{caja(f"{s}-2", "3. Solo si contestan que sí", M["segundo"], "El enlace aún no funciona: falta publicar las propuestas.")}</li>
+      <li>{caja(f"{s}-2", "3. Solo si contestan que sí", M["segundo"], "Antes, en el artefacto de la propuesta: Compartir, con enlace público." if s in ENLACES else "El enlace aún no funciona: falta publicar las propuestas.")}</li>
     </ol>
     {video}
   </div>
@@ -110,7 +113,7 @@ video{{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;margin-to
 </style></head><body>
 <header class="band">
   <h1>{cuantas} para mandar por Instagram</h1>
-  <ul class="falta"><li>Falta la cuenta de Instagram con la marca</li><li>Falta publicar las propuestas (el enlace del paso 3)</li><li>Falta tu WhatsApp en la propuesta</li></ul>
+  <ul class="falta"><li>Falta la cuenta de Instagram con la marca</li>{'<li>Comparte cada propuesta con enlace público antes del paso 3</li>' if ENLACES else '<li>Falta publicar las propuestas (el enlace del paso 3)</li>'}<li>Falta tu WhatsApp en la propuesta</li></ul>
 </header>
 <nav aria-label="Locales">{nav}</nav>
 <main class="band">
