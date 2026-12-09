@@ -43,15 +43,21 @@ li{{display:flex;align-items:center;gap:13px;font:600 27px/1.15 Geist;letter-spa
 </div></body></html>'''
 open(f'{CAP}/dm.html', 'w', encoding='utf-8').write(pag)
 subprocess.run(['node', f'{H}/foto.js', f'{CAP}/dm.html', f'{CAP}/dm.jpg', '1080', '1350'], check=True)
-donde = 'en la web' if P.get('web') else 'en Instagram'
-txt = f'''1) Primer mensaje, con la imagen dm.jpg y sin enlace:
-
-Hola, equipo de {C['name']}. Soy Manuel, de Pontevedra. He visto vuestra carta {donde} y os he preparado una versión nueva para el móvil, con fotos y los alérgenos claros: es la de la derecha. ¿Os paso el enlace para verla en vuestro móvil? Si no os interesa, decídmelo y no os escribo más.
-
-2) Solo si contestan que sí:
-
-Aquí la tenéis: {BASE}/{slug}/propuesta/
-Tocad un plato para ver sus alérgenos y probad el filtro. Si os gusta, me decís y la dejamos lista.
-'''
+# El primer mensaje empieza por algo concreto de su carta, para que no lo ignoren: lo que se lee en
+# «Solicitudes de mensajes» es la primera línea. Si les falta algún alérgeno (el defecto «Faltan alérgenos»),
+# ese es el gancho: les avisas de un fallo real antes de ofrecer nada. Si no, lo que ve un cliente en el móvil.
+falta = next((d[1] for d in P.get('defectos', []) if len(d) > 1 and d[0].lower().startswith('faltan alérgenos')), '')
+cierre = 'Soy Manuel, de Pontevedra. Si no os interesa, decídmelo y no os escribo más.'
+cliente = (f"Hola, equipo de {C['name']}. He intentado leer vuestra carta desde el móvil y hay que ampliar mucho para ver "
+           f"los platos y los alérgenos. Os he preparado cómo quedaría bien hecha, con fotos y los alérgenos claros "
+           f"(la de la derecha). ¿Os la paso para que la probéis?\n\n{cierre}")
+aviso = (f"Hola, equipo de {C['name']}. Un aviso sobre vuestra carta: {falta[0].lower() + falta[1:]} Es fácil de arreglar, "
+         f"pero con los alérgenos mejor no arriesgar.\n\nRevisándola, os he preparado una versión nueva para el móvil, con fotos "
+         f"y los alérgenos claros (la de la derecha). ¿Os la paso para que la veáis?\n\n{cierre}") if falta else ''
+txt = (f"Manda primero el texto y después la imagen dm.jpg: así lo primero que leen es el texto, no «ha enviado una foto».\n\n"
+       f"1) Primer mensaje{' (con el aviso de alérgenos; el otro, de reserva)' if aviso else ''}:\n\n{aviso or cliente}\n\n"
+       + (f"   De reserva:\n\n{cliente}\n\n" if aviso else '')
+       + f"2) Solo si contestan que sí:\n\nAquí la tenéis: {BASE}/{slug}/propuesta/\n"
+         f"Tocad un plato para ver sus alérgenos y probad el filtro. Si os gusta, me decís y la dejamos lista.\n")
 open(f'{CAP}/dm.txt', 'w', encoding='utf-8').write(txt)
 print(f'{CAP}/dm.jpg\n{CAP}/dm.txt')
