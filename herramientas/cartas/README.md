@@ -106,5 +106,13 @@ python3 herramientas/cartas/dm.py <slug>   # → <slug>/.capturas/dm.jpg y dm.tx
   con el enlace a la propuesta, que solo se manda si contestan que sí.
 - Un mensaje por local y ninguno de recuerdo; como mucho 15–20 al día para que
   Instagram no limite la cuenta.
+
+```
+python3 herramientas/cartas/envios.py [slug …]   # → .envios/ (todos los que tengan dm.json)
+```
+
+Hoja de envíos para publicar como artefacto: por cada local, la imagen del DM, los
+mensajes con botón de copiar, su chat de Instagram, su carta de hoy para comprobar
+el aviso, una casilla de «Enviado» y el vídeo de la propuesta.
 - Si se rellena `INSTAGRAM` en `sitio.py`, la firma de la propuesta enlaza a esa
   cuenta; si no, va sin enlace (ya no enlaza a la portada del sitio).

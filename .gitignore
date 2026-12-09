@@ -1,5 +1,6 @@
 # capturas intermedias y correos de las propuestas
 herramientas/cartas/*/.capturas/
+herramientas/cartas/.envios/
 herramientas/video/.grabacion*/
 herramientas/cartas/contacto.json
 __pycache__/

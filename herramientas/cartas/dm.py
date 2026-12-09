@@ -3,6 +3,7 @@
 uso: python3 herramientas/cartas/dm.py <slug>
   → <slug>/.capturas/dm.jpg   imagen 1080×1350: su carta de hoy, con sus defectos, junto a la nueva
   → <slug>/.capturas/dm.txt   el primer mensaje (sin enlace) y el segundo (con el enlace, solo si contestan que sí)
+  → <slug>/.capturas/dm.json  lo mismo, para envios.py
 
 Usa las capturas de capturas.js (antes.png y despues-portada.png) y los «defectos» de propuesta.json.
 """
@@ -60,4 +61,8 @@ txt = (f"Manda primero el texto y después la imagen dm.jpg: así lo primero que
        + f"2) Solo si contestan que sí:\n\nAquí la tenéis: {BASE}/{slug}/propuesta/\n"
          f"Tocad un plato para ver sus alérgenos y probad el filtro. Si os gusta, me decís y la dejamos lista.\n")
 open(f'{CAP}/dm.txt', 'w', encoding='utf-8').write(txt)
+segundo = (f'Aquí la tenéis: {BASE}/{slug}/propuesta/\n'
+           'Tocad un plato para ver sus alérgenos y probad el filtro. Si os gusta, me decís y la dejamos lista.')
+json.dump({'primero': aviso or cliente, 'reserva': cliente if aviso else '', 'segundo': segundo, 'comprobar': falta},
+          open(f'{CAP}/dm.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(f'{CAP}/dm.jpg\n{CAP}/dm.txt')
