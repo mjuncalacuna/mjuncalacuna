@@ -95,7 +95,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   const mp4 = path.join(OUT, NOMBRE + '.mp4');
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', inicio.toFixed(2), '-i', path.join(TMP, webm), '-t', dur.toFixed(2),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', mp4]);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', LOCAL ? '1.2' : '24', '-i', mp4,   // póster: en un local, la tarjeta con su nombre
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', LOCAL ? '4.8' : '24', '-i', mp4,   // póster: en un local, «Así se ve hoy en el móvil la carta de…»
     '-frames:v', '1', '-q:v', '4', path.join(OUT, NOMBRE + '.jpg')]);
   fs.rmSync(TMP, { recursive: true, force: true });
   console.log(mp4, (fs.statSync(mp4).size / 1e6).toFixed(1), 'MB,', dur.toFixed(1), 's');
