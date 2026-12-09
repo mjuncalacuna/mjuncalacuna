@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta impresa · Padal da Santiña</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Dirección B · Carta impresa: una sola tinta sobre papel, tipografía grande, índice, fotos enmarcadas como láminas. Funciona con pocas fotos. */
+:root{--paper:#F5F3EE;--ink:#163A45;--soft:rgba(22,58,69,.66);--hair:rgba(22,58,69,.2);--wash:rgba(22,58,69,.06);--warn:#8E2B1F;
+  --serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.55 var(--sans);overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit}
+.ico{width:15px;height:15px;fill:currentColor;flex:none;vertical-align:-2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px}
+.tira{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:13px;color:var(--soft);border-bottom:1px solid var(--hair)}
+.tira nav{display:flex;gap:2px}
+.tira nav button{padding:6px 8px;font-size:13px;color:var(--soft)}
+.tira nav button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.cub{text-align:center;padding:34px 0 26px}
+.cub .em{width:118px;height:102px;display:block;margin:0 auto 18px}
+.cub .rot{width:230px;height:80px;display:block;margin:0 auto}
+.cub p{font:italic 23px/1.25 var(--serif);margin:22px auto 0;max-width:22ch;text-wrap:balance}
+.ind{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--ink)}
+.ind a{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:13px 0;border-bottom:1px solid var(--hair)}
+.ind .t{font:32px/1.05 var(--serif)}
+.ind i{flex:1;border-bottom:1.5px dotted var(--hair);transform:translateY(-6px)}
+.ind .c{font-size:13px;color:var(--soft)}
+.alg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:18px 0 0;padding:14px;border:1px solid var(--ink);border-radius:2px;font-weight:500;font-size:14.5px;text-align:center}
+.alg b{background:var(--ink);color:var(--paper);border-radius:99px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:12px;padding:0 5px}
+.sec{padding:46px 0 6px}
+.sec h2{font:58px/.95 var(--serif);margin:0;letter-spacing:-.01em}
+.sec .sub{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);border-bottom:1px solid var(--ink);padding:10px 0 12px;margin-bottom:6px}
+.lam{display:block;width:100%;margin:18px 0 8px;padding:7px;border:1px solid var(--ink);background:#fff}
+.lam img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.lam span{display:block;font:italic 17px/1.3 var(--serif);padding:10px 4px 3px;color:var(--ink)}
+.d{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:18px 0;border-bottom:1px solid var(--hair);width:100%}
+.d .n{font:25px/1.08 var(--serif);text-wrap:balance}
+.d .u{font:italic 17px var(--serif);color:var(--soft);margin-left:4px;white-space:nowrap}
+.d .p{font:500 15px/1 var(--sans);padding-top:7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d .txt{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;margin-top:7px}
+.d .ds{color:var(--soft);font-size:15px;line-height:1.5;margin:0}
+.d .mini{width:64px;height:64px;object-fit:cover;border:1px solid var(--ink);padding:3px;background:#fff}
+.d .al{grid-column:1/-1;font-size:12.5px;color:var(--soft);margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.d .al span{display:inline-flex;align-items:center;gap:4px}
+.d .w{grid-column:1/-1;font:italic 17px/1.3 var(--serif);color:var(--warn);margin-top:6px}
+.d.off .n,.d.off .p,.d.off .ds,.d.off .mini,.d.off .al{opacity:.35}
+.d.off .n{text-decoration:line-through;text-decoration-thickness:1px}
+.orn{display:block;width:34px;height:30px;margin:40px auto 0;opacity:.5}
+footer{margin-top:40px;border-top:3px double var(--ink);padding:26px 0 50px;text-align:center;font-size:14px}
+footer .n{font:30px/1 var(--serif);margin:0 0 10px}
+footer p{margin:4px 0;color:var(--soft)}footer a{color:var(--ink)}
+footer .nota{margin-top:18px;font-size:12.5px}
+.scrim{position:fixed;inset:0;background:rgba(14,30,36,.45);opacity:0;transition:opacity .25s;z-index:20}
+.scrim.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--paper);max-height:92svh;overflow-y:auto;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);border-top:1px solid var(--ink);padding:0 22px max(24px,env(safe-area-inset-bottom))}
+.sheet.on{transform:none}
+.x{position:sticky;top:0;display:flex;justify-content:flex-end;padding:12px 0 0;background:var(--paper);width:100%;z-index:2}
+.x button:focus:not(:focus-visible){outline:none}
+.x button{padding:8px 2px 8px 14px;outline:none}.x button:focus-visible span{text-decoration-thickness:2px}
+.x span{font-size:13.5px;text-decoration:underline;text-underline-offset:4px}
+.fi .lam{margin-top:6px}
+.fi h3{font:40px/1 var(--serif);margin:14px 0 4px;text-wrap:balance}
+.fi .u{font:italic 24px var(--serif);color:var(--soft)}
+.fi .p{font-weight:500;font-size:16px;margin:8px 0 0}
+.fi .ds{color:var(--ink);margin:14px 0 0;font-size:16px}
+.fi ul{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--hair)}
+.fi li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.fi .ico{width:18px;height:18px}
+.fi .nt{font-size:13px;color:var(--soft);margin-top:16px}
+.ft h3{font:38px/1 var(--serif);margin:10px 0 8px;text-wrap:balance}
+.ft>p{color:var(--soft);margin:0 0 10px}
+.ft .cnt{font:italic 20px var(--serif);color:var(--ink);margin:0 0 8px}
+.chk{list-style:none;padding:0;margin:0;columns:2;column-gap:18px}
+.chk button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;border-bottom:1px solid var(--hair);break-inside:avoid;font-size:15px}
+.chk i{width:20px;height:20px;border:1.5px solid var(--ink);display:grid;place-items:center;flex:none}
+.chk [aria-pressed=true] i{background:var(--ink)}
+.chk [aria-pressed=true] i::after{content:"";width:9px;height:5px;border:2px solid var(--paper);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.ft .acts{display:flex;gap:16px;align-items:center;margin-top:20px}
+.ft .acts .pri{flex:1;background:var(--ink);color:var(--paper);padding:15px;text-align:center;font-weight:500}
+.ft .acts .q{text-decoration:underline;text-underline-offset:4px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tira"><span id="ciudad">Pontevedra</span><nav id="lang"></nav></div>
+  <header class="cub">
+    <svg class="em" viewBox="0 0 680 588" aria-hidden="true"><use href="#emblema"/></svg>
+    <h1 style="margin:0"><svg class="rot" viewBox="0 0 1132 396" role="img" aria-label="Padal da Santiña"><use href="#rotulo"/></svg></h1>
+    <p id="lema"></p>
+  </header>
+  <ol class="ind" id="ind"></ol>
+  <button class="alg" id="alg" type="button"></button>
+  <main id="main"></main>
+  <footer id="foot"></footer>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></section>
+<script src="../../padal-da-santina/data.js"></script>
+<script src="../sprite-padal.js"></script>
+<script src="../comun.js"></script>
+<script>
+{
+const LAMINA = { compartir: 'taco', principales: 'pulpo' };
+const X = () => `<div class="x"><button data-cerrar><span>${t('cerrar')}</span></button></div>`;
+const nom = d => `${esc(tr(d.n))}${d.u ? ` <span class="u">${esc(tr(d.u))}</span>` : ''}`;
+window.pinta = function () {
+  $('#lang').innerHTML = LANGS.map(l => `<button data-lang="${l}" aria-pressed="${l === lang}">${{ es: 'Español', gl: 'Galego', en: 'English' }[l]}</button>`).join('');
+  $('#lema').textContent = tr(LOCAL.lema);
+  $('#ind').innerHTML = MENU.map(s => `<li><a href="#s-${s.id}"><span class="t">${esc(tr(s.name))}</span><i></i><span class="c">${s.ids.length} ${t('platos')}</span></a></li>`).join('');
+  $('#alg').innerHTML = `${esc(t('alergia'))}${sel.size ? ` <b>${sel.size}</b>` : ''}`;
+  $('#main').innerHTML = MENU.map(s => {
+    const ps = platos(s), lam = LAMINA[s.id] && D[LAMINA[s.id]];
+    return `<section class="sec" id="s-${s.id}"><h2>${esc(tr(s.name))}</h2><div class="sub"><span>${ps.length} ${t('platos')}</span></div>
+      ${lam ? `<button class="lam" data-plato="${LAMINA[s.id]}"><img src="${foto(Object.assign({}, lam))}" alt=""><span>${esc(tr(lam.n))} · ${eur(lam.p)}</span></button>` : ''}
+      ${ps.map(d => {
+        const w = aviso(d), off = sel.size && !apto(d);
+        return `<button class="d${off ? ' off' : ''}" data-plato="${d.id}"><span class="n">${nom(d)}</span><span class="p">${eur(d.p)}</span>
+          ${d.d || d.img ? `<span class="txt"><span class="ds">${d.d ? esc(tr(d.d)) : ''}</span>${d.img && d.id !== LAMINA[s.id] ? `<img class="mini" src="${foto(d, true)}" alt="">` : ''}</span>` : ''}
+          ${w ? `<span class="w">${esc(w)}</span>` : ''}
+          ${d.al && d.al.length ? `<span class="al">${d.al.map(a => `<span>${ico(AL[a][0])}${esc(alNom(a))}</span>`).join('')}</span>` : ''}</button>`;
+      }).join('')}</section>`;
+  }).join('') + '<svg class="orn" viewBox="0 0 680 588" aria-hidden="true"><use href="#emblema"/></svg>';
+  $('#foot').innerHTML = `<p class="n">${esc(LOCAL.nombre)}</p><p><a href="${LOCAL.maps}" target="_blank" rel="noopener">${esc(LOCAL.dir)}</a></p>
+    <p><a href="${LOCAL.telHref}">${LOCAL.tel}</a> · <a href="https://www.instagram.com/${LOCAL.ig}/" target="_blank" rel="noopener">@${LOCAL.ig}</a></p><p class="nota">${esc(t('nota'))}</p>`;
+};
+window.abrePlato = id => {
+  const d = Object.assign({ id }, D[id]), w = aviso(d);
+  abreHoja(`${X()}<div class="fi">${d.img ? `<div class="lam"><img src="${foto(d)}" alt=""></div>` : ''}<h3>${nom(d)}</h3><p class="p">${eur(d.p)}</p>
+    ${d.d ? `<p class="ds">${esc(tr(d.d))}</p>` : ''}${w ? `<p class="ds" style="color:var(--warn);font:italic 19px var(--serif)">${esc(w)}</p>` : ''}
+    ${d.al == null ? `<p class="nt">${t('sinDecl')}</p>` : d.al.length ? `<ul>${d.al.map(a => `<li>${ico(AL[a][0])}${esc(alNom(a))}</li>`).join('')}</ul>` : `<p class="nt">${t('sinAl')}</p>`}
+    <p class="nt">${esc(t('nota'))}</p></div>`);
+};
+window.pintaFiltro = () => {
+  const g = $('#sheet .chk'); if (!g) return;
+  g.innerHTML = Object.keys(AL).map(k => `<li><button data-al="${k}" aria-pressed="${sel.has(k)}"><i></i>${esc(alNom(k))}</button></li>`).join('');
+  $('#sheet .cnt').textContent = t('quedan')(todos().filter(apto).length, todos().length);
+};
+window.abreFiltro = () => {
+  abreHoja(`${X()}<div class="ft"><h3>${t('filtroT')}</h3><p>${t('filtroP')}</p><p class="cnt"></p><ul class="chk"></ul>
+    <div class="acts"><button class="q" data-quitar>${t('quitar')}</button><button class="pri" data-cerrar>${t('ver')}</button></div></div>`);
+  pintaFiltro();
+};
+$('#alg').addEventListener('click', abreFiltro);
+pinta(); estadoInicial();
+}
+</script>
+</body>
+</html>

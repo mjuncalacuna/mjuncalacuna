@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escaparate · Padal da Santiña</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Dirección A · Escaparate: la foto manda. Tarjetas grandes, títulos en mayúscula de rótulo, carrusel de destacados. */
+:root{--bg:#ECE9E3;--card:#fff;--ink:#151617;--mut:#55595D;--line:#E2DED7;--acc:#1F5566;--tint:#DCD6CB;--warn:#9A2A1E;--warnbg:#F7E6E2;
+  --head:Oswald,"Arial Narrow",sans-serif;--body:Jost,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+.ico{width:18px;height:18px;fill:currentColor;flex:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand .em{width:38px;height:33px}.brand .rot{width:92px;height:32px}
+.lang{display:flex;background:#fff;border-radius:99px;padding:3px}
+.lang button{font:500 13px/1 var(--body);padding:8px 10px;border-radius:99px;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.intro{padding:26px 18px 6px}
+.intro h1{font:600 44px/0.98 var(--head);text-transform:uppercase;margin:0 0 12px;letter-spacing:.005em}
+.intro p{margin:0;color:var(--mut);font-size:16px;max-width:34ch}
+.dest{padding:24px 0 8px}
+.dest h2,.sec h2{font:600 28px/1 var(--head);text-transform:uppercase;margin:0 18px 14px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rcard{flex:0 0 76%;scroll-snap-align:start;scroll-margin-left:18px;text-align:left;background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.rcard img{width:100%;aspect-ratio:4/4.3;object-fit:cover;display:block;background:var(--tint)}
+.rcard .b{padding:14px 16px 16px;display:grid;gap:4px}
+.rcard .n{font:500 20px/1.12 var(--head);text-transform:uppercase}
+.rcard .d{color:var(--mut);font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rcard .p{font:600 18px/1 var(--head);margin-top:6px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:22px;overflow-x:auto;padding:16px 18px 0;margin-top:14px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{font:500 15px/1 var(--head);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:var(--mut);padding-bottom:13px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a.on{color:var(--ink);border-color:var(--ink)}
+.sec{padding:28px 0 4px}
+.sec h2{display:flex;align-items:baseline;justify-content:space-between;font-size:34px}
+.sec h2 small{font:400 14px/1 var(--body);color:var(--mut);text-transform:none}
+.cards{display:grid;gap:14px;padding:0 14px}
+.pc{background:var(--card);border-radius:20px;overflow:hidden;text-align:left;display:block;width:100%}
+.pc img{width:100%;aspect-ratio:16/10.5;object-fit:cover;display:block;background:var(--tint)}
+.pc .b{padding:15px 18px 17px}
+.n{font:500 20px/1.15 var(--head);text-transform:uppercase;letter-spacing:.01em}
+.n .u{font:400 14px var(--body);text-transform:none;color:var(--mut);margin-left:6px;letter-spacing:0}
+.d{color:var(--mut);font-size:15px;line-height:1.45;margin:6px 0 0}
+.f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.p{font:600 19px/1 var(--head);white-space:nowrap}
+.als{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+.als span{width:28px;height:28px;border-radius:50%;background:#F2EFEA;display:grid;place-items:center;color:#3c3f43}
+.als .ico{width:16px;height:16px}
+.list{background:var(--card);border-radius:20px;margin:14px 14px 0;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:16px 18px;border-top:1px solid var(--line);text-align:left;width:100%}
+.row:first-child{border-top:0}
+.row .n{font-size:18px}.row .p{font-size:18px;padding-top:2px}
+.row .d{grid-column:1/-1;margin:0}.row .als{grid-column:1/-1;justify-content:flex-start;margin-top:6px}
+.warn{display:inline-block;margin-top:10px;font:500 13px/1.3 var(--body);color:var(--warn);background:var(--warnbg);padding:5px 10px;border-radius:99px}
+.row .warn{grid-column:1/-1;justify-self:start;margin-top:4px}
+.off img,.off .n,.off .d,.off .p,.off .als{opacity:.38}
+footer{display:block;margin-top:34px;background:var(--ink);color:#EDE9E2;padding:34px 22px 110px;text-align:center}
+footer .em{width:70px;height:61px;color:#EDE9E2;margin:0 auto 14px;display:block}
+footer p{margin:6px 0;font-size:15px;color:#cfcac2}footer a{color:#EDE9E2}
+footer .nota{font-size:13px;color:#9d998f;max-width:34ch;margin:18px auto 0}
+.fab{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;background:var(--ink);color:#fff;border-radius:99px;padding:14px 20px;display:flex;align-items:center;gap:9px;font:500 15px/1 var(--body);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.fab b{background:#fff;color:var(--ink);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.scrim{position:fixed;inset:0;background:rgba(15,16,17,.5);opacity:0;transition:opacity .25s;z-index:20}
+.scrim.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--card);border-radius:24px 24px 0 0;max-height:92svh;overflow-y:auto;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.sheet.on{transform:none}
+.x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.12);z-index:2}
+.x svg{width:16px;height:16px;stroke:var(--ink);stroke-width:2.2;fill:none}
+.hd img{width:100%;aspect-ratio:4/3.2;object-fit:cover;display:block}
+.hb{padding:20px 20px 6px}
+.hb .n{font-size:28px;line-height:1.05}
+.hb .p{font-size:24px;display:block;margin-top:10px}
+.hb .d{font-size:16px;margin-top:12px;color:#3e4246}
+.hal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.hal li{display:flex;align-items:center;gap:8px;background:#F4F1EC;border-radius:12px;padding:10px 12px;font-size:14.5px}
+.hn{font-size:13.5px;color:var(--mut);margin:16px 0 0}
+.fil{padding:26px 20px 4px}
+.fil h3{font:600 28px/1.02 var(--head);text-transform:uppercase;margin:0 40px 8px 0}
+.fil>p{margin:0 0 18px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid button{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:15px;text-align:left;min-height:52px}
+.grid button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.acts{display:flex;gap:10px;margin-top:18px;position:sticky;bottom:0;background:var(--card);padding:10px 0 0}
+.acts button{flex:1;border-radius:99px;padding:15px;font-weight:500}
+.acts .pri{background:var(--ink);color:#fff}.acts .sec2{border:1.5px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" aria-label="Padal da Santiña"><svg class="em" viewBox="0 0 680 588"><use href="#emblema"/></svg><svg class="rot" viewBox="0 0 1132 396"><use href="#rotulo"/></svg></a>
+  <div class="lang" id="lang"></div>
+</header>
+<section class="intro"><h1 id="h1"></h1><p id="lema"></p></section>
+<section class="dest"><h2 id="destT"></h2><div class="rail" id="rail"></div></section>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<footer id="foot"></footer>
+<button class="fab" id="fab" type="button"></button>
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></section>
+<script src="../../padal-da-santina/data.js"></script>
+<script src="../sprite-padal.js"></script>
+<script src="../comun.js"></script>
+<script>
+{
+const X = `<button class="x" data-cerrar aria-label="${t('cerrar')}"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>`;
+const alIcons = d => d.al && d.al.length ? `<div class="als">${d.al.map(a => `<span title="${esc(alNom(a))}">${ico(AL[a][0])}</span>`).join('')}</div>` : '';
+const warn = d => { const w = aviso(d); return w ? `<span class="warn">${esc(w)}</span>` : ''; };
+const off = d => sel.size && !apto(d) ? ' off' : '';
+const nom = d => `${esc(tr(d.n))}${d.u ? `<span class="u">${esc(tr(d.u))}</span>` : ''}`;
+window.pinta = function () {
+  $('#lang').innerHTML = LANGS.map(l => `<button data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('');
+  $('#h1').textContent = { es: 'La carta.', gl: 'A carta.', en: 'The menu.' }[lang];
+  $('#lema').textContent = tr(LOCAL.lema);
+  $('#destT').textContent = t('destacados') + '.';
+  $('#rail').innerHTML = LOCAL.destacados.map(id => Object.assign({ id }, D[id])).map(d =>
+    `<button class="rcard${off(d)}" data-plato="${d.id}"><img src="${foto(d)}" alt="" loading="lazy"><span class="b"><span class="n">${esc(tr(d.n))}</span><span class="d">${esc(tr(d.d))}</span><span class="p">${eur(d.p)}</span></span></button>`).join('');
+  $('#tabs').innerHTML = MENU.map((s, i) => `<a href="#s-${s.id}" class="${i ? '' : 'on'}">${esc(tr(s.nav || s.name))}</a>`).join('');
+  $('#main').innerHTML = MENU.map(s => {
+    const ps = platos(s), con = ps.filter(d => d.img), sin = ps.filter(d => !d.img);
+    return `<section class="sec" id="s-${s.id}"><h2>${esc(tr(s.name))}.<small>${ps.length} ${t('platos')}</small></h2>
+      ${con.length ? `<div class="cards">${con.map(d => `<button class="pc${off(d)}" data-plato="${d.id}"><img src="${foto(d)}" alt="" loading="lazy"><div class="b"><div class="n">${nom(d)}</div>${d.d ? `<p class="d">${esc(tr(d.d))}</p>` : ''}${warn(d)}<div class="f"><span class="p">${eur(d.p)}</span>${alIcons(d)}</div></div></button>`).join('')}</div>` : ''}
+      ${sin.length ? `<div class="list">${sin.map(d => `<button class="row${off(d)}" data-plato="${d.id}"><span class="n">${nom(d)}</span><span class="p">${eur(d.p)}</span>${d.d ? `<span class="d">${esc(tr(d.d))}</span>` : ''}${warn(d)}${alIcons(d)}</button>`).join('')}</div>` : ''}
+    </section>`;
+  }).join('');
+  $('#foot').innerHTML = `<svg class="em" viewBox="0 0 680 588"><use href="#emblema"/></svg>
+    <p><a href="${LOCAL.maps}" target="_blank" rel="noopener">${esc(LOCAL.dir)}</a></p><p><a href="${LOCAL.telHref}">${LOCAL.tel}</a> · <a href="https://www.instagram.com/${LOCAL.ig}/" target="_blank" rel="noopener">@${LOCAL.ig}</a></p>
+    <p class="nota">${esc(t('nota'))}</p>`;
+  $('#fab').innerHTML = `<svg class="ico" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>${t('alergenos')}${sel.size ? `<b>${sel.size}</b>` : ''}`;
+  espia();
+};
+window.abrePlato = id => {
+  const d = Object.assign({ id }, D[id]);
+  abreHoja(`${X}${d.img ? `<div class="hd"><img src="${foto(d)}" alt=""></div>` : '<div style="height:40px"></div>'}
+    <div class="hb"><div class="n">${nom(d)}</div><span class="p">${eur(d.p)}</span>${d.d ? `<p class="d">${esc(tr(d.d))}</p>` : ''}${warn(d)}
+    ${d.al == null ? `<p class="hn">${t('sinDecl')}</p>` : d.al.length ? `<ul class="hal">${d.al.map(a => `<li>${ico(AL[a][0])}${esc(alNom(a))}</li>`).join('')}</ul>` : `<p class="hn">${t('sinAl')}</p>`}
+    <p class="hn">${esc(t('nota'))}</p></div>`);
+};
+window.pintaFiltro = () => {
+  const g = $('#sheet .grid'); if (!g) return;
+  g.innerHTML = Object.keys(AL).map(k => `<button data-al="${k}" aria-pressed="${sel.has(k)}">${ico(AL[k][0])}${esc(alNom(k))}</button>`).join('');
+  $('#sheet .cnt').textContent = t('quedan')(todos().filter(apto).length, todos().length);
+};
+window.abreFiltro = () => {
+  abreHoja(`${X}<div class="fil"><h3>${t('filtroT')}</h3><p>${t('filtroP')} <b class="cnt"></b></p><div class="grid"></div>
+    <div class="acts"><button class="sec2" data-quitar>${t('quitar')}</button><button class="pri" data-cerrar>${t('ver')}</button></div></div>`);
+  pintaFiltro();
+};
+$('#fab').addEventListener('click', abreFiltro);
+let io;
+function espia() {
+  io?.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.sec').forEach(s => io.observe(s));
+}
+pinta(); estadoInicial();
+}
+</script>
+</body>
+</html>
