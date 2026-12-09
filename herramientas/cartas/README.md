@@ -68,6 +68,11 @@ python3 herramientas/cartas/propuesta.py <slug> [--capturas]   # → web/<slug>/
   `… <slug> vertical` graban su carta de hoy (`.capturas/antes.png`) frente a la
   nueva, con su nombre, en `web/<slug>/propuesta/video(-vertical).mp4`. Si
   existe, `propuesta.py` lo pone debajo del inicio de la página.
+- `defectos` en `propuesta.json`: los de su carta de hoy que salen en el vídeo,
+  cada uno con una cruz roja, ordenados de más a menos grave. Los importantes
+  llevan una explicación (`["Faltan alérgenos", "El pulpo no marca moluscos."]`)
+  y se quedan más rato en pantalla; los menores van solos (`["Solo en español"]`).
+  Solo defectos reales y que importen al cliente: no hay que rellenar.
 - El texto del correo queda en `<slug>/.capturas/correo.txt` y `.html` (fuera
   del repositorio). La imagen va dentro del correo, enlazada a la propuesta.
 - Requiere Pillow y segno (`pip install pillow segno`).
