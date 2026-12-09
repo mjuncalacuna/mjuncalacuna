@@ -2,9 +2,9 @@
 
 Prototipos con los datos de Padal da Santiña para elegir el nuevo diseño de las cartas:
 
-- `a/` Escaparate: la foto manda (refs: Honest Greens, Shake Shack, sweetgreen).
-- `b/` Carta impresa: una tinta sobre papel, índice y fotos enmarcadas (refs: Monte, Corgi, NYT Cooking).
-- `c/` App del local: índice visual, filtros rápidos de alérgenos y pestañas (refs: sweetgreen, Starbucks, Wonder).
+- `a/` Escaparate de noche: fondo oscuro, portada con la foto del local, fotos a sangre (una grande, dos en pareja).
+- `b/` Carta a dos tintas: azul petróleo y amarillo sobre papel con grano, índice, láminas y cabecera con la sección en curso.
+- `c/` App del local: ficha del sitio, filtros rápidos, buscador y lista para apuntar platos con el total.
 
 Se abren directamente desde el repo (`file://`). Estados para capturas por hash:
-`#plato-pulpo`, `#alergenos`, `#filtro-crustaceos-moluscos`, y en C `#ver-compartir`, `#ver-alergenos`, `#ver-local`.
+`#plato-pulpo`, `#alergenos`, `#filtro-crustaceos-moluscos`, y en C `#lista-pulpo-taco-abrir` y `#buscar-gamba`.
